@@ -1,0 +1,23 @@
+{
+    "title": "Ash Condo",
+    "location": "Twin Oak Condominium, Mandaluyong",
+    "year": "",
+    "category": "Residential",
+    "order": 4,
+    "summary": "A condominium interior designed and fitted out by one team.",
+    "description": "A condominium interior at Twin Oak Condominium, Mandaluyong. Prima Construk delivered both the interior design and the full fit-out.",
+    "highlights": [
+        {
+            "label": "Project Type",
+            "value": "Condo Interior"
+        },
+        {
+            "label": "Scope",
+            "value": "Design & Fit-out"
+        },
+        {
+            "label": "Status",
+            "value": "Completed"
+        }
+    ]
+}

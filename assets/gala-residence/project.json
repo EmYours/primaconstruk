@@ -1,0 +1,23 @@
+{
+    "title": "Gala Residence",
+    "location": "Malimpuec, Pangasinan",
+    "year": "",
+    "category": "Residential",
+    "order": 8,
+    "summary": "Modular kitchen and cabinetry for a residence in Pangasinan.",
+    "description": "Modular kitchen and cabinet works for a residence in Malimpuec, Pangasinan.",
+    "highlights": [
+        {
+            "label": "Project Type",
+            "value": "Kitchen & Cabinets"
+        },
+        {
+            "label": "Scope",
+            "value": "Modular Kitchen and Cabinets"
+        },
+        {
+            "label": "Status",
+            "value": "Completed"
+        }
+    ]
+}

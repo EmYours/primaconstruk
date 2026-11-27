@@ -1,0 +1,23 @@
+{
+    "title": "Sotto Condo",
+    "location": "Eastwood, Quezon City",
+    "year": "",
+    "category": "Residential",
+    "order": 6,
+    "summary": "A condominium interior designed and fitted out by one team.",
+    "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
+    "highlights": [
+        {
+            "label": "Project Type",
+            "value": "Condo Interior"
+        },
+        {
+            "label": "Scope",
+            "value": "Design & Fit-out"
+        },
+        {
+            "label": "Status",
+            "value": "Completed"
+        }
+    ]
+}

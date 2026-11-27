@@ -1,0 +1,23 @@
+{
+    "title": "P Residence",
+    "location": "Alto at Filinvest East Homes, Cainta, Rizal",
+    "year": "",
+    "category": "In Progress",
+    "order": 3,
+    "summary": "A ground-up residence from design through styling, currently under construction.",
+    "description": "A ground-up home in Alto at Filinvest East Homes, Cainta, Rizal. Prima Construk is handling design, construction, and styling. Construction is on-going.",
+    "highlights": [
+        {
+            "label": "Project Type",
+            "value": "Ground-up"
+        },
+        {
+            "label": "Scope",
+            "value": "Design, Build & Style"
+        },
+        {
+            "label": "Status",
+            "value": "On-going"
+        }
+    ]
+}

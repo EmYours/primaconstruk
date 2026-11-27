@@ -47,19 +47,18 @@ window.PRIMA_PROJECTS = [
     {
         "id": "l-residence",
         "title": "L Residence",
-        "location": "Taguig City, Metro Manila",
+        "location": "Mckinley Hill Village, BGC, Taguig",
         "year": "2025",
         "category": "Residential",
         "order": 2,
-        "summary": "A bespoke turnkey design, build, and styling project featuring olive sectional arrangements and travertine stone craftsmanship.",
-        "description": "A full turnkey design-build-style project completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
+        "summary": "A house renovation featuring olive sectional arrangements and travertine stone craftsmanship.",
+        "description": "A house renovation completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
         "coverImage": "cover.jpg",
         "beforeImage": "before.jpeg",
         "afterImage": "after.jpg",
         "gallery": [
             "cover.jpg",
             "before.jpeg",
-            "after.jpg",
             "detail1.jpg",
             "detail2.jpg",
             "detail3.jpg",
@@ -84,31 +83,35 @@ window.PRIMA_PROJECTS = [
             },
             {
                 "label": "Scope",
-                "value": "Turnkey"
+                "value": "House Renovation"
             }
         ],
         "placeholder": false
     },
     {
-        "title": "Sierra House",
-        "location": "Antipolo, Rizal",
-        "year": "2027",
-        "category": "Residential",
+        "title": "P Residence",
+        "location": "Alto at Filinvest East Homes, Cainta, Rizal",
+        "year": "",
+        "category": "In Progress",
         "order": 3,
-        "placeholder": true,
-        "summary": "A placeholder for a hillside home shaped around filtered light and framed views.",
-        "description": "This sample entry demonstrates how a future residential project will appear in the Prima portfolio. Replace this folder with approved project photography and final case-study copy.",
+        "summary": "A ground-up residence from design through styling, currently under construction.",
+        "description": "A ground-up home in Alto at Filinvest East Homes, Cainta, Rizal. Prima Construk is handling design, construction, and styling. Construction is on-going.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Ground-up"
             },
             {
                 "label": "Scope",
-                "value": "Residential"
+                "value": "Design, Build & Style"
+            },
+            {
+                "label": "Status",
+                "value": "On-going"
             }
         ],
-        "id": "sample-sierra-house",
+        "id": "p-residence",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",
@@ -117,25 +120,29 @@ window.PRIMA_PROJECTS = [
         ]
     },
     {
-        "title": "Courtyard House",
-        "location": "Quezon City, Metro Manila",
-        "year": "2027",
+        "title": "Ash Condo",
+        "location": "Twin Oak Condominium, Mandaluyong",
+        "year": "",
         "category": "Residential",
         "order": 4,
-        "placeholder": true,
-        "summary": "A sample family home organized around a planted central court.",
-        "description": "This sample entry reserves a place for a future courtyard residence. Replace the placeholder cover and copy when approved project material becomes available.",
+        "summary": "A condominium interior designed and fitted out by one team.",
+        "description": "A condominium interior at Twin Oak Condominium, Mandaluyong. Prima Construk delivered both the interior design and the full fit-out.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Condo Interior"
             },
             {
                 "label": "Scope",
-                "value": "Design and Build"
+                "value": "Design & Fit-out"
+            },
+            {
+                "label": "Status",
+                "value": "Completed"
             }
         ],
-        "id": "sample-courtyard-house",
+        "id": "ash-condo",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",
@@ -144,25 +151,29 @@ window.PRIMA_PROJECTS = [
         ]
     },
     {
-        "title": "Northline Office",
-        "location": "Makati City, Metro Manila",
-        "year": "2027",
-        "category": "Commercial",
+        "title": "Wong Condo",
+        "location": "Goldland Towers, Greenhills, San Juan",
+        "year": "",
+        "category": "Residential",
         "order": 5,
-        "placeholder": true,
-        "summary": "A sample workplace balancing focused rooms with collaborative space.",
-        "description": "This sample entry demonstrates a future commercial case study. Replace it with final plans, photography, and verified project information before publication.",
+        "summary": "A condominium interior designed and fitted out by one team.",
+        "description": "A condominium interior at Goldland Towers, Greenhills, San Juan. Prima Construk delivered both the interior design and the full fit-out.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Condo Interior"
             },
             {
                 "label": "Scope",
-                "value": "Commercial Fit-out"
+                "value": "Design & Fit-out"
+            },
+            {
+                "label": "Status",
+                "value": "Completed"
             }
         ],
-        "id": "sample-northline-office",
+        "id": "wong-condo",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",
@@ -171,25 +182,29 @@ window.PRIMA_PROJECTS = [
         ]
     },
     {
-        "title": "Atelier Café",
-        "location": "San Juan, Metro Manila",
-        "year": "2027",
-        "category": "Hospitality",
+        "title": "Sotto Condo",
+        "location": "Eastwood, Quezon City",
+        "year": "",
+        "category": "Residential",
         "order": 6,
-        "placeholder": true,
-        "summary": "A sample neighborhood café with warm timber and a sculptural service counter.",
-        "description": "This sample entry shows how hospitality work will join the portfolio. Replace the placeholder assets with approved project material when it is ready.",
+        "summary": "A condominium interior designed and fitted out by one team.",
+        "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Condo Interior"
             },
             {
                 "label": "Scope",
-                "value": "Hospitality Interior"
+                "value": "Design & Fit-out"
+            },
+            {
+                "label": "Status",
+                "value": "Completed"
             }
         ],
-        "id": "sample-atelier-cafe",
+        "id": "sotto-condo",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",
@@ -198,79 +213,29 @@ window.PRIMA_PROJECTS = [
         ]
     },
     {
-        "title": "Parkview Condo",
-        "location": "Mandaluyong, Metro Manila",
-        "year": "2027",
+        "title": "Vilan Kitchen",
+        "location": "Villa Nova, Novaliches, Quezon City",
+        "year": "",
         "category": "Residential",
         "order": 7,
-        "placeholder": true,
-        "summary": "A sample compact residence planned for storage, softness, and city light.",
-        "description": "This sample entry reserves an archive position for a compact residential transformation. Replace it with approved photographs and final project details.",
+        "summary": "A modular kitchen for a home in Novaliches.",
+        "description": "A modular kitchen project in Villa Nova, Novaliches, Quezon City.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Kitchen"
             },
             {
                 "label": "Scope",
-                "value": "Condominium Interior"
-            }
-        ],
-        "id": "sample-parkview-condo",
-        "coverImage": "cover.svg",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.svg"
-        ]
-    },
-    {
-        "title": "Solace Studio",
-        "location": "Pasig City, Metro Manila",
-        "year": "2027",
-        "category": "Commercial",
-        "order": 8,
-        "placeholder": true,
-        "summary": "A sample wellness studio designed around calm circulation and natural texture.",
-        "description": "This sample entry demonstrates another commercial project type. Replace the cover, description, and highlights with verified project content.",
-        "highlights": [
-            {
-                "label": "Status",
-                "value": "Sample Project"
+                "value": "Modular Kitchen"
             },
             {
-                "label": "Scope",
-                "value": "Wellness Interior"
-            }
-        ],
-        "id": "sample-solace-studio",
-        "coverImage": "cover.svg",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.svg"
-        ]
-    },
-    {
-        "title": "Marikina Townhouse",
-        "location": "Marikina City, Metro Manila",
-        "year": "2027",
-        "category": "In Progress",
-        "order": 9,
-        "placeholder": true,
-        "summary": "A sample in-progress renovation joining two levels into one family home.",
-        "description": "This sample entry shows how an active project can appear in the archive before completion. Replace it with site images and progress notes when the project is approved for publication.",
-        "highlights": [
-            {
                 "label": "Status",
-                "value": "Sample Project"
-            },
-            {
-                "label": "Stage",
-                "value": "In Progress"
+                "value": "Completed"
             }
         ],
-        "id": "sample-marikina-townhouse",
+        "id": "vilan-kitchen",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",
@@ -279,25 +244,60 @@ window.PRIMA_PROJECTS = [
         ]
     },
     {
-        "title": "The Garden Room",
-        "location": "Quezon City, Metro Manila",
-        "year": "2027",
+        "title": "Gala Residence",
+        "location": "Malimpuec, Pangasinan",
+        "year": "",
         "category": "Residential",
-        "order": 10,
-        "placeholder": true,
-        "summary": "A sample extension connecting everyday living with a shaded garden edge.",
-        "description": "This sample entry completes the ten-project archive preview. Replace it with final imagery and project information when a suitable Prima project is ready.",
+        "order": 8,
+        "summary": "Modular kitchen and cabinetry for a residence in Pangasinan.",
+        "description": "Modular kitchen and cabinet works for a residence in Malimpuec, Pangasinan.",
         "highlights": [
             {
-                "label": "Status",
-                "value": "Sample Project"
+                "label": "Project Type",
+                "value": "Kitchen & Cabinets"
             },
             {
                 "label": "Scope",
-                "value": "Residential Extension"
+                "value": "Modular Kitchen and Cabinets"
+            },
+            {
+                "label": "Status",
+                "value": "Completed"
             }
         ],
-        "id": "sample-garden-room",
+        "id": "gala-residence",
+        "placeholder": false,
+        "coverImage": "cover.svg",
+        "beforeImage": "",
+        "afterImage": "",
+        "gallery": [
+            "cover.svg"
+        ]
+    },
+    {
+        "title": "Acosta Sunroom",
+        "location": "Filinvest East Homes, Cainta, Rizal",
+        "year": "",
+        "category": "Residential",
+        "order": 9,
+        "summary": "A sunroom house extension designed for a home in Cainta.",
+        "description": "A sunroom house extension designed for a home in Filinvest East Homes, Cainta, Rizal.",
+        "highlights": [
+            {
+                "label": "Project Type",
+                "value": "Sunroom House Extension"
+            },
+            {
+                "label": "Scope",
+                "value": "Design"
+            },
+            {
+                "label": "Status",
+                "value": "Completed"
+            }
+        ],
+        "id": "acosta-sunroom",
+        "placeholder": false,
         "coverImage": "cover.svg",
         "beforeImage": "",
         "afterImage": "",

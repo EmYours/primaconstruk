@@ -512,7 +512,9 @@ function buildProjectDialog(project) {
         </div>
     `).join('');
 
-    const gallery = data.gallery.map((item, index) => `
+    // cover.svg is the "Photos coming soon" stand-in, so it gets no gallery
+    const photos = data.coverImage.endsWith('/cover.svg') ? [] : data.gallery;
+    const gallery = photos.map((item, index) => `
         <figure>
             <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt || `${data.title} project view ${index + 1}`)}" loading="lazy">
         </figure>
@@ -533,7 +535,7 @@ function buildProjectDialog(project) {
                 <p class="dialog-description">${escapeHTML(data.description)}</p>
                 <div class="dialog-facts">
                     <div class="dialog-fact"><span>Location</span><span>${escapeHTML(data.location)}</span></div>
-                    <div class="dialog-fact"><span>${yearLabel}</span><span>${escapeHTML(data.year)}</span></div>
+                    ${data.year ? `<div class="dialog-fact"><span>${yearLabel}</span><span>${escapeHTML(data.year)}</span></div>` : ''}
                     ${facts}
                 </div>
             </div>
