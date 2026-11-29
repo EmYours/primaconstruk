@@ -189,6 +189,14 @@ window.PRIMA_PROJECTS = [
         "order": 6,
         "summary": "A condominium interior designed and fitted out by one team.",
         "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
+        "gallery": [
+            "before.webp",
+            "after.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp"
+        ],
         "highlights": [
             {
                 "label": "Project Type",
@@ -205,12 +213,9 @@ window.PRIMA_PROJECTS = [
         ],
         "id": "sotto-condo",
         "placeholder": false,
-        "coverImage": "cover.svg",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.svg"
-        ]
+        "coverImage": "cover.webp",
+        "beforeImage": "before.webp",
+        "afterImage": "after.webp"
     },
     {
         "title": "Vilan Kitchen",
@@ -293,16 +298,23 @@ window.PRIMA_PROJECTS = [
             },
             {
                 "label": "Status",
-                "value": "Completed"
+                "value": "Design completed · 3D visualisation"
             }
         ],
         "id": "acosta-sunroom",
         "placeholder": false,
-        "coverImage": "cover.svg",
+        "coverImage": "cover.webp",
         "beforeImage": "",
         "afterImage": "",
         "gallery": [
-            "cover.svg"
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp"
         ]
     }
 ];
