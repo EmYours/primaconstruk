@@ -481,6 +481,32 @@ function renderProjectArchive() {
     });
 }
 
+// One button per category in use, in this order; unknown categories go last.
+const categoryOrder = ['Homes', 'Condos', 'Kitchens', 'Extensions', 'Commercial', 'Hospitality'];
+
+function renderProjectFilters() {
+    if (!projectFilters) return;
+
+    const used = [...new Set((window.PRIMA_PROJECTS || []).map(project => project.category).filter(Boolean))];
+    const rank = category => {
+        const position = categoryOrder.indexOf(category);
+        return position === -1 ? categoryOrder.length : position;
+    };
+    used.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+
+    const counts = category => (window.PRIMA_PROJECTS || []).filter(project => project.category === category).length;
+    projectFilters.innerHTML = ['All', ...used].map(category => `
+        <button type="button" class="${category === archiveFilter ? 'is-active' : ''}" data-project-filter="${escapeHTML(category)}" aria-pressed="${category === archiveFilter}">
+            ${escapeHTML(category)}${category === 'All' ? '' : ` <sup>${counts(category)}</sup>`}
+        </button>
+    `).join('');
+
+    // Filtering is pointless with a single category.
+    projectFilters.hidden = used.length < 2;
+}
+
+renderProjectFilters();
+
 projectFilters?.addEventListener('click', event => {
     const filterButton = event.target.closest('[data-project-filter]');
     if (!filterButton) return;
@@ -579,3 +605,569 @@ projectDialog?.addEventListener('close', () => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ── Testimonials ───────────────────────────────────────────────────────────
+// Cards come from assets/testimonials.js. An entry without a quote shows as a
+// "coming soon" placeholder, so nothing invented ever reads as a real review.
+const testimonialSection = document.getElementById('testimonials');
+const testimonialTrack = document.getElementById('testimonialTrack');
+const testimonialCount = document.getElementById('testimonialCount');
+const testimonialPrev = document.getElementById('testimonialPrev');
+const testimonialNext = document.getElementById('testimonialNext');
+let testimonialCards = [];
+let activeTestimonial = 0;
+
+function renderTestimonials() {
+    const items = window.PRIMA_TESTIMONIALS || [];
+    if (!testimonialTrack || !items.length) {
+        if (testimonialSection) testimonialSection.hidden = true;
+        return;
+    }
+
+    testimonialTrack.innerHTML = items.map(item => {
+        const pending = !String(item.quote || '').trim();
+        const name = pending ? item.project : (item.client || item.project);
+        const detail = pending || !item.client ? item.detail : `${item.project} · ${item.detail}`;
+
+        return `
+            <figure class="testimonial-card${pending ? ' is-pending' : ''}">
+                <span class="testimonial-mark" aria-hidden="true">“</span>
+                <blockquote>${pending ? 'A few words from this client are on their way.' : escapeHTML(item.quote)}</blockquote>
+                <figcaption>
+                    <strong>${escapeHTML(name)}</strong>
+                    <span>${escapeHTML(detail || '')}</span>
+                    ${pending ? '<em>Testimonial coming soon</em>' : ''}
+                </figcaption>
+            </figure>
+        `;
+    }).join('');
+
+    testimonialCards = [...testimonialTrack.querySelectorAll('.testimonial-card')];
+    updateActiveTestimonial();
+}
+
+function updateActiveTestimonial() {
+    if (!testimonialTrack || !testimonialCards.length) return;
+
+    const start = parseFloat(getComputedStyle(testimonialTrack).paddingLeft) || 0;
+    const atEnd = testimonialTrack.scrollLeft >= testimonialTrack.scrollWidth - testimonialTrack.clientWidth - 2;
+    let nearest = 0;
+    let nearestDistance = Infinity;
+
+    testimonialCards.forEach((card, index) => {
+        const distance = Math.abs(card.offsetLeft - start - testimonialTrack.scrollLeft);
+        if (distance < nearestDistance) {
+            nearest = index;
+            nearestDistance = distance;
+        }
+    });
+
+    // The last cards may never reach the start edge, so the end of the track counts as the last card.
+    activeTestimonial = atEnd ? testimonialCards.length - 1 : nearest;
+    testimonialCards.forEach((card, index) => card.classList.toggle('is-active', index === activeTestimonial));
+
+    const pad = value => String(value).padStart(2, '0');
+    if (testimonialCount) testimonialCount.textContent = `${pad(activeTestimonial + 1)} / ${pad(testimonialCards.length)}`;
+    if (testimonialPrev) testimonialPrev.disabled = activeTestimonial === 0;
+    if (testimonialNext) testimonialNext.disabled = activeTestimonial === testimonialCards.length - 1;
+}
+
+function showTestimonial(index) {
+    const card = testimonialCards[clamp(index, 0, testimonialCards.length - 1)];
+    if (!card || !testimonialTrack) return;
+    const start = parseFloat(getComputedStyle(testimonialTrack).paddingLeft) || 0;
+    testimonialTrack.scrollTo({
+        left: card.offsetLeft - start,
+        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
+    });
+}
+
+renderTestimonials();
+
+let testimonialFrame = 0;
+testimonialTrack?.addEventListener('scroll', () => {
+    if (testimonialFrame) return;
+    testimonialFrame = requestAnimationFrame(() => {
+        testimonialFrame = 0;
+        updateActiveTestimonial();
+    });
+}, { passive: true });
+window.addEventListener('resize', updateActiveTestimonial, { passive: true });
+
+testimonialPrev?.addEventListener('click', () => showTestimonial(activeTestimonial - 1));
+testimonialNext?.addEventListener('click', () => showTestimonial(activeTestimonial + 1));
+
+testimonialTrack?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showTestimonial(activeTestimonial - 1);
+    }
+    if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showTestimonial(activeTestimonial + 1);
+    }
+});
+
+// Drag to scroll with a mouse; touch already scrolls natively.
+let testimonialDrag = null;
+testimonialTrack?.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    testimonialDrag = { x: event.clientX, left: testimonialTrack.scrollLeft, moved: false };
+});
+window.addEventListener('pointermove', event => {
+    if (!testimonialDrag || !testimonialTrack) return;
+    const delta = event.clientX - testimonialDrag.x;
+    if (!testimonialDrag.moved && Math.abs(delta) < 4) return;
+    testimonialDrag.moved = true;
+    testimonialTrack.classList.add('is-dragging');
+    testimonialTrack.scrollLeft = testimonialDrag.left - delta;
+});
+window.addEventListener('pointerup', () => {
+    if (!testimonialDrag || !testimonialTrack) return;
+    const moved = testimonialDrag.moved;
+    testimonialDrag = null;
+    testimonialTrack.classList.remove('is-dragging');
+    if (moved) {
+        updateActiveTestimonial();
+        showTestimonial(activeTestimonial);
+    }
+});
+
+// ── Project brief ──────────────────────────────────────────────────────────
+// A five-step form. With data-endpoint set it posts to that form service;
+// otherwise the last step hands the brief to email or Messenger.
+const briefForm = document.getElementById('briefForm');
+if (briefForm) initBrief(briefForm);
+
+// Hide the floating "Message us" button while the inquiry section is on screen,
+// where it would cover the form's buttons and repeats the chat links there.
+const inquirySection = document.getElementById('inquire');
+if (inquirySection && socialFloat) {
+    new IntersectionObserver(([entry]) => {
+        socialFloat.classList.toggle('is-tucked', entry.isIntersecting);
+    }, { threshold: 0.05 }).observe(inquirySection);
+}
+
+function initBrief(form) {
+    const steps = [...form.querySelectorAll('.brief-step')];
+    const lastStep = steps.length - 1;
+    const stepNames = ['Space', 'Scope', 'Details', 'Contact', 'Review'];
+    const progressItems = [...form.querySelectorAll('#briefProgress li')];
+    const bar = form.querySelector('#briefBar');
+    const status = form.querySelector('#briefStatus');
+    const nav = form.querySelector('#briefNav');
+    const back = form.querySelector('#briefBack');
+    const next = form.querySelector('#briefNext');
+    const hint = form.querySelector('.brief-hint');
+    const summary = form.querySelector('#briefSummary');
+    const send = form.querySelector('#briefSend');
+    const done = form.querySelector('#briefDone');
+    const doneTitle = form.querySelector('#briefDoneTitle');
+    const doneText = form.querySelector('#briefDoneText');
+    const restart = form.querySelector('#briefRestart');
+    const size = form.querySelector('#briefSize');
+    const sizeValue = form.querySelector('#briefSizeValue');
+    const sizeHint = form.querySelector('#briefSizeHint');
+    const sizeUnknown = form.elements.sizeUnknown;
+    const notes = form.elements.notes;
+    const notesCount = form.querySelector('#briefNotesCount');
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const email = form.dataset.email || '';
+    const messenger = form.dataset.messenger || '';
+    const draftKey = 'prima-brief-draft';
+    let current = 0;
+    let reached = 0;
+    let pointerPick = false;
+
+    const field = name => String(new FormData(form).get(name) || '').trim();
+    const fields = name => new FormData(form).getAll(name);
+    const emailOk = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    const phoneOk = value => value.replace(/\D/g, '').length >= 7;
+
+    function sizeText() {
+        if (sizeUnknown?.checked) return 'Not sure yet';
+        return Number(size.value) >= Number(size.max) ? `${size.max}+ sqm` : `About ${size.value} sqm`;
+    }
+
+    function updateSize() {
+        const value = Number(size.value);
+        const percent = ((value - Number(size.min)) / (Number(size.max) - Number(size.min))) * 100;
+        size.style.setProperty('--fill', `${percent}%`);
+        size.disabled = Boolean(sizeUnknown?.checked);
+        sizeValue.textContent = sizeUnknown?.checked ? 'Not sure' : (value >= Number(size.max) ? `${size.max}+ sqm` : `${value} sqm`);
+        sizeHint.textContent = sizeUnknown?.checked
+            ? 'We can measure it together'
+            : value <= 25 ? 'A studio unit'
+                : value <= 60 ? 'A one- or two-bedroom condo'
+                    : value <= 120 ? 'A large condo or townhouse'
+                        : value <= 250 ? 'A family house'
+                            : 'A large house or commercial space';
+    }
+
+    function updateNotesCount() {
+        if (notesCount) notesCount.textContent = `${notes.value.length} / ${notes.maxLength}`;
+    }
+
+    // Returns [message, field name to focus] or null when the step is complete.
+    function problem(step) {
+        if (step === 0 && !field('space')) return ['Choose the kind of space to continue.', 'space'];
+        if (step === 1 && !fields('scope').length) return ['Choose at least one option.', 'scope'];
+        if (step === 2 && field('location').length < 2) return ['Tell us roughly where the space is.', 'location'];
+        if (step === 3) {
+            const phone = field('phone');
+            const address = field('email');
+            if (field('name').length < 2) return ['Please add your name.', 'name'];
+            if (!phone && !address) return ['Add a mobile number or an email so we can reply.', 'phone'];
+            if (phone && !phoneOk(phone)) return ['That mobile number looks incomplete.', 'phone'];
+            if (address && !emailOk(address)) return ['That email address looks incomplete.', 'email'];
+        }
+        return null;
+    }
+
+    function showProblem(step, [message, name]) {
+        const panel = steps[step];
+        const error = panel.querySelector('.brief-error');
+        if (error) error.textContent = message;
+        panel.classList.add('has-error');
+        panel.classList.remove('is-shaking');
+        void panel.offsetWidth;
+        panel.classList.add('is-shaking');
+        const target = form.elements[name];
+        (target instanceof RadioNodeList ? target[0] : target)?.focus({ preventScroll: true });
+    }
+
+    function clearProblem(step) {
+        const panel = steps[step];
+        if (!panel) return;
+        panel.classList.remove('has-error', 'is-shaking');
+        const error = panel.querySelector('.brief-error');
+        if (error) error.textContent = '';
+    }
+
+    function keepInView() {
+        const top = form.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * .45) {
+            form.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+    }
+
+    function showStep(index, { focus = true } = {}) {
+        const direction = index >= current ? 'forward' : 'back';
+        current = index;
+        reached = Math.max(reached, index);
+
+        steps.forEach((step, stepIndex) => {
+            const isActive = stepIndex === index;
+            step.hidden = !isActive;
+            step.classList.remove('is-entering-forward', 'is-entering-back');
+            if (isActive) {
+                void step.offsetWidth;
+                step.classList.add(`is-entering-${direction}`);
+            }
+        });
+
+        progressItems.forEach((item, itemIndex) => {
+            const button = item.querySelector('button');
+            item.classList.toggle('is-current', itemIndex === index);
+            item.classList.toggle('is-done', itemIndex !== index && itemIndex < lastStep && itemIndex <= reached && !problem(itemIndex));
+            button.disabled = itemIndex > reached;
+            if (itemIndex === index) button.setAttribute('aria-current', 'step');
+            else button.removeAttribute('aria-current');
+        });
+
+        if (bar) bar.style.transform = `scaleX(${(index + 1) / steps.length})`;
+        back.style.visibility = index === 0 ? 'hidden' : 'visible';
+        next.hidden = index === lastStep;
+        if (hint) hint.hidden = index === lastStep;
+        next.querySelector('span').textContent = index === lastStep - 1 ? 'Review my brief' : 'Continue';
+        if (index === lastStep) buildReview();
+        if (status) status.textContent = `Step ${index + 1} of ${steps.length}: ${stepNames[index]}`;
+
+        if (focus) {
+            steps[index].querySelector('.brief-q')?.focus({ preventScroll: true });
+            keepInView();
+        }
+        saveDraft();
+    }
+
+    function advance() {
+        const issue = problem(current);
+        if (issue) {
+            showProblem(current, issue);
+            return;
+        }
+        if (current < lastStep) showStep(current + 1);
+    }
+
+    function goTo(target) {
+        if (target > reached) return;
+        // Moving forward still requires every step on the way to be complete.
+        for (let step = current; step < target; step += 1) {
+            const issue = problem(step);
+            if (issue) {
+                showStep(step);
+                showProblem(step, issue);
+                return;
+            }
+        }
+        showStep(target);
+    }
+
+    function briefRows() {
+        return [
+            ['Space', field('space'), 0],
+            ['Scope', fields('scope').join(', '), 1],
+            ['Location', field('location'), 2],
+            ['Floor area', sizeText(), 2],
+            ['Budget', field('budget') || 'Not specified', 2],
+            ['Start', field('timeline') || 'Not specified', 2],
+            ['Name', field('name'), 3],
+            ['Mobile', field('phone') || '—', 3],
+            ['Email', field('email') || '—', 3],
+            ['Reach me by', field('contactVia') || 'Any', 3],
+            ['Notes', field('notes') || '—', 3]
+        ];
+    }
+
+    function briefText() {
+        return [
+            'New project brief from the Prima Construk website',
+            '',
+            ...briefRows().map(([label, value]) => `${label}: ${value}`)
+        ].join('\n');
+    }
+
+    function buildReview() {
+        summary.innerHTML = briefRows().map(([label, value, step]) => `
+            <div>
+                <dt>${escapeHTML(label)}</dt>
+                <dd>${escapeHTML(value)}</dd>
+                <button type="button" data-goto="${step}" aria-label="Edit ${escapeHTML(label.toLowerCase())}">Edit</button>
+            </div>
+        `).join('');
+
+        send.innerHTML = endpoint
+            ? `<button type="button" class="brief-submit" data-send="endpoint"><span>Send my brief</span> <b aria-hidden="true">↗</b></button>`
+            : `
+                <button type="button" class="brief-submit" data-send="email"><span>Send by email</span> <b aria-hidden="true">↗</b></button>
+                <button type="button" class="brief-submit is-secondary" data-send="messenger"><span>Send on Messenger</span> <b aria-hidden="true">↗</b></button>
+                <p>Messenger: we copy your brief so you can paste it straight into the chat.</p>
+            `;
+    }
+
+    async function copyText(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            const scratch = document.createElement('textarea');
+            scratch.value = text;
+            scratch.setAttribute('readonly', '');
+            scratch.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+            document.body.append(scratch);
+            scratch.select();
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch {
+                copied = false;
+            }
+            scratch.remove();
+            return copied;
+        }
+    }
+
+    function finish(mode, copied = false) {
+        const firstName = field('name').split(/\s+/)[0];
+        const via = field('contactVia');
+
+        steps.forEach(step => { step.hidden = true; });
+        nav.hidden = true;
+        progressItems.forEach(item => {
+            item.classList.remove('is-current');
+            item.classList.add('is-done');
+            item.querySelector('button').disabled = true;
+        });
+        if (bar) bar.style.transform = 'scaleX(1)';
+
+        doneTitle.textContent = firstName ? `Thank you, ${firstName}.` : 'Thank you.';
+        doneText.textContent = mode === 'endpoint'
+            ? `Your brief is with the Prima team. We'll reach out${via ? ` by ${via.toLowerCase()}` : ''} soon.`
+            : mode === 'email'
+                ? `Your email app should now be open with the brief filled in. Just press send. If nothing opened, email us at ${email}.`
+                : copied
+                    ? 'We copied your brief. Paste it into the Messenger chat that just opened and send it.'
+                    : 'Messenger is opening. Tell us about your space there and we will take it from here.';
+        done.hidden = false;
+        done.focus({ preventScroll: true });
+        keepInView();
+        clearDraft();
+    }
+
+    async function sendBrief(mode, button) {
+        const error = steps[lastStep].querySelector('.brief-error');
+        if (error) error.textContent = '';
+
+        // Bots fill the hidden field; let them think it worked.
+        if (form.elements.website?.value) {
+            finish(mode);
+            return;
+        }
+
+        const subject = `Project brief: ${field('space')} — ${field('name')}`;
+
+        if (mode === 'email') {
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText())}`;
+            finish('email');
+            return;
+        }
+
+        if (mode === 'messenger') {
+            const copied = await copyText(briefText());
+            window.open(messenger, '_blank', 'noopener');
+            finish('messenger', copied);
+            return;
+        }
+
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        button.disabled = true;
+        label.textContent = 'Sending…';
+
+        try {
+            const payload = new FormData(form);
+            payload.delete('website');
+            payload.set('scope', fields('scope').join(', '));
+            payload.set('size', sizeText());
+            payload.delete('sizeUnknown');
+            payload.set('_subject', subject);
+            payload.set('summary', briefText());
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: payload
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            finish('endpoint');
+        } catch {
+            button.disabled = false;
+            label.textContent = original;
+            if (error) error.textContent = `We couldn't send that just now. Please try again, or email us at ${email}.`;
+        }
+    }
+
+    function saveDraft() {
+        try {
+            const values = {};
+            for (const [name, value] of new FormData(form)) {
+                if (name === 'website') continue;
+                (values[name] ||= []).push(value);
+            }
+            localStorage.setItem(draftKey, JSON.stringify({ values, step: current, reached }));
+        } catch {
+            // Storage can be unavailable (private mode); drafts are a convenience only.
+        }
+    }
+
+    function clearDraft() {
+        try {
+            localStorage.removeItem(draftKey);
+        } catch {
+            // Ignore unavailable storage.
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(draftKey) || 'null');
+            if (!saved?.values) return 0;
+            for (const element of form.elements) {
+                if (!element.name || element.name === 'website') continue;
+                const values = saved.values[element.name];
+                if (!values) continue;
+                if (element.type === 'radio' || element.type === 'checkbox') element.checked = values.includes(element.value);
+                else element.value = values[0] ?? '';
+            }
+            reached = clamp(Number(saved.reached) || 0, 0, lastStep);
+            return clamp(Number(saved.step) || 0, 0, reached);
+        } catch {
+            return 0;
+        }
+    }
+
+    form.addEventListener('submit', event => event.preventDefault());
+
+    form.addEventListener('pointerdown', event => {
+        pointerPick = Boolean(event.target.closest('.brief-tile'));
+    });
+
+    form.addEventListener('change', event => {
+        const target = event.target;
+
+        // "Not sure yet" and specific services exclude each other.
+        if (target.name === 'scope') {
+            const unsure = target.value === 'Not sure yet';
+            form.querySelectorAll('input[name="scope"]').forEach(box => {
+                if (target.checked && box !== target && (unsure || box.value === 'Not sure yet')) box.checked = false;
+            });
+        }
+
+        // Picking a tile with the mouse or a tap moves on by itself.
+        if (target.name === 'space' && pointerPick && current === 0) {
+            pointerPick = false;
+            setTimeout(() => {
+                if (current === 0) advance();
+            }, 380);
+        }
+
+        clearProblem(current);
+        saveDraft();
+    });
+
+    form.addEventListener('input', event => {
+        if (event.target === size || event.target === sizeUnknown) updateSize();
+        if (event.target === notes) updateNotesCount();
+        clearProblem(current);
+        saveDraft();
+    });
+
+    form.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' || event.target.matches('textarea, button, a')) return;
+        event.preventDefault();
+        if (current < lastStep) advance();
+    });
+
+    form.addEventListener('click', event => {
+        const jump = event.target.closest('[data-goto]');
+        if (jump && !jump.disabled) {
+            goTo(Number(jump.dataset.goto));
+            return;
+        }
+
+        const sender = event.target.closest('[data-send]');
+        if (sender) sendBrief(sender.dataset.send, sender);
+    });
+
+    next.addEventListener('click', advance);
+    back.addEventListener('click', () => {
+        if (current > 0) showStep(current - 1);
+    });
+
+    restart?.addEventListener('click', () => {
+        form.reset();
+        reached = 0;
+        done.hidden = true;
+        nav.hidden = false;
+        steps.forEach((_, index) => clearProblem(index));
+        updateSize();
+        updateNotesCount();
+        clearDraft();
+        showStep(0);
+    });
+
+    const startStep = restoreDraft();
+    updateSize();
+    updateNotesCount();
+    showStep(startStep, { focus: false });
+}

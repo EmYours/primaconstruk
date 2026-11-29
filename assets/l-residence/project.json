@@ -3,7 +3,7 @@
     "title": "L Residence",
     "location": "Mckinley Hill Village, BGC, Taguig",
     "year": "2025",
-    "category": "Residential",
+    "category": "Homes",
     "order": 2,
     "summary": "A house renovation featuring olive sectional arrangements and travertine stone craftsmanship.",
     "description": "A house renovation completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
@@ -23,9 +23,21 @@
         "detail8.jpg"
     ],
     "highlights": [
-        { "label": "Custom Millwork", "value": "100% Oak" },
-        { "label": "Natural Accents", "value": "Travertine" },
-        { "label": "Color Palette", "value": "Olive & Cream" },
-        { "label": "Scope", "value": "House Renovation" }
+        {
+            "label": "Custom Millwork",
+            "value": "100% Oak"
+        },
+        {
+            "label": "Natural Accents",
+            "value": "Travertine"
+        },
+        {
+            "label": "Color Palette",
+            "value": "Olive & Cream"
+        },
+        {
+            "label": "Scope",
+            "value": "House Renovation"
+        }
     ]
 }

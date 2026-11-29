@@ -57,6 +57,9 @@ async function readLocalProjects() {
             throw new Error(`Could not read ${path.relative(projectRoot, manifestPath)}: ${error.message}`);
         }
 
+        // "hidden": true keeps a project folder off the website.
+        if (manifest.hidden) continue;
+
         const imageFiles = (await readdir(projectDirectory))
             .filter(isImage)
             .sort(numericCollator.compare);
@@ -82,7 +85,7 @@ async function readLocalProjects() {
         projects.push({
             ...manifest,
             id: directory.name,
-            category: manifest.category || 'Residential',
+            category: manifest.category || 'Homes',
             order: Number.isFinite(Number(manifest.order)) ? Number(manifest.order) : 999,
             placeholder: Boolean(manifest.placeholder),
             coverImage,
@@ -147,7 +150,7 @@ async function readCmsProjects() {
         return {
             ...project,
             id: project.id,
-            category: project.category || 'Residential',
+            category: project.category || 'Homes',
             order: Number.isFinite(Number(project.order)) ? Number(project.order) : index + 1,
             placeholder: Boolean(project.placeholder),
             coverImage,

@@ -24,7 +24,9 @@ The source is Sanity CMS when `SANITY_PROJECT_ID` is set (see `CMS.md`), otherwi
 - The build fails if a folder with `project.json` has no image.
 - A project without photos has only `cover.svg` ("Photos coming soon"). `buildProjectDialog()` hides the gallery for that filename. Adding `cover.jpg` replaces it automatically; delete the SVG too.
 - Only real projects belong in the portfolio. The owner had all sample entries removed.
-- Filter buttons are hardcoded in `index.html`. Only categories with projects are listed, so add the button back when the first `Commercial` or `Hospitality` project arrives.
+- `"hidden": true` in a `project.json` keeps that project off the site (used for P Residence while it is under construction; the owner does not want in-progress work shown).
+- Categories are `Homes`, `Condos`, `Kitchens`, `Extensions` (plus `Commercial`, `Hospitality` for later). Archive filter buttons are generated in `renderProjectFilters()` from the categories in use; keep `categoryOrder` in `index.js` and the list in `studio/schemaTypes/projectType.js` in sync.
+- Prefer resized WebP (or JPEG at ≤2000px) for project photos; `ffmpeg` is installed on the owner's machine.
 
 ## Front end
 
@@ -32,4 +34,6 @@ The source is Sanity CMS when `SANITY_PROJECT_ID` is set (see `CMS.md`), otherwi
 - `assets/studio-stories.js` holds the team portrait sequence.
 - `index.js` drives several scroll-linked animations (hero, room assembly, studio stories) and has separate behaviour for widths of 820px or less and for `prefers-reduced-motion`.
 - Project text reaches `innerHTML` through `escapeHTML()`; keep using it, since data can come from the CMS.
-- The inquiry section links to Messenger and Instagram; there is no form.
+- `assets/testimonials.js` feeds the testimonial carousel. Entries with an empty `quote` render as "coming soon" placeholders; never write invented quotes.
+- The inquiry section holds a five-step project brief form (`initBrief()` in `index.js`). With `data-endpoint` empty on `#briefForm`, the review step offers "Send by email" (mailto) and "Send on Messenger" (copies the brief, opens m.me). Setting `data-endpoint` to a form service URL (Formspree-style: POST FormData, `Accept: application/json`) switches it to a single direct send. Answers are kept as a draft in `localStorage` (`prima-brief-draft`).
+- The floating Messenger button gets `.is-tucked` while `#inquire` is on screen so it never covers the form.

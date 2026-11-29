@@ -41,7 +41,9 @@ Use JPG, JPEG, PNG, WebP, AVIF, or SVG images. The build finds `cover`, `before`
 }
 ```
 
-Supported categories are `Residential`, `Commercial`, `Hospitality`, and `In Progress`. `order` controls the position in the archive.
+Supported categories are `Homes`, `Condos`, `Kitchens`, `Extensions`, `Commercial`, and `Hospitality`. The archive's filter buttons are built from the categories in use, so a new category gets its button automatically. `order` controls the position in the archive.
+
+Add `"hidden": true` to keep a project off the website, for example while it is still under construction.
 
 You may set `coverImage`, `beforeImage`, `afterImage`, or `gallery` in the JSON when a project uses custom filenames. If you omit them, the build uses the standard filenames and gathers `detail1`, `detail2`, and later numbered images in order.
 

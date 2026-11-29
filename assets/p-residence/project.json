@@ -19,5 +19,6 @@
             "label": "Status",
             "value": "On-going"
         }
-    ]
+    ],
+    "hidden": true
 }

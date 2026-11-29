@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-const categories = ['Residential', 'Commercial', 'Hospitality', 'In Progress'];
+const categories = ['Homes', 'Condos', 'Kitchens', 'Extensions', 'Commercial', 'Hospitality'];
 
 export const projectType = defineType({
     name: 'project',
@@ -49,7 +49,7 @@ export const projectType = defineType({
             type: 'string',
             group: 'overview',
             options: { list: categories.map(value => ({ title: value, value })), layout: 'radio' },
-            initialValue: 'Residential',
+            initialValue: 'Homes',
             validation: rule => rule.required()
         }),
         defineField({

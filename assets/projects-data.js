@@ -8,7 +8,7 @@ window.PRIMA_PROJECTS = [
         "title": "BGC Residence",
         "location": "Bonifacio Global City, Taguig",
         "year": "2026",
-        "category": "Residential",
+        "category": "Homes",
         "order": 1,
         "summary": "A character-led city residence shaped by warm colour, expressive objects, and sculptural lines.",
         "description": "A compact BGC residence transformed into a vivid, deeply personal home. Rust-toned seating and cocoa drapery bring warmth to the open living area, while playful art, sculptural dining chairs, layered lighting, and an illuminated arched bedroom feature create a distinct point of view from room to room.",
@@ -49,7 +49,7 @@ window.PRIMA_PROJECTS = [
         "title": "L Residence",
         "location": "Mckinley Hill Village, BGC, Taguig",
         "year": "2025",
-        "category": "Residential",
+        "category": "Homes",
         "order": 2,
         "summary": "A house renovation featuring olive sectional arrangements and travertine stone craftsmanship.",
         "description": "A house renovation completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
@@ -89,41 +89,10 @@ window.PRIMA_PROJECTS = [
         "placeholder": false
     },
     {
-        "title": "P Residence",
-        "location": "Alto at Filinvest East Homes, Cainta, Rizal",
-        "year": "",
-        "category": "In Progress",
-        "order": 3,
-        "summary": "A ground-up residence from design through styling, currently under construction.",
-        "description": "A ground-up home in Alto at Filinvest East Homes, Cainta, Rizal. Prima Construk is handling design, construction, and styling. Construction is on-going.",
-        "highlights": [
-            {
-                "label": "Project Type",
-                "value": "Ground-up"
-            },
-            {
-                "label": "Scope",
-                "value": "Design, Build & Style"
-            },
-            {
-                "label": "Status",
-                "value": "On-going"
-            }
-        ],
-        "id": "p-residence",
-        "placeholder": false,
-        "coverImage": "cover.svg",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.svg"
-        ]
-    },
-    {
         "title": "Ash Condo",
         "location": "Twin Oak Condominium, Mandaluyong",
         "year": "",
-        "category": "Residential",
+        "category": "Condos",
         "order": 4,
         "summary": "A condominium interior designed and fitted out by one team.",
         "description": "A condominium interior at Twin Oak Condominium, Mandaluyong. Prima Construk delivered both the interior design and the full fit-out.",
@@ -154,7 +123,7 @@ window.PRIMA_PROJECTS = [
         "title": "Wong Condo",
         "location": "Goldland Towers, Greenhills, San Juan",
         "year": "",
-        "category": "Residential",
+        "category": "Condos",
         "order": 5,
         "summary": "A condominium interior designed and fitted out by one team.",
         "description": "A condominium interior at Goldland Towers, Greenhills, San Juan. Prima Construk delivered both the interior design and the full fit-out.",
@@ -185,7 +154,7 @@ window.PRIMA_PROJECTS = [
         "title": "Sotto Condo",
         "location": "Eastwood, Quezon City",
         "year": "",
-        "category": "Residential",
+        "category": "Condos",
         "order": 6,
         "summary": "A condominium interior designed and fitted out by one team.",
         "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
@@ -221,7 +190,7 @@ window.PRIMA_PROJECTS = [
         "title": "Vilan Kitchen",
         "location": "Villa Nova, Novaliches, Quezon City",
         "year": "",
-        "category": "Residential",
+        "category": "Kitchens",
         "order": 7,
         "summary": "A modular kitchen for a home in Novaliches.",
         "description": "A modular kitchen project in Villa Nova, Novaliches, Quezon City.",
@@ -252,7 +221,7 @@ window.PRIMA_PROJECTS = [
         "title": "Gala Residence",
         "location": "Malimpuec, Pangasinan",
         "year": "",
-        "category": "Residential",
+        "category": "Kitchens",
         "order": 8,
         "summary": "Modular kitchen and cabinetry for a residence in Pangasinan.",
         "description": "Modular kitchen and cabinet works for a residence in Malimpuec, Pangasinan.",
@@ -283,7 +252,7 @@ window.PRIMA_PROJECTS = [
         "title": "Acosta Sunroom",
         "location": "Filinvest East Homes, Cainta, Rizal",
         "year": "",
-        "category": "Residential",
+        "category": "Extensions",
         "order": 9,
         "summary": "A sunroom house extension designed for a home in Cainta.",
         "description": "A sunroom house extension designed for a home in Filinvest East Homes, Cainta, Rizal.",

@@ -150,15 +150,12 @@
                     <div>
                         <h3 id="projectArchiveTitle">The growing<br>Prima portfolio.</h3>
                     </div>
-                    <p>Browse our completed work and current projects.</p>
+                    <p>Homes, condos, kitchens, and extensions—browse the work by the kind of space.</p>
                 </header>
 
                 <div class="project-archive-tools section-pad">
-                    <div class="project-filters" id="projectFilters" role="toolbar" aria-label="Filter projects">
-                        <button class="is-active" type="button" data-project-filter="All" aria-pressed="true">All</button>
-                        <button type="button" data-project-filter="Residential" aria-pressed="false">Residential</button>
-                        <button type="button" data-project-filter="In Progress" aria-pressed="false">In progress</button>
-                    </div>
+                    <!-- Buttons are built in index.js from the categories in use -->
+                    <div class="project-filters" id="projectFilters" role="toolbar" aria-label="Filter projects"></div>
                     <p id="projectArchiveCount" aria-live="polite"></p>
                 </div>
 
@@ -278,10 +275,28 @@
             </div>
         </section>
 
+        <section class="testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
+            <div class="testimonials-head section-pad reveal">
+                <h2 id="testimonialsTitle">In our clients'<br><em>own words.</em></h2>
+                <div class="testimonials-nav">
+                    <span id="testimonialCount" aria-hidden="true">01 / 01</span>
+                    <button type="button" id="testimonialPrev" aria-label="Previous testimonial">←</button>
+                    <button type="button" id="testimonialNext" aria-label="Next testimonial">→</button>
+                </div>
+            </div>
+            <!-- Cards come from assets/testimonials.js -->
+            <div class="testimonial-track section-pad" id="testimonialTrack" role="region" aria-label="Client testimonials" tabindex="0"></div>
+        </section>
+
         <section class="inquiry" id="inquire" aria-labelledby="inquiryTitle">
             <div class="inquiry-intro reveal">
                 <h2 id="inquiryTitle">What do you want<br>to <em>transform?</em></h2>
-                <p>Tell us about your space directly where you already chat. Choose Messenger or Instagram and start a conversation with the Prima team.</p>
+                <p>Answer a few quick questions about your space. It takes about a minute, and it helps us come to the first conversation prepared.</p>
+                <div class="inquiry-chat">
+                    <span>Prefer to chat?</span>
+                    <a href="https://m.me/Primaconstruk" target="_blank" rel="noopener noreferrer">Messenger ↗</a>
+                    <a href="https://ig.me/m/primaconstruk" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                </div>
                 <div class="contact-links">
                     <a href="mailto:primaconstruk@gmail.com">primaconstruk@gmail.com</a>
                     <a href="tel:+639162125661">(+63) 916 212 5661</a>
@@ -289,20 +304,193 @@
                 </div>
             </div>
 
-            <div class="social-contact reveal" aria-label="Chat with Prima Construk">
-                <p class="social-contact-kicker">Choose where you already chat.</p>
-                <div class="social-contact-links">
-                    <a class="social-contact-link" href="https://m.me/Primaconstruk" target="_blank" rel="noopener noreferrer">
-                        <span><small>Facebook</small><strong>Message on Messenger</strong></span>
-                        <b aria-hidden="true">↗</b>
-                    </a>
-                    <a class="social-contact-link" href="https://ig.me/m/primaconstruk" target="_blank" rel="noopener noreferrer">
-                        <span><small>Instagram</small><strong>Send a direct message</strong></span>
-                        <b aria-hidden="true">↗</b>
-                    </a>
+            <!--
+                Project brief. Set data-endpoint to a form service URL (for example
+                https://formspree.io/f/xxxxxxx) to receive briefs directly. While it is
+                empty, the final step sends the brief by email or Messenger instead.
+            -->
+            <form class="brief reveal" id="briefForm" data-endpoint="" data-email="primaconstruk@gmail.com" data-messenger="https://m.me/Primaconstruk" novalidate aria-label="Project brief">
+                <div class="brief-head">
+                    <ol class="brief-progress" id="briefProgress">
+                        <li><button type="button" data-goto="0"><span>01</span>Space</button></li>
+                        <li><button type="button" data-goto="1"><span>02</span>Scope</button></li>
+                        <li><button type="button" data-goto="2"><span>03</span>Details</button></li>
+                        <li><button type="button" data-goto="3"><span>04</span>Contact</button></li>
+                        <li><button type="button" data-goto="4"><span>05</span>Review</button></li>
+                    </ol>
+                    <div class="brief-bar" aria-hidden="true"><span id="briefBar"></span></div>
+                    <p class="sr-only" id="briefStatus" aria-live="polite"></p>
                 </div>
-                <p class="social-contact-note">Meta may ask you to sign in before opening the conversation.</p>
-            </div>
+
+                <div class="brief-steps">
+                    <fieldset class="brief-step" data-step="0">
+                        <legend class="brief-q" tabindex="-1">What are we transforming?</legend>
+                        <div class="brief-tiles">
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="Condo interior">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28V5h13v23M20 12h5v16M4 28h24M11 9h2M15 9h2M11 13h2M15 13h2M11 17h2M15 17h2M12 28v-5h3v5"/></svg>
+                                <strong>Condo interior</strong>
+                                <small>Design and fit-out of a unit</small>
+                            </label>
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="House renovation">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v15h18V13M13 28v-8h6v8"/></svg>
+                                <strong>House renovation</strong>
+                                <small>Rework an existing home</small>
+                            </label>
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="New build (ground-up)">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M8 28V16l8-6 8 6v12M8 4v6M5 4h20M22 4v5M22 9l-2 3h4z" /></svg>
+                                <strong>New build</strong>
+                                <small>Ground-up, from the lot</small>
+                            </label>
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="Kitchen &amp; cabinets">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h24v14H4zM4 20h24M16 14v14M9 17h2M21 17h2M9 23h2M21 23h2M8 10V4M14 10V6M20 10V4M8 4h12"/></svg>
+                                <strong>Kitchen &amp; cabinets</strong>
+                                <small>Modular kitchen and storage</small>
+                            </label>
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="Extension or sunroom">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 12 8l9 8M5 14v14h14V14M19 28h10V18H19M24 18v10M19 23h10M25 5v3M30 10h-3M21 10h2"/></svg>
+                                <strong>Extension or sunroom</strong>
+                                <small>Add space to your home</small>
+                            </label>
+                            <label class="brief-tile">
+                                <input type="radio" name="space" value="Commercial space">
+                                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 6 5h20l2 7M4 12h24v1a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0zM6 17v11h20V17M13 28v-7h6v7"/></svg>
+                                <strong>Commercial space</strong>
+                                <small>Office, shop, or café</small>
+                            </label>
+                        </div>
+                        <p class="brief-error" aria-live="polite"></p>
+                    </fieldset>
+
+                    <fieldset class="brief-step" data-step="1" hidden>
+                        <legend class="brief-q" tabindex="-1">What would you like us to handle?</legend>
+                        <p class="brief-sub">Choose all that apply.</p>
+                        <div class="brief-scope">
+                            <label class="brief-scope-item">
+                                <input type="checkbox" name="scope" value="Design">
+                                <span><b>01</b><strong>Design</strong><small>Layouts, concepts, drawings, and materials</small></span>
+                            </label>
+                            <label class="brief-scope-item">
+                                <input type="checkbox" name="scope" value="Build">
+                                <span><b>02</b><strong>Build</strong><small>Construction, fit-out, and site management</small></span>
+                            </label>
+                            <label class="brief-scope-item">
+                                <input type="checkbox" name="scope" value="Styling">
+                                <span><b>03</b><strong>Styling</strong><small>Furniture, lighting, and the finishing layer</small></span>
+                            </label>
+                            <label class="brief-scope-item">
+                                <input type="checkbox" name="scope" value="Not sure yet">
+                                <span><b>?</b><strong>Not sure yet</strong><small>Help me figure out what I need</small></span>
+                            </label>
+                        </div>
+                        <p class="brief-error" aria-live="polite"></p>
+                    </fieldset>
+
+                    <fieldset class="brief-step" data-step="2" hidden>
+                        <legend class="brief-q" tabindex="-1">Tell us about the space.</legend>
+                        <label class="brief-field">
+                            <span>Where is it?</span>
+                            <input type="text" name="location" list="briefCities" autocomplete="address-level2" placeholder="City or village, e.g. Quezon City">
+                        </label>
+                        <datalist id="briefCities">
+                            <option value="Quezon City"><option value="Makati City"><option value="Taguig City"><option value="Pasig City">
+                            <option value="Mandaluyong City"><option value="San Juan City"><option value="Manila"><option value="Marikina City">
+                            <option value="Parañaque City"><option value="Muntinlupa City"><option value="Cainta, Rizal"><option value="Antipolo, Rizal">
+                        </datalist>
+
+                        <div class="brief-field brief-size">
+                            <span id="briefSizeLabel">Approximate floor area</span>
+                            <div class="brief-size-readout">
+                                <output id="briefSizeValue" for="briefSize">60 sqm</output>
+                                <small id="briefSizeHint">A one- or two-bedroom condo</small>
+                            </div>
+                            <input type="range" id="briefSize" name="size" min="10" max="500" step="5" value="60" aria-labelledby="briefSizeLabel">
+                            <label class="brief-check"><input type="checkbox" name="sizeUnknown" value="yes"> I'm not sure yet</label>
+                        </div>
+
+                        <div class="brief-field">
+                            <span>Budget range</span>
+                            <div class="brief-chips">
+                                <label><input type="radio" name="budget" value="Under ₱500K"><span>Under ₱500K</span></label>
+                                <label><input type="radio" name="budget" value="₱500K – ₱1M"><span>₱500K – ₱1M</span></label>
+                                <label><input type="radio" name="budget" value="₱1M – ₱3M"><span>₱1M – ₱3M</span></label>
+                                <label><input type="radio" name="budget" value="₱3M – ₱5M"><span>₱3M – ₱5M</span></label>
+                                <label><input type="radio" name="budget" value="₱5M and up"><span>₱5M and up</span></label>
+                                <label><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+                            </div>
+                        </div>
+
+                        <div class="brief-field">
+                            <span>When would you like to start?</span>
+                            <div class="brief-chips">
+                                <label><input type="radio" name="timeline" value="As soon as possible"><span>As soon as possible</span></label>
+                                <label><input type="radio" name="timeline" value="In 1–3 months"><span>In 1–3 months</span></label>
+                                <label><input type="radio" name="timeline" value="In 3–6 months"><span>In 3–6 months</span></label>
+                                <label><input type="radio" name="timeline" value="Just exploring"><span>Just exploring</span></label>
+                            </div>
+                        </div>
+                        <p class="brief-error" aria-live="polite"></p>
+                    </fieldset>
+
+                    <fieldset class="brief-step" data-step="3" hidden>
+                        <legend class="brief-q" tabindex="-1">How can we reach you?</legend>
+                        <label class="brief-field">
+                            <span>Your name</span>
+                            <input type="text" name="name" autocomplete="name" placeholder="Full name">
+                        </label>
+                        <div class="brief-pair">
+                            <label class="brief-field">
+                                <span>Mobile number</span>
+                                <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="0917 123 4567">
+                            </label>
+                            <label class="brief-field">
+                                <span>Email</span>
+                                <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+                            </label>
+                        </div>
+                        <div class="brief-field">
+                            <span>Best way to reach you</span>
+                            <div class="brief-chips">
+                                <label><input type="radio" name="contactVia" value="Messenger"><span>Messenger</span></label>
+                                <label><input type="radio" name="contactVia" value="Viber"><span>Viber</span></label>
+                                <label><input type="radio" name="contactVia" value="Phone call"><span>Phone call</span></label>
+                                <label><input type="radio" name="contactVia" value="Email"><span>Email</span></label>
+                            </div>
+                        </div>
+                        <label class="brief-field">
+                            <span>Anything else we should know? <small id="briefNotesCount">0 / 600</small></span>
+                            <textarea name="notes" rows="3" maxlength="600" placeholder="The feeling you want, what isn't working now, must-haves…"></textarea>
+                        </label>
+                        <!-- Spam trap: people never see or fill this -->
+                        <label class="brief-trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        <p class="brief-error" aria-live="polite"></p>
+                    </fieldset>
+
+                    <section class="brief-step brief-review" data-step="4" hidden aria-label="Review your brief">
+                        <h3 class="brief-q" tabindex="-1">Here's your brief.</h3>
+                        <dl class="brief-summary" id="briefSummary"></dl>
+                        <div class="brief-send" id="briefSend"></div>
+                        <p class="brief-error" aria-live="polite"></p>
+                    </section>
+
+                    <div class="brief-done" id="briefDone" hidden tabindex="-1">
+                        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+                        <h3 id="briefDoneTitle">Thank you.</h3>
+                        <p id="briefDoneText">We have your brief and will be in touch soon.</p>
+                        <button type="button" class="text-link" id="briefRestart">Start another brief <span aria-hidden="true">↺</span></button>
+                    </div>
+                </div>
+
+                <div class="brief-nav" id="briefNav">
+                    <button type="button" class="brief-back" id="briefBack">← Back</button>
+                    <span class="brief-hint" aria-hidden="true">Press Enter ↵</span>
+                    <button type="button" class="brief-next" id="briefNext"><span>Continue</span> <b aria-hidden="true">→</b></button>
+                </div>
+            </form>
         </section>
     </main>
 
@@ -335,6 +523,7 @@
 
     <script src="assets/projects-data.js"></script>
     <script src="assets/studio-stories.js"></script>
+    <script src="assets/testimonials.js"></script>
     <script src="index.js"></script>
 </body>
 </html>
