@@ -3,16 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prima Construk | Design. Build. Transform.</title>
-    <meta name="description" content="Prima Construk is a Quezon City design-and-build studio creating intentional residential and commercial spaces across Metro Manila.">
+    <title>Prima Construk | Design &amp; Build Interiors and Renovations in Las Piñas</title>
+    <meta name="description" content="Prima Construk is a Las Piñas design-and-build studio led by architects. We design, build, and style condo interiors, house renovations, kitchens, and sunroom extensions across Metro Manila.">
     <meta name="theme-color" content="#f0ede5">
     <link rel="icon" href="assets/prima-mark.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_PH">
+    <meta property="og:site_name" content="Prima Construk">
     <meta property="og:title" content="Prima Construk | Design. Build. Transform.">
     <meta property="og:description" content="Thoughtful spaces, designed around the way you live.">
-    <meta property="og:image" content="https://primaconstruk.vercel.app/assets/bgc-tower/detail4.jpg">
-    <meta property="og:url" content="https://primaconstruk.vercel.app/">
-    <link rel="canonical" href="https://primaconstruk.vercel.app/">
+    <meta property="og:image" content="https://www.primaconstruk.com/assets/bgc-tower/detail4.jpg">
+    <meta property="og:url" content="https://www.primaconstruk.com/">
+    <link rel="canonical" href="https://www.primaconstruk.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,13 +24,17 @@
       "@context": "https://schema.org",
       "@type": "GeneralContractor",
       "name": "Prima Construk",
-      "url": "https://primaconstruk.vercel.app/",
+      "url": "https://www.primaconstruk.com/",
       "email": "primaconstruk@gmail.com",
       "telephone": "+63 916 212 5661",
-      "areaServed": "Metro Manila, Philippines",
+      "description": "Architect-led design-and-build studio for condo interiors, house renovations, kitchens, and extensions.",
+      "logo": "https://www.primaconstruk.com/assets/reusable-logos/prima-construk-logo-gold.png",
+      "image": "https://www.primaconstruk.com/assets/bgc-tower/detail4.jpg",
+      "areaServed": ["Las Piñas", "Metro Manila", "Rizal", "Cavite"],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Quezon City",
+        "streetAddress": "Royal Estates",
+        "addressLocality": "Las Piñas",
         "addressRegion": "Metro Manila",
         "addressCountry": "PH"
       },
@@ -394,10 +400,10 @@
                         <legend class="brief-q" tabindex="-1">Tell us about the space.</legend>
                         <label class="brief-field">
                             <span>Where is it?</span>
-                            <input type="text" name="location" list="briefCities" autocomplete="address-level2" placeholder="City or village, e.g. Quezon City">
+                            <input type="text" name="location" list="briefCities" autocomplete="address-level2" placeholder="City or village, e.g. Las Piñas">
                         </label>
                         <datalist id="briefCities">
-                            <option value="Quezon City"><option value="Makati City"><option value="Taguig City"><option value="Pasig City">
+                            <option value="Las Piñas City"><option value="Bacoor, Cavite"><option value="Imus, Cavite"><option value="Quezon City"><option value="Makati City"><option value="Taguig City"><option value="Pasig City">
                             <option value="Mandaluyong City"><option value="San Juan City"><option value="Manila"><option value="Marikina City">
                             <option value="Parañaque City"><option value="Muntinlupa City"><option value="Cainta, Rizal"><option value="Antipolo, Rizal">
                         </datalist>
@@ -507,7 +513,7 @@
             <a href="https://www.facebook.com/Primaconstruk/" target="_blank" rel="noreferrer">Facebook ↗</a>
         </div>
         <div class="footer-bottom">
-            <span>Quezon City · Metro Manila</span>
+            <span>Las Piñas · Metro Manila</span>
             <span>© <span id="year"></span> Prima Construk</span>
         </div>
     </footer>
@@ -519,6 +525,14 @@
     <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
         <button class="dialog-close" id="dialogClose" type="button" aria-label="Close project story">×</button>
         <div class="dialog-content" id="dialogContent"></div>
+    </dialog>
+
+    <dialog class="proof-dialog" id="proofDialog" aria-label="Original client message">
+        <button class="proof-close" type="button" data-proof-close aria-label="Close message">×</button>
+        <figure>
+            <img id="proofImage" src="" alt="" decoding="async">
+            <figcaption id="proofCaption"></figcaption>
+        </figure>
     </dialog>
 
     <script src="assets/projects-data.js"></script>

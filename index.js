@@ -624,19 +624,26 @@ function renderTestimonials() {
         return;
     }
 
-    testimonialTrack.innerHTML = items.map(item => {
+    testimonialTrack.innerHTML = items.map((item, index) => {
         const pending = !String(item.quote || '').trim();
         const name = pending ? item.project : (item.client || item.project);
         const detail = pending || !item.client ? item.detail : `${item.project} · ${item.detail}`;
+        const translation = !pending && item.translation
+            ? `<p class="testimonial-translation">${escapeHTML(item.translation)}</p>`
+            : '';
+        const proof = !pending && item.image
+            ? `<button type="button" class="testimonial-proof" data-testimonial-proof="${index}">See the original message <span aria-hidden="true">↗</span></button>`
+            : '';
 
         return `
             <figure class="testimonial-card${pending ? ' is-pending' : ''}">
                 <span class="testimonial-mark" aria-hidden="true">“</span>
                 <blockquote>${pending ? 'A few words from this client are on their way.' : escapeHTML(item.quote)}</blockquote>
+                ${translation}
                 <figcaption>
                     <strong>${escapeHTML(name)}</strong>
                     <span>${escapeHTML(detail || '')}</span>
-                    ${pending ? '<em>Testimonial coming soon</em>' : ''}
+                    ${pending ? '<em>Testimonial coming soon</em>' : proof}
                 </figcaption>
             </figure>
         `;
@@ -728,9 +735,39 @@ window.addEventListener('pointerup', () => {
     testimonialDrag = null;
     testimonialTrack.classList.remove('is-dragging');
     if (moved) {
+        // A drag that ends on a button should not also press it.
+        testimonialDragEnded = true;
+        setTimeout(() => { testimonialDragEnded = false; }, 0);
         updateActiveTestimonial();
         showTestimonial(activeTestimonial);
     }
+});
+
+// "See the original message" opens the client's chat screenshot in a small viewer.
+let testimonialDragEnded = false;
+const proofDialog = document.getElementById('proofDialog');
+const proofImage = document.getElementById('proofImage');
+const proofCaption = document.getElementById('proofCaption');
+
+testimonialTrack?.addEventListener('click', event => {
+    const button = event.target.closest('[data-testimonial-proof]');
+    if (!button || testimonialDragEnded || !proofDialog || !proofImage) return;
+    const item = (window.PRIMA_TESTIMONIALS || [])[Number(button.dataset.testimonialProof)];
+    if (!item?.image) return;
+
+    proofImage.src = item.image;
+    proofImage.alt = item.imageAlt || `Original message from the ${item.project} client`;
+    if (proofCaption) proofCaption.textContent = [item.project, item.detail].filter(Boolean).join(' · ');
+    proofDialog.showModal();
+    document.body.classList.add('dialog-open');
+});
+
+proofDialog?.addEventListener('click', event => {
+    if (event.target === proofDialog || event.target.closest('[data-proof-close]')) proofDialog.close();
+});
+
+proofDialog?.addEventListener('close', () => {
+    document.body.classList.remove('dialog-open');
 });
 
 // ── Project brief ──────────────────────────────────────────────────────────

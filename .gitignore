@@ -9,3 +9,4 @@ studio/.sanity/
 .env.local
 studio/.env
 studio/.env.local
+.playwright-mcp/

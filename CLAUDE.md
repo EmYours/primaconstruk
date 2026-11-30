@@ -15,6 +15,13 @@ Single-page marketing site for Prima Construk, a design-and-build studio. Plain 
 
 Preview by serving `dist/` (or the repo root after a sync) with any static server.
 
+## Domain and SEO files
+
+- The site lives at `https://www.primaconstruk.com` (Namecheap DNS → Vercel). `vercel.json` permanently redirects `primaconstruk.vercel.app` to it.
+- Absolute URLs in `index.html` (canonical, `og:url`, `og:image`, structured data) use that domain.
+- `robots.txt` and `sitemap.xml` sit at the repo root and are copied to `dist/` by the build. Add every new public page to `sitemap.xml`.
+- The studio is in Las Piñas (Royal Estates); keep the location consistent in the description, structured data, and footer.
+
 ## Project data
 
 `scripts/build-site.mjs` writes `assets/projects-data.js` (`window.PRIMA_PROJECTS`) and `assets/projects.json`. **Never edit those by hand**; commit the regenerated files.

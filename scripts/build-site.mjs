@@ -215,6 +215,8 @@ async function buildStaticSite() {
         cp(path.join(projectRoot, 'index.html'), path.join(outputDirectory, 'index.html')),
         cp(path.join(projectRoot, 'index.css'), path.join(outputDirectory, 'index.css')),
         cp(path.join(projectRoot, 'index.js'), path.join(outputDirectory, 'index.js')),
+        cp(path.join(projectRoot, 'robots.txt'), path.join(outputDirectory, 'robots.txt')),
+        cp(path.join(projectRoot, 'sitemap.xml'), path.join(outputDirectory, 'sitemap.xml')),
         cp(assetsDirectory, path.join(outputDirectory, 'assets'), { recursive: true })
     ]);
 }
