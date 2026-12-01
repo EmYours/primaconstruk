@@ -318,7 +318,22 @@
                 </button>`;
         }
 
+        // Fetch a round's photos ahead of time, so the next pair is ready
+        // by the time the visitor has chosen
+        const preloaded = new Set();
+        function preload(index) {
+            (ROUNDS[index] || []).forEach(option => {
+                const key = `${option.folder}/${option.photo}`;
+                if (preloaded.has(key)) return;
+                preloaded.add(key);
+                const img = new Image();
+                img.sizes = window.innerWidth <= 820 ? '50vw' : '34vw';
+                img.srcset = `assets/${option.folder}/small/${option.photo}.webp 600w, assets/${option.folder}/${option.photo}.webp 1200w`;
+            });
+        }
+
         function showRound(animate) {
+            preload(round + 1);
             roundLabel.textContent = `${round + 1} of ${ROUNDS.length}: which room would you rather come home to?`;
             pair.innerHTML = card(ROUNDS[round][0], 0) + card(ROUNDS[round][1], 1);
             [...progress.children].forEach((item, index) => item.classList.toggle('is-done', index < round));
@@ -397,6 +412,15 @@
         });
 
         showRound(false);
+        if ('IntersectionObserver' in window) {
+            const soon = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                soon.disconnect();
+                pair.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+                ROUNDS.forEach((_, index) => preload(index));
+            }, { rootMargin: '900px 0px' });
+            soon.observe(section);
+        }
     }
 
     /* =====================================================================
@@ -418,7 +442,13 @@
 
         const photo = svg('image', { x: 0, y: 0, width: 1200, height: 1500, preserveAspectRatio: 'xMidYMid slice' }, stage);
         // Load the photo only when the section is about to be seen (hidden sections never fetch it)
-        const loadPhoto = () => photo.setAttribute('href', window.innerWidth <= 820 ? 'assets/l-residence/small/detail2.webp' : 'assets/l-residence/detail2.webp');
+        const frame = stage.parentElement;
+        const loadPhoto = () => {
+            frame.classList.add('is-loading');
+            photo.addEventListener('load', () => frame.classList.remove('is-loading'), { once: true });
+            photo.addEventListener('error', () => frame.classList.remove('is-loading'), { once: true });
+            photo.setAttribute('href', window.innerWidth <= 820 ? 'assets/l-residence/small/detail2.webp' : 'assets/l-residence/detail2.webp');
+        };
         if ('IntersectionObserver' in window) {
             const nearby = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
