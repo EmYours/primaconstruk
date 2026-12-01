@@ -219,6 +219,7 @@ async function buildStaticSite() {
         cp(path.join(projectRoot, 'robots.txt'), path.join(outputDirectory, 'robots.txt')),
         cp(path.join(projectRoot, 'sitemap.xml'), path.join(outputDirectory, 'sitemap.xml')),
         cp(assetsDirectory, path.join(outputDirectory, 'assets'), { recursive: true }),
+        cp(path.join(projectRoot, 'start-a-project'), path.join(outputDirectory, 'start-a-project'), { recursive: true }),
         // Present only while the site is in maintenance mode.
         existsSync(path.join(projectRoot, 'maintenance.html'))
             ? cp(path.join(projectRoot, 'maintenance.html'), path.join(outputDirectory, 'maintenance.html'))

@@ -1,0 +1,328 @@
+/* Start-a-project page. Builds on index.css (tokens, header, footer, brief form). */
+
+.start-page .site-header {
+    background: rgba(240, 237, 229, .96);
+    border-bottom-color: var(--line);
+}
+
+/* ---------- Intro and process ---------- */
+.start-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 8vw, 9rem);
+    padding: calc(5rem + clamp(3.5rem, 8vw, 8rem)) var(--pad) clamp(5rem, 9vw, 9rem);
+}
+
+.start-intro-copy {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+}
+
+.start-intro h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.8rem, 7vw, 7.5rem);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: .88;
+}
+
+.start-intro h1 em {
+    color: var(--rust);
+    font-weight: 400;
+}
+
+.start-intro-copy > p {
+    max-width: 27rem;
+    color: var(--ink-soft);
+}
+
+.start-process {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.start-process > li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.start-process-number {
+    padding-top: .55rem;
+    color: var(--ink-soft);
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    font-variant-numeric: tabular-nums;
+}
+
+.start-process h2 {
+    margin-bottom: .75rem;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.2vw, 2.9rem);
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.start-process p {
+    max-width: 36rem;
+    color: var(--ink-soft);
+}
+
+.start-fees {
+    display: grid;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+}
+
+.start-fees > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.start-fees dt {
+    color: var(--ink-soft);
+    font-size: .9rem;
+}
+
+.start-fees dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/* ---------- Form ---------- */
+.start-form {
+    scroll-margin-top: 4rem;
+}
+
+.start-form .inquiry-intro {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+}
+
+.start-form .brief-progress {
+    grid-template-columns: repeat(var(--steps, 7), minmax(0, 1fr));
+}
+
+.start-form .brief-steps {
+    min-height: 30rem;
+}
+
+.start-q[hidden],
+.start-extra[hidden],
+.start-pair[hidden] {
+    display: none;
+}
+
+.start-pair {
+    align-items: start;
+}
+
+.start-help {
+    color: var(--brief-muted);
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.start-note {
+    margin-top: .25rem;
+    color: var(--brief-muted);
+    font-size: .8rem;
+}
+
+.start-extra {
+    margin-top: -.75rem;
+}
+
+/* Inputs the shared brief styles don't cover */
+.brief-field :is(input[type="date"], input[type="time"], input[type="number"]) {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: .5rem 0 .7rem;
+    border: 0;
+    border-bottom: 1px solid var(--brief-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--paper-light);
+    color-scheme: dark;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.brief-field :is(input[type="date"], input[type="time"], input[type="number"]):focus-visible {
+    border-bottom-color: var(--gold);
+    box-shadow: 0 1px 0 var(--gold);
+    outline: none;
+}
+
+.brief-field input[type="number"]:disabled {
+    opacity: .4;
+}
+
+.start-area-input {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    max-width: 16rem;
+}
+
+.start-area-input em {
+    color: var(--brief-muted);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+}
+
+/* Card choices carry a short tag, such as a fee */
+.start-cards .brief-scope-item > span {
+    grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+}
+
+.start-cards .brief-scope-item b {
+    font-family: var(--sans);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.start-cards .brief-scope-item strong {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+/* Review */
+.start-review {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.start-review-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .5rem;
+}
+
+.start-review-head h4 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.start-review-head button,
+.start-link,
+.start-reset {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: rgba(248, 246, 240, .72);
+    font-size: .75rem;
+    transition: color .3s;
+}
+
+.start-review-head button:hover,
+.start-link:hover,
+.start-reset:hover {
+    color: var(--paper-light);
+}
+
+.start-review .brief-summary > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+}
+
+.start-reset {
+    align-self: flex-start;
+    margin-top: 2rem;
+}
+
+.start-reset[hidden] {
+    display: none;
+}
+
+.start-done-files {
+    max-width: 30rem;
+    color: rgba(248, 246, 240, .76);
+}
+
+.start-done-files a {
+    border-bottom: 1px solid currentColor;
+}
+
+.start-noscript {
+    color: var(--paper-light);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1100px) {
+    .start-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .start-intro-copy,
+    .start-form .inquiry-intro {
+        position: static;
+    }
+}
+
+@media (max-width: 820px) {
+    .start-intro {
+        gap: 3rem;
+        padding: calc(4rem + 3rem) var(--pad) 4.5rem;
+    }
+
+    .start-intro h1 {
+        font-size: clamp(3.4rem, 15vw, 4.75rem);
+    }
+
+    .start-process > li {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+
+    .start-form {
+        gap: 3rem;
+        padding: 4.5rem var(--pad);
+    }
+
+    /* Seven steps: numbers only; each step's question names it */
+    .start-form .brief-progress button {
+        font-size: 0;
+    }
+
+    .start-form .brief-progress button span {
+        font-size: 1.1rem;
+    }
+
+    .start-review .brief-summary > div {
+        grid-template-columns: 1fr;
+        gap: .2rem;
+    }
+
+    .start-cards .brief-scope-item > span {
+        grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+        gap: .25rem .75rem;
+    }
+
+    .start-cards .brief-scope-item b {
+        font-size: .6875rem;
+    }
+}
