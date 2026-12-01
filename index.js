@@ -616,21 +616,34 @@ function projectWithPaths(project) {
         return `${base}${path}`;
     };
 
+    // A 600px copy in small/ (made by scripts/optimize-images.py) lets phones and
+    // thumbnails download far less; the browser picks the size it needs.
+    const smallImages = new Set(project.smallImages || []);
+    const srcsetFor = path => (path && smallImages.has(path)
+        ? `${base}small/${path} 600w, ${base}${path} 1200w`
+        : '');
+
     return {
         ...project,
         coverImage: imagePath(project.coverImage),
+        coverSrcset: srcsetFor(project.coverImage),
         beforeImage: imagePath(project.beforeImage),
         afterImage: imagePath(project.afterImage),
         gallery: (project.gallery || []).map(item => {
             const source = typeof item === 'string' ? item : (item.src || item.url || '');
             return {
                 src: imagePath(source),
+                srcset: srcsetFor(source),
                 alt: typeof item === 'string' ? '' : (item.alt || ''),
                 caption: typeof item === 'string' ? '' : (item.caption || '')
             };
         }).filter(item => item.src)
     };
 }
+
+const srcsetAttributes = (srcset, sizes) => (srcset
+    ? ` srcset="${escapeHTML(srcset)}" sizes="${escapeHTML(sizes)}"`
+    : '');
 
 const archivePageSize = 6;
 let archiveFilter = 'All';
@@ -651,7 +664,7 @@ function archiveProjectMarkup(project, index) {
     return `
         <article class="project-index-item" style="--archive-delay: ${(index % archivePageSize) * 55}ms">
             <button class="project-index-image project-open" type="button" data-project-id="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} project">
-                <img src="${escapeHTML(data.coverImage)}" alt="${escapeHTML(project.title)} cover" loading="lazy" decoding="async">
+                <img src="${escapeHTML(data.coverImage)}"${srcsetAttributes(data.coverSrcset, '(max-width: 820px) 50vw, 30vw')} alt="${escapeHTML(project.title)} cover" loading="lazy" decoding="async">
                 <span>${escapeHTML(status)}</span>
                 <b aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b>
             </button>
@@ -753,7 +766,7 @@ function buildProjectDialog(project) {
     const photos = data.coverImage.endsWith('/cover.svg') ? [] : data.gallery;
     const gallery = photos.map((item, index) => `
         <figure>
-            <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt || `${data.title} project view ${index + 1}`)}" loading="lazy">
+            <img src="${escapeHTML(item.src)}"${srcsetAttributes(item.srcset, '(max-width: 820px) 100vw, 50vw')} alt="${escapeHTML(item.alt || `${data.title} project view ${index + 1}`)}" loading="lazy" decoding="async">
         </figure>
     `).join('');
 
@@ -765,7 +778,7 @@ function buildProjectDialog(project) {
                     <p>${escapeHTML(data.summary)}</p>
                 </div>
                 <figure class="dialog-cover">
-                    <img src="${escapeHTML(data.coverImage)}" alt="${escapeHTML(data.title)}">
+                    <img src="${escapeHTML(data.coverImage)}"${srcsetAttributes(data.coverSrcset, '(max-width: 820px) 100vw, 60vw')} alt="${escapeHTML(data.title)}">
                 </figure>
             </div>
             <div class="dialog-details">
@@ -890,14 +903,57 @@ function updateActiveTestimonial() {
     if (testimonialNext) testimonialNext.disabled = activeTestimonial === testimonialCards.length - 1;
 }
 
-function showTestimonial(index) {
-    const card = testimonialCards[clamp(index, 0, testimonialCards.length - 1)];
-    if (!card || !testimonialTrack) return;
+// Where each card sits when it is snapped to the start of the track.
+function testimonialStops() {
     const start = parseFloat(getComputedStyle(testimonialTrack).paddingLeft) || 0;
-    testimonialTrack.scrollTo({
-        left: card.offsetLeft - start,
-        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
-    });
+    const max = testimonialTrack.scrollWidth - testimonialTrack.clientWidth;
+    return testimonialCards.map(card => clamp(card.offsetLeft - start, 0, max));
+}
+
+// Glide the track to a position on a critically damped spring, carrying the
+// speed of a flick so the motion continues instead of restarting.
+let testimonialGlide = 0;
+function glideTestimonials(target, velocity = 0) {
+    if (!testimonialTrack) return;
+    cancelAnimationFrame(testimonialGlide);
+    const max = testimonialTrack.scrollWidth - testimonialTrack.clientWidth;
+    const to = clamp(target, 0, max);
+    if (reducedMotionQuery.matches) {
+        testimonialTrack.scrollLeft = to;
+        testimonialTrack.classList.remove('is-gliding');
+        return;
+    }
+    testimonialTrack.classList.add('is-gliding');
+    const stiffness = .011;
+    let offset = testimonialTrack.scrollLeft - to;
+    let speed = velocity;
+    let last = performance.now();
+    const step = now => {
+        const dt = Math.min(32, now - last);
+        last = now;
+        speed += (-2 * stiffness * speed - stiffness * stiffness * offset) * dt;
+        offset += speed * dt;
+        testimonialTrack.scrollLeft = to + offset;
+        if (Math.abs(offset) < .5 && Math.abs(speed) < .02) {
+            testimonialTrack.scrollLeft = to;
+            testimonialTrack.classList.remove('is-gliding');
+            testimonialGlide = 0;
+            return;
+        }
+        testimonialGlide = requestAnimationFrame(step);
+    };
+    testimonialGlide = requestAnimationFrame(step);
+}
+
+function stopTestimonialGlide() {
+    cancelAnimationFrame(testimonialGlide);
+    testimonialGlide = 0;
+    testimonialTrack?.classList.remove('is-gliding');
+}
+
+function showTestimonial(index) {
+    if (!testimonialTrack || !testimonialCards.length) return;
+    glideTestimonials(testimonialStops()[clamp(index, 0, testimonialCards.length - 1)]);
 }
 
 renderTestimonials();
@@ -926,32 +982,72 @@ testimonialTrack?.addEventListener('keydown', event => {
     }
 });
 
-// Drag to scroll with a mouse; touch already scrolls natively.
+// Drag to scroll with a mouse; touch already scrolls natively. The drag
+// follows the pointer, stretches a little past either end, and on release
+// glides to the card the flick was heading for.
 let testimonialDrag = null;
 testimonialTrack?.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    testimonialDrag = { x: event.clientX, left: testimonialTrack.scrollLeft, moved: false };
+    stopTestimonialGlide();
+    testimonialDrag = {
+        x: event.clientX,
+        left: testimonialTrack.scrollLeft,
+        moved: false,
+        samples: [{ t: performance.now(), left: testimonialTrack.scrollLeft }]
+    };
 });
+testimonialTrack?.addEventListener('wheel', stopTestimonialGlide, { passive: true });
 window.addEventListener('pointermove', event => {
     if (!testimonialDrag || !testimonialTrack) return;
     const delta = event.clientX - testimonialDrag.x;
     if (!testimonialDrag.moved && Math.abs(delta) < 4) return;
     testimonialDrag.moved = true;
     testimonialTrack.classList.add('is-dragging');
-    testimonialTrack.scrollLeft = testimonialDrag.left - delta;
+    const max = testimonialTrack.scrollWidth - testimonialTrack.clientWidth;
+    const wanted = testimonialDrag.left - delta;
+    const left = clamp(wanted, 0, max);
+    testimonialTrack.scrollLeft = left;
+    // Past an end, the cards stretch with resistance instead of stopping dead
+    const over = wanted - left;
+    testimonialDrag.pull = -Math.sign(over) * Math.min(80, Math.abs(over) * .35);
+    testimonialTrack.style.setProperty('--pull', `${testimonialDrag.pull.toFixed(1)}px`);
+    const now = performance.now();
+    testimonialDrag.samples.push({ t: now, left: wanted });
+    testimonialDrag.samples = testimonialDrag.samples.filter(sample => now - sample.t < 100);
 });
 window.addEventListener('pointerup', () => {
     if (!testimonialDrag || !testimonialTrack) return;
-    const moved = testimonialDrag.moved;
+    const { moved, samples, pull = 0 } = testimonialDrag;
     testimonialDrag = null;
-    testimonialTrack.classList.remove('is-dragging');
-    if (moved) {
-        // A drag that ends on a button should not also press it.
-        testimonialDragEnded = true;
-        setTimeout(() => { testimonialDragEnded = false; }, 0);
-        updateActiveTestimonial();
-        showTestimonial(activeTestimonial);
+    testimonialTrack.style.setProperty('--pull', '0px');
+    if (pull && !reducedMotionQuery.matches) {
+        // Ease the stretched cards back into line
+        testimonialCards.forEach(card => card.animate(
+            [{ translate: `${pull}px 0` }, { translate: '0px 0' }],
+            { duration: 650, easing: 'cubic-bezier(.16, 1, .3, 1)' }
+        ));
     }
+    if (!moved) return;
+    // A drag that ends on a button should not also press it.
+    testimonialDragEnded = true;
+    setTimeout(() => { testimonialDragEnded = false; }, 0);
+
+    // Speed over the last moments of the drag, in pixels per millisecond
+    const first = samples[0];
+    const latest = samples[samples.length - 1];
+    const elapsed = Math.max(1, latest.t - first.t);
+    const velocity = clamp((latest.left - first.left) / elapsed, -4, 4);
+
+    // Aim where the flick would coast to, then take the nearest card there,
+    // never skipping more than two cards from where the drag ended
+    const stops = testimonialStops();
+    const here = testimonialTrack.scrollLeft;
+    const projected = here + velocity * 260;
+    const nearestTo = value => stops.reduce((best, stop, index) => (Math.abs(stop - value) < Math.abs(stops[best] - value) ? index : best), 0);
+    const from = nearestTo(here);
+    const target = clamp(nearestTo(projected), from - 2, from + 2);
+    testimonialTrack.classList.remove('is-dragging');
+    glideTestimonials(stops[target], velocity);
 });
 
 // "See the original message" opens the client's chat screenshot in a small viewer.

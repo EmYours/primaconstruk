@@ -64,6 +64,9 @@ async function readLocalProjects() {
         const imageFiles = (await readdir(projectDirectory))
             .filter(isImage)
             .sort(numericCollator.compare);
+        // 600px copies made by scripts/optimize-images.py, used for phones and thumbnails
+        const smallDirectory = path.join(projectDirectory, 'small');
+        const smallFiles = existsSync(smallDirectory) ? await readdir(smallDirectory) : [];
         const detailImages = imageFiles.filter(fileName => /^detail\d+/i.test(path.parse(fileName).name));
         const coverImage = existingImage(manifest.coverImage, imageFiles)
             || imageNamed('cover', imageFiles)
@@ -92,7 +95,8 @@ async function readLocalProjects() {
             coverImage,
             beforeImage,
             afterImage,
-            gallery
+            gallery,
+            smallImages: imageFiles.filter(fileName => smallFiles.includes(fileName))
         });
     }
 

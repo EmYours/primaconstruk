@@ -11,12 +11,12 @@
  * above them. When the studio sends the real bio, paste it in and delete
  * `bioSample`. Before launch, every sample must be replaced or emptied.
  *
- * The photos are copies with the printed name removed (`-clean.jpg`); the
+ * The photos are copies with the printed name removed (`-clean.webp`); the
  * originals stay beside them.
  */
 window.PRIMA_STUDIO_STORIES = [
     {
-        image: "assets/studio-identity/princess-clean.jpg",
+        image: "assets/studio-identity/princess-clean.webp",
         alt: "Architect Princess Carla Seriosa, CEO and founding partner of Prima Construk",
         kicker: "Meet the designer",
         title: "Ar. Princess Carla Seriosa",
@@ -27,7 +27,7 @@ window.PRIMA_STUDIO_STORIES = [
         fit: "contain"
     },
     {
-        image: "assets/studio-identity/paulene-clean.jpg",
+        image: "assets/studio-identity/paulene-clean.webp",
         alt: "Architect Paulene David, COO and founding partner of Prima Construk",
         kicker: "Meet the designer",
         title: "Ar. Paulene David",
@@ -38,7 +38,7 @@ window.PRIMA_STUDIO_STORIES = [
         fit: "contain"
     },
     {
-        image: "assets/studio-identity/team-clean.jpg",
+        image: "assets/studio-identity/team-clean.webp",
         alt: "The skilled workers and wider team behind Prima Construk",
         kicker: "Built by people",
         title: "The team behind every finish.",

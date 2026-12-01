@@ -23,6 +23,8 @@ assets/
 
 Use JPG, JPEG, PNG, WebP, AVIF, or SVG images. The build finds `cover`, `before`, `after`, and numbered `detail` files regardless of the image extension.
 
+After adding or replacing photos, run `python scripts/optimize-images.py`. It turns each photo into a web-sized WebP (plus a 600px copy in `small/` for phones), updates `project.json` to the new names, and moves the original into `photo-originals/`, which is kept but not published. Pages load several times faster this way.
+
 ## `project.json`
 
 ```json

@@ -1268,6 +1268,61 @@ ol {
     font-style: italic;
 }
 
+/* The services under each heading */
+.service-items {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem 2rem;
+    margin-top: .9rem;
+}
+
+#services .service-items li {
+    display: block;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    transform: translateY(.75rem);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+    transition-delay: calc(.35s + var(--i, 0) * 70ms);
+}
+
+#services .service-list li.is-visible .service-items li {
+    opacity: 1;
+    transform: none;
+}
+
+#services .service-items .service-name {
+    position: relative;
+    display: grid;
+    gap: .1rem;
+    padding-left: 1.4rem;
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+
+.service-name::before {
+    position: absolute;
+    top: .68em;
+    left: 0;
+    width: .8rem;
+    height: 1.5px;
+    background: var(--rust);
+    content: "";
+}
+
+#services .service-name small {
+    grid-column: auto;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: .8125rem;
+    font-style: normal;
+    font-weight: 400;
+}
+
 .room-assembly {
     position: relative;
     height: 320vh;
@@ -2958,6 +3013,20 @@ ol {
         font-size: 1rem;
     }
 
+    .service-items {
+        grid-column: 2;
+        grid-template-columns: 1fr;
+        margin-top: .5rem;
+    }
+
+    .service-items {
+        gap: .7rem;
+    }
+
+    #services .service-items .service-name {
+        font-size: .9rem;
+    }
+
     .material-copy {
         min-height: 0;
         order: initial;
@@ -3955,10 +4024,22 @@ ol {
     display: none;
 }
 
-/* Keeps room after the last card so it can reach the snap point */
+/* Room after the last card so every card, including the last, can slide all
+   the way to the start. Without it the row ran out early and the last two
+   cards shared one stop, so the arrows jumped from the second card to the end. */
 .testimonial-track::after {
-    flex: 0 0 1px;
+    flex: 0 0 max(1px, calc(100% - min(34rem, 82vw) - clamp(1rem, 2.5vw, 2rem)));
     content: "";
+}
+
+/* While the pointer drags or the glide settles, the script places the track
+   itself, so the browser's own snapping steps aside */
+.testimonial-track.is-gliding {
+    scroll-snap-type: none;
+}
+
+.testimonial-track > * {
+    translate: var(--pull, 0px) 0;
 }
 
 .testimonial-track.is-dragging {
@@ -4917,6 +4998,14 @@ ol {
     .brief-next,
     .brief-submit {
         padding: .95rem 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #services .service-items li {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }
 

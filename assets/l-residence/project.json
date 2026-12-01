@@ -7,20 +7,20 @@
     "order": 2,
     "summary": "A house renovation featuring olive sectional arrangements and travertine stone craftsmanship.",
     "description": "A house renovation completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
-    "coverImage": "cover.jpg",
-    "beforeImage": "before.jpeg",
-    "afterImage": "after.jpg",
+    "coverImage": "cover.webp",
+    "beforeImage": "before.webp",
+    "afterImage": "after.webp",
     "gallery": [
-        "cover.jpg",
-        "before.jpeg",
-        "detail1.jpg",
-        "detail2.jpg",
-        "detail3.jpg",
-        "detail4.jpg",
-        "detail5.jpg",
-        "detail6.jpg",
-        "detail7.jpg",
-        "detail8.jpg"
+        "cover.webp",
+        "before.webp",
+        "detail1.webp",
+        "detail2.webp",
+        "detail3.webp",
+        "detail4.webp",
+        "detail5.webp",
+        "detail6.webp",
+        "detail7.webp",
+        "detail8.webp"
     ],
     "highlights": [
         {

@@ -12,17 +12,17 @@ window.PRIMA_PROJECTS = [
         "order": 1,
         "summary": "A character-led city residence shaped by warm colour, expressive objects, and sculptural lines.",
         "description": "A compact BGC residence transformed into a vivid, deeply personal home. Rust-toned seating and cocoa drapery bring warmth to the open living area, while playful art, sculptural dining chairs, layered lighting, and an illuminated arched bedroom feature create a distinct point of view from room to room.",
-        "coverImage": "detail4.jpg",
+        "coverImage": "detail4.webp",
         "beforeImage": "",
         "afterImage": "",
         "gallery": [
-            "cover.jpg",
-            "detail1.jpg",
-            "detail2.jpg",
-            "detail3.jpg",
-            "detail4.jpg",
-            "detail5.jpg",
-            "detail6.jpg"
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp"
         ],
         "highlights": [
             {
@@ -42,7 +42,16 @@ window.PRIMA_PROJECTS = [
                 "value": "Interior Transformation"
             }
         ],
-        "placeholder": false
+        "placeholder": false,
+        "smallImages": [
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp"
+        ]
     },
     {
         "id": "l-residence",
@@ -53,20 +62,20 @@ window.PRIMA_PROJECTS = [
         "order": 2,
         "summary": "A house renovation featuring olive sectional arrangements and travertine stone craftsmanship.",
         "description": "A house renovation completed in 2025. The residence features elegant drop ceilings with ambient warm lighting, sleek track spotlights, custom travertine stone coffee tables, and floor-to-ceiling sheer drapery. An olive green modular sectional anchors the space, providing a soft natural texture that harmonizes with the light oak flooring. Built to convey luxury through architectural restraint and premium materiality.",
-        "coverImage": "cover.jpg",
-        "beforeImage": "before.jpeg",
-        "afterImage": "after.jpg",
+        "coverImage": "cover.webp",
+        "beforeImage": "before.webp",
+        "afterImage": "after.webp",
         "gallery": [
-            "cover.jpg",
-            "before.jpeg",
-            "detail1.jpg",
-            "detail2.jpg",
-            "detail3.jpg",
-            "detail4.jpg",
-            "detail5.jpg",
-            "detail6.jpg",
-            "detail7.jpg",
-            "detail8.jpg"
+            "cover.webp",
+            "before.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp"
         ],
         "highlights": [
             {
@@ -86,7 +95,20 @@ window.PRIMA_PROJECTS = [
                 "value": "House Renovation"
             }
         ],
-        "placeholder": false
+        "placeholder": false,
+        "smallImages": [
+            "after.webp",
+            "before.webp",
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp"
+        ]
     },
     {
         "title": "Ash Condo",
@@ -117,7 +139,8 @@ window.PRIMA_PROJECTS = [
         "afterImage": "",
         "gallery": [
             "cover.svg"
-        ]
+        ],
+        "smallImages": []
     },
     {
         "title": "Wong Condo",
@@ -148,7 +171,8 @@ window.PRIMA_PROJECTS = [
         "afterImage": "",
         "gallery": [
             "cover.svg"
-        ]
+        ],
+        "smallImages": []
     },
     {
         "title": "Sotto Condo",
@@ -184,7 +208,16 @@ window.PRIMA_PROJECTS = [
         "placeholder": false,
         "coverImage": "cover.webp",
         "beforeImage": "before.webp",
-        "afterImage": "after.webp"
+        "afterImage": "after.webp",
+        "smallImages": [
+            "after.webp",
+            "before.webp",
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp"
+        ]
     },
     {
         "title": "Vilan Kitchen",
@@ -215,7 +248,8 @@ window.PRIMA_PROJECTS = [
         "afterImage": "",
         "gallery": [
             "cover.svg"
-        ]
+        ],
+        "smallImages": []
     },
     {
         "title": "Gala Residence",
@@ -246,7 +280,8 @@ window.PRIMA_PROJECTS = [
         "afterImage": "",
         "gallery": [
             "cover.svg"
-        ]
+        ],
+        "smallImages": []
     },
     {
         "title": "Acosta Sunroom",
@@ -276,6 +311,16 @@ window.PRIMA_PROJECTS = [
         "beforeImage": "",
         "afterImage": "",
         "gallery": [
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp"
+        ],
+        "smallImages": [
             "cover.webp",
             "detail1.webp",
             "detail2.webp",

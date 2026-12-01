@@ -22,7 +22,21 @@ window.PRIMA_SECTIONS = {
     process: true,
     studio: true,
     testimonials: true,
-    inquire: true
+    inquire: true,
+
+    // New sections, built for review. Off until the owner approves them.
+    oneTeam: false,
+    finishes: false,
+    coverage: false,
+    budget: false,
+    timeline: false,
+
+    // Second batch, built for review. Sample content is labelled on the page.
+    renderReality: false,
+    walkthrough: false,
+    styleMatch: false,
+    behindWalls: false,
+    buildDiary: false
 };
 
 (function () {
