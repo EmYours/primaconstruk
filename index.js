@@ -10,6 +10,7 @@ const parallaxImages = document.querySelectorAll('.project-image img, .material-
 const revealElements = [...document.querySelectorAll('.reveal')];
 const roomAssembly = document.getElementById('roomAssembly');
 const roomScene = document.getElementById('roomScene');
+const roomCanvas = roomScene?.querySelector('.room-canvas');
 const roomAssemblyCopy = document.getElementById('roomAssemblyCopy');
 const roomAssemblyLabel = document.getElementById('roomAssemblyLabel');
 const roomAssemblyProgress = document.getElementById('roomAssemblyProgress');
@@ -77,9 +78,28 @@ function setActiveStudioStory(index) {
 
 renderStudioStories();
 
+if (studioSection && 'IntersectionObserver' in window) {
+    const studioPreload = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        studioStoryStack?.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
+        studioPreload.disconnect();
+    }, { rootMargin: '1500px 0px' });
+    studioPreload.observe(studioSection);
+}
+
+// On phones the chat button steps aside while reading down the page and
+// comes back as soon as the visitor scrolls up.
+let lastScrollY = window.scrollY;
 function updateHeader() {
-    siteHeader?.classList.toggle('scrolled', window.scrollY > 24);
-    socialFloat?.classList.toggle('compact', window.scrollY > window.innerHeight * .65);
+    const y = window.scrollY;
+    siteHeader?.classList.toggle('scrolled', y > 24);
+
+    const delta = y - lastScrollY;
+    if (Math.abs(delta) > 6) {
+        const away = window.innerWidth <= 820 && delta > 0 && y > window.innerHeight * .5;
+        socialFloat?.classList.toggle('is-away', away);
+        lastScrollY = y;
+    }
 }
 
 updateHeader();
@@ -100,10 +120,25 @@ function setAssemblyLayer(element, progress, startX, startY, startScale = .96) {
     element.style.transform = `translate3d(${(1 - progress) * startX}vw, ${(1 - progress) * startY}vh, 0) scale(${startScale + ((1 - startScale) * progress)})`;
 }
 
+// On phones the room photo is wider than the screen; centre the view on a
+// point of the photo given as a fraction of its width.
+function panRoomCanvas(focus) {
+    if (!roomCanvas || !roomScene) return;
+    if (window.innerWidth > 820) {
+        roomCanvas.style.removeProperty('--room-pan');
+        return;
+    }
+    const sceneWidth = roomScene.clientWidth;
+    const canvasWidth = roomCanvas.offsetWidth;
+    const pan = clamp((sceneWidth / 2) - (focus * canvasWidth), sceneWidth - canvasWidth, 0);
+    roomCanvas.style.setProperty('--room-pan', `${pan.toFixed(1)}px`);
+}
+
 function updateRoomAssembly() {
     if (!roomAssembly || !roomScene) return;
 
     if (reducedMotionQuery.matches) {
+        panRoomCanvas(.52);
         [roomSofaLayer, roomDiningLayer]
             .forEach(layer => {
                 if (layer) layer.style.opacity = '0';
@@ -124,7 +159,22 @@ function updateRoomAssembly() {
     const sofaProgress = smoothStep((progress - .08) / .24);
     const diningProgress = smoothStep((progress - .38) / .22);
     const finalProgress = smoothStep((progress - .72) / .18);
-    const copyExit = window.innerWidth <= 820 ? 0 : smoothStep((progress - .52) / .15);
+    const compact = window.innerWidth <= 820;
+    const copyExit = compact ? smoothStep((progress - .3) / .14) : smoothStep((progress - .52) / .15);
+
+    // The view follows the action on phones: window wall, then the sofa,
+    // then the dining set, then the whole room.
+    const panStops = [[0, .5], [.22, .3], [.5, .76], [.86, .52]];
+    let focus = panStops[panStops.length - 1][1];
+    for (let i = 0; i < panStops.length - 1; i++) {
+        const [fromAt, fromFocus] = panStops[i];
+        const [toAt, toFocus] = panStops[i + 1];
+        if (progress <= toAt) {
+            focus = fromFocus + ((toFocus - fromFocus) * smoothStep((progress - fromAt) / (toAt - fromAt)));
+            break;
+        }
+    }
+    panRoomCanvas(focus);
 
     setAssemblyLayer(roomSofaLayer, sofaProgress, -18, 8);
     setAssemblyLayer(roomDiningLayer, diningProgress, 18, 7);
@@ -244,7 +294,7 @@ function updateScrollMotion() {
             ? 0
             : clamp(-heroStage.getBoundingClientRect().top / Math.max(1, heroStage.offsetHeight));
 
-        hero.style.setProperty('--hero-mobile-y', `${mobileHeroProgress * -14}px`);
+        hero.style.setProperty('--hero-mobile-y', `${mobileHeroProgress * 22}px`);
         hero.style.setProperty('--hero-shift', '0px');
         hero.style.setProperty('--hero-translate', '0px');
         hero.style.setProperty('--hero-copy-opacity', '1');
@@ -313,89 +363,208 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 
 revealElements.forEach(element => revealObserver.observe(element));
 
-let comparisonAnimationFrame = 0;
-let comparisonAutoStart = 0;
-let comparisonVisible = false;
-let comparisonInterrupted = false;
+// Before/after comparison. Pointer driven so it works the same with a mouse,
+// a finger (including iOS, where range inputs only move from the thumb) and the
+// keyboard (the visually hidden range input keeps it accessible).
+const comparisonLabels = comparison ? [...comparison.querySelectorAll('.comparison-status span')] : [];
+const comparisonState = {
+    value: 50,
+    target: 50,
+    width: 0,
+    frame: 0,
+    introFrame: 0,
+    introPlayed: false,
+    interacted: false,
+    dragging: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0
+};
 
-function syncComparison() {
-    if (!comparison || !comparisonRange || !beforeImage || !afterWrap || !afterImage || !comparisonLine) return;
-    const value = clamp(Number(comparisonRange.value), 0, 100);
-
+function renderComparison(value) {
+    if (!comparison || !afterWrap || !comparisonLine) return;
     afterWrap.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
-    comparisonLine.style.left = `${value}%`;
-    comparisonRange.setAttribute('aria-valuetext', `${Math.round(value)}% of the finished room revealed`);
+    comparisonLine.style.transform = `translate3d(${((value / 100) * comparisonState.width).toFixed(2)}px, 0, 0)`;
+    const [finishedLabel, constructionLabel] = comparisonLabels;
+    if (finishedLabel) finishedLabel.style.opacity = String(clamp((value - 8) / 16));
+    if (constructionLabel) constructionLabel.style.opacity = String(clamp((92 - value) / 16));
 }
 
-function animateComparison(timestamp) {
-    comparisonAnimationFrame = 0;
-    if (!comparisonVisible || comparisonInterrupted || reducedMotionQuery.matches || !comparisonRange) return;
-
-    if (!comparisonAutoStart) comparisonAutoStart = timestamp;
-    comparisonRange.value = String(50 + (18 * Math.sin((timestamp - comparisonAutoStart) / 900)));
-    syncComparison();
-    comparisonAnimationFrame = window.requestAnimationFrame(animateComparison);
+function stepComparison() {
+    const state = comparisonState;
+    state.frame = 0;
+    const difference = state.target - state.value;
+    state.value = Math.abs(difference) < .05 ? state.target : state.value + (difference * (state.dragging ? .38 : .2));
+    renderComparison(state.value);
+    if (state.value !== state.target) state.frame = window.requestAnimationFrame(stepComparison);
 }
 
-function startComparisonAuto() {
-    if (comparisonAnimationFrame || !comparisonVisible || comparisonInterrupted || reducedMotionQuery.matches) return;
-    comparisonAutoStart = 0;
-    comparisonAnimationFrame = window.requestAnimationFrame(animateComparison);
+function setComparisonTarget(value, instant = false) {
+    const state = comparisonState;
+    state.target = clamp(value, 0, 100);
+    if (comparisonRange) {
+        comparisonRange.value = String(Math.round(state.target));
+        comparisonRange.setAttribute('aria-valuetext', `${Math.round(state.target)}% of the finished room revealed`);
+    }
+
+    if (instant || reducedMotionQuery.matches) {
+        if (state.frame) window.cancelAnimationFrame(state.frame);
+        state.frame = 0;
+        state.value = state.target;
+        renderComparison(state.value);
+        return;
+    }
+
+    if (!state.frame) state.frame = window.requestAnimationFrame(stepComparison);
 }
 
-function stopComparisonAuto() {
-    if (comparisonInterrupted) return;
-    comparisonInterrupted = true;
-    comparison?.classList.add('is-interacted');
-    if (comparisonAnimationFrame) window.cancelAnimationFrame(comparisonAnimationFrame);
-    comparisonAnimationFrame = 0;
-}
-
-function updateComparisonVisibility() {
+function measureComparison() {
     if (!comparison) return;
-    const bounds = comparison.getBoundingClientRect();
-    const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
-    comparisonVisible = visibleHeight >= Math.min(bounds.height * .28, window.innerHeight * .28);
-
-    if (comparisonVisible) {
-        comparison.classList.add('is-visible');
-        startComparisonAuto();
-        return;
-    }
-
-    if (comparisonAnimationFrame) window.cancelAnimationFrame(comparisonAnimationFrame);
-    comparisonAnimationFrame = 0;
+    comparisonState.width = comparison.clientWidth;
+    renderComparison(comparisonState.value);
 }
 
-['pointerdown', 'touchstart', 'keydown', 'focus'].forEach(eventName => {
-    comparisonRange?.addEventListener(eventName, stopComparisonAuto, { passive: eventName === 'touchstart' });
-});
+function markComparisonInteracted() {
+    const state = comparisonState;
+    if (state.introFrame) window.cancelAnimationFrame(state.introFrame);
+    state.introFrame = 0;
+    if (state.interacted) return;
+    state.interacted = true;
+    comparison?.classList.add('is-interacted');
+}
 
-comparisonRange?.addEventListener('input', () => {
-    stopComparisonAuto();
-    syncComparison();
-});
+// One demonstration sweep the first time the comparison is seen, then it rests.
+function playComparisonIntro() {
+    const state = comparisonState;
+    if (state.introPlayed || state.interacted || reducedMotionQuery.matches) return;
+    state.introPlayed = true;
 
-window.addEventListener('scroll', updateComparisonVisibility, { passive: true });
-window.addEventListener('resize', () => {
-    syncComparison();
-    updateComparisonVisibility();
-}, { passive: true });
-window.addEventListener('load', () => {
-    syncComparison();
-    updateComparisonVisibility();
-});
-reducedMotionQuery.addEventListener?.('change', () => {
-    if (reducedMotionQuery.matches && comparisonAnimationFrame) {
-        window.cancelAnimationFrame(comparisonAnimationFrame);
-        comparisonAnimationFrame = 0;
-        return;
+    const stops = [50, 76, 26, 50];
+    const segment = 950;
+    let startTime = 0;
+    const tick = timestamp => {
+        if (state.interacted) return;
+        if (!startTime) startTime = timestamp;
+        const elapsed = (timestamp - startTime) / segment;
+        const index = Math.min(Math.floor(elapsed), stops.length - 2);
+        const progress = Math.min(elapsed - index, 1);
+        const eased = progress < .5 ? 4 * progress ** 3 : 1 - ((-2 * progress + 2) ** 3) / 2;
+        state.value = state.target = stops[index] + ((stops[index + 1] - stops[index]) * eased);
+        renderComparison(state.value);
+        state.introFrame = elapsed < stops.length - 1 ? window.requestAnimationFrame(tick) : 0;
+    };
+    state.introFrame = window.requestAnimationFrame(tick);
+}
+
+function comparisonValueAt(clientX) {
+    const bounds = comparison.getBoundingClientRect();
+    return ((clientX - bounds.left) / bounds.width) * 100;
+}
+
+function beginComparisonDrag(event) {
+    const state = comparisonState;
+    state.dragging = true;
+    markComparisonInteracted();
+    comparison.classList.add('is-dragging');
+    try { comparison.setPointerCapture(event.pointerId); } catch (error) { /* pointer already released */ }
+    setComparisonTarget(comparisonValueAt(event.clientX));
+}
+
+function endComparisonDrag(event) {
+    const state = comparisonState;
+    if (event.pointerId !== state.pointerId) return;
+
+    const distance = Math.hypot(event.clientX - state.startX, event.clientY - state.startY);
+    if (!state.dragging && event.type === 'pointerup' && distance < 8) {
+        // A tap or click glides the divider to that spot.
+        markComparisonInteracted();
+        setComparisonTarget(comparisonValueAt(event.clientX));
+    } else if (state.dragging) {
+        // Snap to the edges so a full before or after view is easy to reach.
+        if (state.target < 4) setComparisonTarget(0);
+        if (state.target > 96) setComparisonTarget(100);
     }
 
-    startComparisonAuto();
-});
-syncComparison();
-updateComparisonVisibility();
+    state.dragging = false;
+    state.pointerId = null;
+    comparison.classList.remove('is-dragging');
+}
+
+if (comparison && comparisonRange && afterWrap && comparisonLine) {
+    comparison.addEventListener('pointerdown', event => {
+        if (event.button > 0) return;
+        const state = comparisonState;
+        state.pointerId = event.pointerId;
+        state.startX = event.clientX;
+        state.startY = event.clientY;
+
+        // A mouse drags straight away. Touch waits for a sideways swipe so a
+        // vertical swipe over the photo still scrolls the page.
+        if (event.pointerType === 'mouse') {
+            event.preventDefault();
+            beginComparisonDrag(event);
+        }
+    });
+
+    comparison.addEventListener('pointermove', event => {
+        const state = comparisonState;
+        if (event.pointerId !== state.pointerId) return;
+
+        if (!state.dragging) {
+            const deltaX = Math.abs(event.clientX - state.startX);
+            const deltaY = Math.abs(event.clientY - state.startY);
+            if (deltaX < 6 || deltaX < deltaY) return;
+            beginComparisonDrag(event);
+            return;
+        }
+
+        setComparisonTarget(comparisonValueAt(event.clientX));
+    });
+
+    comparison.addEventListener('pointerup', endComparisonDrag);
+    comparison.addEventListener('pointercancel', endComparisonDrag);
+    comparison.addEventListener('dblclick', () => {
+        markComparisonInteracted();
+        setComparisonTarget(50);
+    });
+
+    comparisonRange.addEventListener('input', () => {
+        markComparisonInteracted();
+        setComparisonTarget(Number(comparisonRange.value));
+    });
+
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(measureComparison).observe(comparison);
+    } else {
+        window.addEventListener('resize', measureComparison, { passive: true });
+    }
+
+    // Measured from the box on scroll: an IntersectionObserver would see the
+    // reveal clip-path (fully clipped until shown) and never report it visible.
+    let comparisonCheckQueued = false;
+    const checkComparisonVisible = () => {
+        comparisonCheckQueued = false;
+        const bounds = comparison.getBoundingClientRect();
+        const visibleHeight = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
+        if (visibleHeight < Math.min(bounds.height, window.innerHeight) * .35) return;
+        comparison.classList.add('is-visible');
+        window.removeEventListener('scroll', queueComparisonCheck);
+        window.removeEventListener('resize', queueComparisonCheck);
+        // Wait for the reveal wipe to finish before the demonstration sweep.
+        window.setTimeout(playComparisonIntro, 1100);
+    };
+    const queueComparisonCheck = () => {
+        if (comparisonCheckQueued) return;
+        comparisonCheckQueued = true;
+        window.requestAnimationFrame(checkComparisonVisible);
+    };
+    window.addEventListener('scroll', queueComparisonCheck, { passive: true });
+    window.addEventListener('resize', queueComparisonCheck, { passive: true });
+    queueComparisonCheck();
+
+    measureComparison();
+    setComparisonTarget(50, true);
+}
 
 function projectWithPaths(project) {
     const base = `assets/${project.id}/`;

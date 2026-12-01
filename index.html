@@ -109,7 +109,7 @@
                         <a class="text-link" href="#projects">Explore transformations <span aria-hidden="true">↓</span></a>
                         <a class="text-link muted" href="#inquire">Plan your space <span aria-hidden="true">↗</span></a>
                     </div>
-                    <p class="booking-note"><span></span> Now booking select 2027 projects</p>
+                    <p class="booking-note">Now booking select 2027 projects</p>
                 </div>
                 <figure class="hero-media" id="heroMedia" aria-label="A warm, character-led Prima Construk interior">
                     <img src="assets/bgc-tower/detail4.jpg" alt="Warm living and dining area with rust seating and sculptural furniture" fetchpriority="high">
@@ -119,7 +119,6 @@
                     <img src="assets/prima-mark.svg" alt="">
                     <span><strong>PRIMA</strong><small>CONSTRUK</small></span>
                 </div>
-                <div class="hero-monogram" aria-hidden="true">P</div>
             </div>
         </section>
 
@@ -200,16 +199,20 @@
                 <p>Move the divider to compare the room during construction with the finished residence.</p>
             </div>
             <div class="comparison reveal" id="comparison">
-                <img class="comparison-before" id="beforeImage" src="assets/l-residence/before.jpeg" alt="L Residence living room during construction" loading="lazy">
+                <img class="comparison-before" id="beforeImage" src="assets/comparison/l-residence-before.jpg" alt="L Residence living room during construction" loading="lazy" draggable="false">
                 <div class="comparison-after-wrap" id="afterWrap">
-                    <img class="comparison-after" id="afterImage" src="assets/l-residence/after.jpg" alt="Completed L Residence living room" loading="lazy">
+                    <img class="comparison-after" id="afterImage" src="assets/comparison/l-residence-after.jpg" alt="Completed L Residence living room" loading="lazy" draggable="false">
                 </div>
-                <div class="comparison-line" id="comparisonLine" aria-hidden="true"><span>←&nbsp;&nbsp;→</span></div>
+                <div class="comparison-line" id="comparisonLine" aria-hidden="true">
+                    <span class="comparison-handle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="chevron-left" d="M9 7 4 12l5 5"/><path class="chevron-right" d="m15 7 5 5-5 5"/></svg>
+                    </span>
+                </div>
                 <div class="comparison-status" aria-hidden="true">
                     <span>Finished</span>
                     <span>Construction</span>
                 </div>
-                <div class="comparison-hint" aria-hidden="true"><span></span> Drag to compare</div>
+                <div class="comparison-hint" aria-hidden="true">Drag to compare</div>
                 <input id="comparisonRange" type="range" min="0" max="100" value="50" aria-label="Compare the room during construction and after completion">
             </div>
         </section>
@@ -538,7 +541,7 @@
     </footer>
 
     <a class="social-float" href="https://m.me/Primaconstruk" target="_blank" rel="noopener noreferrer" aria-label="Message Prima Construk on Messenger">
-        <span>Message us</span><b>↗</b>
+        <span>Message us</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></b>
     </a>
 
     <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
