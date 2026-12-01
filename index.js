@@ -22,7 +22,10 @@ const studioStoryStack = document.getElementById('studioStoryStack');
 const studioStoryKicker = document.getElementById('studioStoryKicker');
 const studioStoryTitle = document.getElementById('studioStoryTitle');
 const studioStoryMeta = document.getElementById('studioStoryMeta');
-const studioValueItems = [...document.querySelectorAll('[data-studio-value]')];
+const studioStoryBio = document.getElementById('studioStoryBio');
+const studioStoryNote = document.getElementById('studioStoryNote');
+const studioStoryCount = document.getElementById('studioStoryCount');
+const studioPerson = document.getElementById('studioPerson');
 const comparison = document.getElementById('comparison');
 const comparisonRange = document.getElementById('comparisonRange');
 const beforeImage = document.getElementById('beforeImage');
@@ -70,10 +73,30 @@ function setActiveStudioStory(index) {
     const story = studioStories[index];
     activeStudioStory = index;
 
-    if (studioStoryKicker) studioStoryKicker.textContent = story.kicker;
-    if (studioStoryTitle) studioStoryTitle.textContent = story.title;
-    if (studioStoryMeta) studioStoryMeta.textContent = story.meta;
-    studioValueItems.forEach((item, itemIndex) => item.classList.toggle('is-active', itemIndex === index));
+    const isFirstRender = !studioPerson?.dataset.ready;
+    if (studioStoryKicker) studioStoryKicker.textContent = story.kicker || '';
+    if (studioStoryTitle) studioStoryTitle.textContent = story.title || '';
+    if (studioStoryMeta) studioStoryMeta.textContent = story.meta || '';
+    if (studioStoryBio) {
+        studioStoryBio.textContent = story.bio || '';
+        studioStoryBio.hidden = !story.bio;
+    }
+    if (studioStoryNote) studioStoryNote.hidden = !(story.bio && story.bioSample);
+    if (studioStoryCount) {
+        const pad = number => String(number).padStart(2, '0');
+        studioStoryCount.textContent = `${pad(index + 1)} / ${pad(studioStories.length)}`;
+    }
+
+    // The panel follows the photo: a short rise as each person arrives.
+    if (studioPerson) {
+        studioPerson.dataset.ready = 'true';
+        if (!isFirstRender && !reducedMotionQuery.matches && studioPerson.animate) {
+            studioPerson.animate(
+                [{ opacity: 0, transform: 'translate3d(0, .75rem, 0)' }, { opacity: 1, transform: 'none' }],
+                { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+            );
+        }
+    }
 }
 
 renderStudioStories();
@@ -121,17 +144,33 @@ function setAssemblyLayer(element, progress, startX, startY, startScale = .96) {
 }
 
 // On phones the room photo is wider than the screen; centre the view on a
-// point of the photo given as a fraction of its width.
-function panRoomCanvas(focus) {
+// point of the photo given as a fraction of its width. `zoom` (0 to 1) then
+// pulls back until nearly the whole photo fits the width, so the finished
+// room is seen as a whole at the end.
+function panRoomCanvas(focus, zoom = 0) {
     if (!roomCanvas || !roomScene) return;
     if (window.innerWidth > 820) {
-        roomCanvas.style.removeProperty('--room-pan');
+        ['--room-pan', '--room-pan-y', '--room-zoom'].forEach(name => roomCanvas.style.removeProperty(name));
+        roomScene.style.removeProperty('--room-shade');
         return;
     }
     const sceneWidth = roomScene.clientWidth;
+    const sceneHeight = roomScene.clientHeight;
     const canvasWidth = roomCanvas.offsetWidth;
     const pan = clamp((sceneWidth / 2) - (focus * canvasWidth), sceneWidth - canvasWidth, 0);
-    roomCanvas.style.setProperty('--room-pan', `${pan.toFixed(1)}px`);
+    // End a little short of the full photo: the bare wall at each edge is
+    // trimmed so the room reads larger. 1 would fit the whole width.
+    const finalView = .76;
+    const fit = Math.min(1, sceneWidth / Math.max(1, canvasWidth * finalView));
+    const scale = 1 + ((fit - 1) * zoom);
+    // Sit the fitted photo a little above centre, clear of the status line.
+    const offsetY = sceneHeight * (1 - fit) * .44 * zoom;
+    // Centre the fitted photo horizontally as the view pulls back.
+    const fittedPan = (sceneWidth - (canvasWidth * fit)) / 2;
+    roomCanvas.style.setProperty('--room-pan', `${(pan + ((fittedPan - pan) * zoom)).toFixed(1)}px`);
+    roomCanvas.style.setProperty('--room-pan-y', `${offsetY.toFixed(1)}px`);
+    roomCanvas.style.setProperty('--room-zoom', scale.toFixed(4));
+    roomScene.style.setProperty('--room-shade', String(1 - zoom));
 }
 
 function updateRoomAssembly() {
@@ -164,7 +203,7 @@ function updateRoomAssembly() {
 
     // The view follows the action on phones: window wall, then the sofa,
     // then the dining set, then the whole room.
-    const panStops = [[0, .5], [.22, .3], [.5, .76], [.86, .52]];
+    const panStops = [[0, .5], [.22, .3], [.5, .76], [.8, .52]];
     let focus = panStops[panStops.length - 1][1];
     for (let i = 0; i < panStops.length - 1; i++) {
         const [fromAt, fromFocus] = panStops[i];
@@ -174,7 +213,7 @@ function updateRoomAssembly() {
             break;
         }
     }
-    panRoomCanvas(focus);
+    panRoomCanvas(focus, smoothStep((progress - .82) / .14));
 
     setAssemblyLayer(roomSofaLayer, sofaProgress, -18, 8);
     setAssemblyLayer(roomDiningLayer, diningProgress, 18, 7);
@@ -294,11 +333,14 @@ function updateScrollMotion() {
             ? 0
             : clamp(-heroStage.getBoundingClientRect().top / Math.max(1, heroStage.offsetHeight));
 
-        hero.style.setProperty('--hero-mobile-y', `${mobileHeroProgress * 22}px`);
+        // Phones: the photo drifts slower than the page and pushes in a
+        // little, while the headline lifts away as it leaves.
+        hero.style.setProperty('--hero-mobile-y', `${mobileHeroProgress * 32}px`);
+        hero.style.setProperty('--hero-mobile-zoom', (1 + (mobileHeroProgress * .12)).toFixed(4));
         hero.style.setProperty('--hero-shift', '0px');
         hero.style.setProperty('--hero-translate', '0px');
-        hero.style.setProperty('--hero-copy-opacity', '1');
-        hero.style.setProperty('--hero-copy-y', '0px');
+        hero.style.setProperty('--hero-copy-opacity', String(clamp(1 - (mobileHeroProgress * 1.5))));
+        hero.style.setProperty('--hero-copy-y', `${mobileHeroProgress * -56}px`);
         hero.style.setProperty('--hero-brand-opacity', '0');
         hero.style.setProperty('--hero-brand-y', '1.5rem');
         hero.style.setProperty('--hero-shade', '0');
@@ -611,7 +653,7 @@ function archiveProjectMarkup(project, index) {
             <button class="project-index-image project-open" type="button" data-project-id="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} project">
                 <img src="${escapeHTML(data.coverImage)}" alt="${escapeHTML(project.title)} cover" loading="lazy" decoding="async">
                 <span>${escapeHTML(status)}</span>
-                <b aria-hidden="true">↗</b>
+                <b aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b>
             </button>
             <div class="project-index-caption">
                 <span>${itemNumber}</span>
@@ -737,7 +779,7 @@ function buildProjectDialog(project) {
             <div class="dialog-gallery">${gallery}</div>
             <div class="dialog-cta">
                 <p>Have a space in mind?</p>
-                <a class="text-link" href="#inquire" data-dialog-inquire>Start a conversation <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#inquire" data-dialog-inquire>Start a conversation <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             </div>
         </article>
     `;
@@ -801,7 +843,7 @@ function renderTestimonials() {
             ? `<p class="testimonial-translation">${escapeHTML(item.translation)}</p>`
             : '';
         const proof = !pending && item.image
-            ? `<button type="button" class="testimonial-proof" data-testimonial-proof="${index}">See the original message <span aria-hidden="true">↗</span></button>`
+            ? `<button type="button" class="testimonial-proof" data-testimonial-proof="${index}">See the original message <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>`
             : '';
 
         return `

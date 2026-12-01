@@ -412,6 +412,8 @@
         @media (prefers-reduced-motion: reduce) {
             .enter { animation: none; }
         }
+        .icon { display: inline-block; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.25em; transition: transform .3s ease; }
+        a:hover .icon { transform: translate(2px, -2px); }
     </style>
 </head>
 <body>
@@ -441,14 +443,14 @@
             </h1>
             <p class="enter" style="--i:4">We're giving our website a fresh build. While it's under construction, you can still reach the studio directly about your next project.</p>
             <div class="actions enter" style="--i:5">
-                <a class="btn btn-primary" href="https://m.me/Primaconstruk" target="_blank" rel="noopener noreferrer">Message us on Messenger <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary" href="https://m.me/Primaconstruk" target="_blank" rel="noopener noreferrer">Message us on Messenger <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                 <a class="btn btn-ghost" href="mailto:primaconstruk@gmail.com">Email the studio</a>
             </div>
             <ul class="contact enter" style="--i:6">
                 <li><a href="tel:+639162125661">(+63) 916 212 5661</a></li>
                 <li><a href="tel:+639177112190">(+63) 917 711 2190</a></li>
-                <li><a href="https://www.facebook.com/Primaconstruk/" target="_blank" rel="noreferrer">Facebook ↗</a></li>
-                <li><a href="https://www.instagram.com/primaconstruk/" target="_blank" rel="noreferrer">Instagram ↗</a></li>
+                <li><a href="https://www.facebook.com/Primaconstruk/" target="_blank" rel="noreferrer">Facebook <svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                <li><a href="https://www.instagram.com/primaconstruk/" target="_blank" rel="noreferrer">Instagram <svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
             </ul>
         </section>
 

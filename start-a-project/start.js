@@ -241,7 +241,7 @@
                 <p class="brief-sub">Check your answers, then send them to the Prima team.</p>
                 <div class="start-review" id="inquiryReview"></div>
                 <div class="brief-send">
-                    <button type="button" class="brief-submit" data-send="google"><span>Send to Prima</span> <b aria-hidden="true">↗</b></button>
+                    <button type="button" class="brief-submit" data-send="google"><span>Send to Prima</span> <b aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button>
                     <p>Or send it yourself:
                         <button type="button" class="start-link" data-send="email">by email</button> ·
                         <button type="button" class="start-link" data-send="messenger">on Messenger</button>

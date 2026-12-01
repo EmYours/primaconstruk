@@ -28,7 +28,7 @@ The owner is keeping the site hidden until launch.
 
 - A gate script between the `maintenance-gate:start`/`end` comments at the top of `index.html` (and of `start-a-project/index.html`) sends visitors to `maintenance.html` (an animated "under construction" page), unless the browser has the `prima-preview` flag (localStorage or cookie). The gate also sets `noindex`, and so does `maintenance.html`.
 - Owner access: hold the logo on the maintenance page for 3 seconds (works on desktop and mobile). Visiting `/?lock` clears the flag. It is a client-side gate, so bypassing it is possible; the owner accepted that.
-- To launch: set `target: 'live'` in `assets/inquiry-form.js`, delete the gate block in `index.html` and `start-a-project/index.html`, and delete `maintenance.html` (the build copies it only if it exists), then rebuild. Remind the owner about the SEO plan at launch.
+- To launch: replace or empty the sample bios in `assets/studio-stories.js`, set `target: 'live'` in `assets/inquiry-form.js`, delete the gate block in `index.html` and `start-a-project/index.html`, and delete `maintenance.html` (the build copies it only if it exists), then rebuild. Remind the owner about the SEO plan at launch.
 
 ## Project data
 
@@ -46,8 +46,9 @@ The source is Sanity CMS when `SANITY_PROJECT_ID` is set (see `CMS.md`), otherwi
 
 ## Front end
 
+- Homepage sections can be switched on or off in `assets/site-sections.js` (`name: true/false`); each `<section>` carries a matching `data-section`. Off hides the section and links to `#name`. `?sections=all` previews everything with hidden sections outlined. The owner wants to build extra sections and decide later whether to show them: add new ones the same way.
 - `index.html` also hardcodes content tied to specific projects: the two featured stories (`bgc-tower`, `l-residence`), the hero image, and the before/after comparison.
-- `assets/studio-stories.js` holds the team portrait sequence.
+- `assets/studio-stories.js` holds the team portrait sequence. The panel beside the photo (kicker, name, role, counter, `bio`) follows whichever portrait is on screen. The current bios are SAMPLE text the owner asked for, flagged `bioSample: true`, which shows a "Sample text, will be replaced" label; replace them with the studio's words (and drop `bioSample`) or empty them before launch. The photos are `-clean.jpg` copies with the printed names removed (rebuilt from the surrounding wall, shade and curtain); the originals stay beside them. Swap in real clean portraits if the studio supplies them.
 - `index.js` drives several scroll-linked animations (hero, room assembly, studio stories) and has separate behaviour for widths of 820px or less and for `prefers-reduced-motion`.
 - Project text reaches `innerHTML` through `escapeHTML()`; keep using it, since data can come from the CMS.
 - `assets/testimonials.js` feeds the testimonial carousel. Entries with an empty `quote` render as "coming soon" placeholders; never write invented quotes.
