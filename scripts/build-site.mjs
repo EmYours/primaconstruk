@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -217,7 +218,11 @@ async function buildStaticSite() {
         cp(path.join(projectRoot, 'index.js'), path.join(outputDirectory, 'index.js')),
         cp(path.join(projectRoot, 'robots.txt'), path.join(outputDirectory, 'robots.txt')),
         cp(path.join(projectRoot, 'sitemap.xml'), path.join(outputDirectory, 'sitemap.xml')),
-        cp(assetsDirectory, path.join(outputDirectory, 'assets'), { recursive: true })
+        cp(assetsDirectory, path.join(outputDirectory, 'assets'), { recursive: true }),
+        // Present only while the site is in maintenance mode.
+        existsSync(path.join(projectRoot, 'maintenance.html'))
+            ? cp(path.join(projectRoot, 'maintenance.html'), path.join(outputDirectory, 'maintenance.html'))
+            : null
     ]);
 }
 

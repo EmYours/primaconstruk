@@ -22,6 +22,14 @@ Preview by serving `dist/` (or the repo root after a sync) with any static serve
 - `robots.txt` and `sitemap.xml` sit at the repo root and are copied to `dist/` by the build. Add every new public page to `sitemap.xml`.
 - The studio is in Las Piñas (Royal Estates); keep the location consistent in the description, structured data, and footer.
 
+## Maintenance mode (currently ON)
+
+The owner is keeping the site hidden until launch.
+
+- A gate script between the `maintenance-gate:start`/`end` comments at the top of `index.html` sends visitors to `maintenance.html` (an animated "under construction" page), unless the browser has the `prima-preview` flag (localStorage or cookie). The gate also sets `noindex`, and so does `maintenance.html`.
+- Owner access: hold the logo on the maintenance page for 3 seconds (works on desktop and mobile). Visiting `/?lock` clears the flag. It is a client-side gate, so bypassing it is possible; the owner accepted that.
+- To launch: delete the gate block in `index.html` and delete `maintenance.html` (the build copies it only if it exists), then rebuild. Remind the owner about the SEO plan at launch.
+
 ## Project data
 
 `scripts/build-site.mjs` writes `assets/projects-data.js` (`window.PRIMA_PROJECTS`) and `assets/projects.json`. **Never edit those by hand**; commit the regenerated files.

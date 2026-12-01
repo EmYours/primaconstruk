@@ -3,6 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- maintenance-gate:start | To launch the site, delete this block and maintenance.html (see CLAUDE.md). -->
+    <meta name="robots" content="noindex">
+    <script>
+    (function () {
+        var key = 'prima-preview';
+        var cookie = new RegExp('(?:^|;\\s*)' + key + '=1');
+        try {
+            if (/[?&]lock(?:[=&]|$)/.test(location.search)) {
+                localStorage.removeItem(key);
+                document.cookie = key + '=; Max-Age=0; Path=/';
+            }
+            if (localStorage.getItem(key) === '1' || cookie.test(document.cookie)) return;
+        } catch (e) {
+            if (cookie.test(document.cookie)) return;
+        }
+        location.replace('/maintenance.html');
+    })();
+    </script>
+    <!-- maintenance-gate:end -->
     <title>Prima Construk | Design &amp; Build Interiors and Renovations in Las Piñas</title>
     <meta name="description" content="Prima Construk is a Las Piñas design-and-build studio led by architects. We design, build, and style condo interiors, house renovations, kitchens, and sunroom extensions across Metro Manila.">
     <meta name="theme-color" content="#f0ede5">
