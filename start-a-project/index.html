@@ -21,7 +21,10 @@
     <title>Start Your Project | Prima Construk</title>
     <meta name="description" content="Tell Prima Construk about your home, condo or commercial project. Book an online consultation for free, or meet face to face and schedule a site assessment.">
     <meta name="theme-color" content="#f0ede5">
-    <link rel="icon" href="/assets/prima-mark.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/icons/site.webmanifest">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_PH">
     <meta property="og:site_name" content="Prima Construk">
@@ -32,11 +35,95 @@
     <link rel="canonical" href="https://www.primaconstruk.com/start-a-project/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/index.css">
-    <link rel="stylesheet" href="/start-a-project/start.css">
+    <style>
+        html { background: #f0ede5; }
+        body { margin: 0; }
+        html:not(.css-ready) body > :not(.page-skeleton) { visibility: hidden; }
+        html:not(.css-ready), html:not(.css-ready) body { overflow: hidden; }
+        .page-skeleton { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: #f0ede5; opacity: 0; animation: ps-in .3s ease .25s forwards; }
+        .css-ready .page-skeleton { display: none; }
+        .ps-header { display: flex; align-items: center; justify-content: space-between; height: 5rem; padding: 0 clamp(1.25rem, 4vw, 4.5rem); border-bottom: 1px solid rgba(24, 25, 20, .12); }
+        .ps-brand { display: flex; align-items: center; gap: .7rem; }
+        .ps-brand svg { width: 2rem; height: auto; }
+        .ps-nav { display: flex; gap: 2.2rem; }
+        .ps-block { display: block; border-radius: 6px; background: linear-gradient(100deg, rgba(128, 118, 100, .17) 30%, rgba(128, 118, 100, .07) 50%, rgba(128, 118, 100, .17) 70%); background-size: 220% 100%; animation: ps-shimmer 1.5s ease-in-out infinite; }
+        .ps-word { width: 5.2rem; height: .85rem; }
+        .ps-nav .ps-block { width: 4.6rem; height: .6rem; }
+        .ps-cta { width: 7.6rem; height: .7rem; }
+        .ps-menu { display: none; width: 2.2rem; height: .7rem; }
+        .ps-hero { display: grid; grid-template-columns: minmax(20rem, 42%) 1fr; height: calc(100vh - 5rem); }
+        .ps-copy { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: 0 clamp(2rem, 5vw, 5rem) 0 clamp(1.25rem, 4vw, 4.5rem); }
+        .ps-title { height: clamp(2.8rem, 5.4vw, 5rem); }
+        .ps-title:nth-child(1) { width: 74%; }
+        .ps-title:nth-child(2) { width: 58%; }
+        .ps-title:nth-child(3) { width: 86%; margin-bottom: 1rem; }
+        .ps-text { width: 90%; height: .85rem; }
+        .ps-text.is-short { width: 62%; }
+        .ps-actions { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+        .ps-actions .ps-block { width: 10rem; height: 2.4rem; }
+        .ps-photo { border-radius: 0; }
+        @keyframes ps-in { to { opacity: 1; } }
+        @keyframes ps-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+        @media (max-width: 820px) {
+            .ps-header { height: 4rem; }
+            .ps-nav, .ps-cta { display: none; }
+            .ps-menu { display: block; }
+            .ps-hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: calc(100vh - 4rem); }
+            .ps-copy { padding: 2.25rem 1.25rem 1.5rem; gap: .8rem; }
+            .ps-title { height: 3.6rem; }
+            .ps-actions .ps-block { width: 8rem; height: 2.2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-skeleton { animation: none; opacity: 1; }
+            .ps-block { animation: none; }
+        }
+        .ps-card { border-radius: 12px; }
+        .ps-start { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(3rem, 8vw, 9rem); align-items: center; height: calc(100vh - 5rem); padding: 0 clamp(1.25rem, 4vw, 4.5rem); }
+        .ps-start .ps-copy { padding: 0; }
+        .ps-start .ps-card { height: min(70vh, 34rem); }
+        @media (max-width: 820px) {
+            .ps-start { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 1.5rem; height: calc(100vh - 4rem); padding: 2rem 1.25rem; }
+        }
+    </style>
+    <script>
+        // Both stylesheets must arrive before the real page replaces the skeleton.
+        window.primaStylesPending = 2;
+        window.primaStylesReady = function () {
+            window.primaStylesPending -= 1;
+            if (window.primaStylesPending > 0) return;
+            document.documentElement.classList.add('css-ready');
+            requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+        };
+        window.addEventListener('load', function () { document.documentElement.classList.add('css-ready'); });
+    </script>
+    <link rel="preload" as="style" href="/index.css" onload="this.onload=null;this.rel='stylesheet';primaStylesReady()" onerror="primaStylesReady()">
+    <link rel="preload" as="style" href="/start-a-project/start.css" onload="this.onload=null;this.rel='stylesheet';primaStylesReady()" onerror="primaStylesReady()">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="/index.css">
+        <link rel="stylesheet" href="/start-a-project/start.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap">
+        <style>html body > * { visibility: visible; } .page-skeleton { display: none; }</style>
+    </noscript>
 </head>
 <body class="start-page">
+    <div class="page-skeleton" aria-hidden="true">
+        <div class="ps-header">
+            <div class="ps-brand"><svg viewBox="0 0 826 789" aria-hidden="true" focusable="false"><g fill="#d5ad4d"><path d="M0 189 343 0l175 109-329 191v489L0 679Z"/><path d="M248 394 526 241l197 124-277 154v270L248 679Z"/><path d="M585 635l124-72 117 72-117 73Z"/></g></svg><span class="ps-block ps-word"></span></div>
+            <div class="ps-nav"><span class="ps-block"></span><span class="ps-block"></span><span class="ps-block"></span><span class="ps-block"></span></div>
+            <span class="ps-block ps-cta"></span>
+            <span class="ps-block ps-menu"></span>
+        </div>
+        <div class="ps-start">
+            <div class="ps-copy">
+                <span class="ps-block ps-title"></span>
+                <span class="ps-block ps-title"></span>
+                <span class="ps-block ps-text"></span>
+                <span class="ps-block ps-text is-short"></span>
+            </div>
+            <span class="ps-block ps-card"></span>
+        </div>
+    </div>
     <a class="skip-link" href="#brief">Skip to the form</a>
 
     <header class="site-header" id="siteHeader">
@@ -131,6 +218,7 @@
                     <a href="tel:+639162125661">(+63) 916 212 5661</a>
                     <a href="tel:+639177112190">(+63) 917 711 2190</a>
                 </div>
+                <p class="contact-hours">Monday to Friday, 9 AM to 6 PM. We meet online, or face to face by appointment.</p>
             </div>
 
             <form class="brief" id="inquiryForm" novalidate aria-label="Client inquiry form">
@@ -176,6 +264,8 @@
         </div>
         <div class="footer-bottom">
             <span>Las Piñas · Metro Manila</span>
+            <span>Monday to Friday, 9 AM to 6 PM</span>
+            <a href="/privacy/">Privacy</a>
             <span>© <span id="year">2026</span> Prima Construk</span>
         </div>
     </footer>

@@ -1,0 +1,53 @@
+        <!-- Body of the 404 page. scripts/pages.mjs wraps it in the site's header and footer.
+             The plan drawing animates in assets/pages.css; assets/not-found.js walks the marker out. -->
+        <section class="not-found" aria-labelledby="notFoundTitle">
+            <div class="nf-plan" aria-hidden="true">
+                <svg viewBox="0 -30 900 450" class="nf-drawing">
+                    <!-- dimension line across the top: 4.04 m -->
+                    <g class="nf-dimension">
+                        <path class="nf-draw" pathLength="1" d="M70 10H840"/>
+                        <path class="nf-draw" pathLength="1" d="M70 -4V24M840 -4V24M60 20l20-20M830 20l20-20"/>
+                        <text x="455" y="-6" text-anchor="middle">4.04 m</text>
+                    </g>
+
+                    <!-- the first 4, drawn as a wall in plan: dark outer line, paper core -->
+                    <g class="nf-wall">
+                        <path class="nf-wall-line nf-draw" pathLength="1" d="M206 352V74L64 262H262"/>
+                        <path class="nf-wall-core" d="M206 352V74L64 262H262"/>
+                    </g>
+
+                    <!-- the 0: a round room with a doorway at the bottom -->
+                    <g class="nf-wall">
+                        <path class="nf-wall-line nf-draw" pathLength="1" d="M426.1 322.5A115 115 0 1 1 473.9 322.5"/>
+                        <path class="nf-wall-core" d="M426.1 322.5A115 115 0 1 1 473.9 322.5"/>
+                    </g>
+                    <path class="nf-swing nf-draw" pathLength="1" d="M426.1 322.5A47.8 47.8 0 0 0 473.9 370.3"/>
+                    <line class="nf-door" x1="473.9" y1="322.5" x2="426.1" y2="322.5"/>
+
+                    <!-- the second 4 -->
+                    <g class="nf-wall">
+                        <path class="nf-wall-line nf-draw" pathLength="1" d="M786 352V74L644 262H842"/>
+                        <path class="nf-wall-core" d="M786 352V74L644 262H842"/>
+                    </g>
+
+                    <!-- room label and the lost visitor -->
+                    <text class="nf-room" x="450" y="160" text-anchor="middle">Unbuilt room</text>
+                    <g class="nf-marker" id="notFoundMarker">
+                        <g class="nf-marker-body">
+                            <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)"/>
+                        </g>
+                        <text x="0" y="40" text-anchor="middle">You are here</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="nf-copy">
+                <h1 id="notFoundTitle">This room isn’t on the plans.</h1>
+                <p>The page you’re after has moved, or it was never built. Let’s get you back to somewhere finished.</p>
+                <div class="nf-actions">
+                    <a class="section-cta nf-home" href="/"><span>Take me home</span> <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a class="arrow-link" href="/#projects">See our projects <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+                    <a class="arrow-link" href="/start-a-project/">Start a project <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+                </div>
+            </div>
+        </section>

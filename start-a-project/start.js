@@ -240,6 +240,10 @@
                 <h3 class="brief-q" tabindex="-1">Here’s your project.</h3>
                 <p class="brief-sub">Check your answers, then send them to the Prima team.</p>
                 <div class="start-review" id="inquiryReview"></div>
+                <label class="brief-check start-consent">
+                    <input type="checkbox" name="privacyConsent" value="yes" id="inquiryConsent">
+                    <span>I agree to Prima Construk using these details to reply to my inquiry and plan my project, as described in the <a href="/privacy/" target="_blank" rel="noopener">privacy notice</a>.</span>
+                </label>
                 <div class="brief-send">
                     <button type="button" class="brief-submit" data-send="google"><span>Send to Prima</span> <b aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button>
                     <p>Or send it yourself:
@@ -610,6 +614,14 @@
         // Bots fill the hidden field; let them think it worked.
         if (form.elements.website?.value) {
             finish(mode);
+            return;
+        }
+
+        // Data Privacy Act: nothing is sent until the visitor has agreed.
+        const consent = form.elements.privacyConsent;
+        if (consent && !consent.checked) {
+            if (error) error.textContent = 'Please tick the box above to agree to the privacy notice before sending.';
+            consent.focus();
             return;
         }
 

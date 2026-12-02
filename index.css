@@ -587,6 +587,7 @@ ol {
 
 .project-image {
     position: relative;
+    display: block;
     width: 100%;
     padding: 0;
     border: 0;
@@ -1912,6 +1913,8 @@ ol {
 .footer-bottom {
     grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 2rem;
     justify-content: space-between;
     margin-top: 1.75rem;
     padding-top: 1.1rem;
@@ -5053,7 +5056,25 @@ img.img-pending {
     }
 }
 
-/* The inline page skeleton in index.html steps aside as soon as this file applies */
-.page-skeleton {
+/* The inline page skeleton steps aside once every stylesheet the page needs
+   has arrived (the inline script adds .css-ready) */
+html.css-ready .page-skeleton {
     display: none !important;
+}
+
+/* Opening hours under the contact links, and the footer privacy link */
+.contact-hours {
+    margin-top: 1.1rem;
+    color: inherit;
+    font-size: .82rem;
+    opacity: .78;
+}
+
+.footer-bottom a {
+    border-bottom: 1px solid currentColor;
+    transition: color .25s;
+}
+
+.footer-bottom a:hover {
+    color: var(--paper-light);
 }

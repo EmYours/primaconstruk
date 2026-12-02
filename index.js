@@ -663,11 +663,11 @@ function archiveProjectMarkup(project, index) {
 
     return `
         <article class="project-index-item" style="--archive-delay: ${(index % archivePageSize) * 55}ms">
-            <button class="project-index-image project-open" type="button" data-project-id="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} project">
+            <a class="project-index-image project-open" href="/projects/${escapeHTML(project.id)}/" data-project-id="${escapeHTML(project.id)}" aria-label="View ${escapeHTML(project.title)} project">
                 <img src="${escapeHTML(data.coverImage)}"${srcsetAttributes(data.coverSrcset, '(max-width: 820px) 50vw, 30vw')} alt="${escapeHTML(project.title)} cover" loading="lazy" decoding="async">
                 <span>${escapeHTML(status)}</span>
                 <b aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b>
-            </button>
+            </a>
             <div class="project-index-caption">
                 <span>${itemNumber}</span>
                 <div>
@@ -791,31 +791,56 @@ function buildProjectDialog(project) {
             </div>
             <div class="dialog-gallery">${gallery}</div>
             <div class="dialog-cta">
+                <a class="text-link muted dialog-full" href="/projects/${escapeHTML(data.id)}/">View the full project page <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                 <p>Have a space in mind?</p>
-                <a class="text-link" href="#inquire" data-dialog-inquire>Start a conversation <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+                <a class="text-link" href="/start-a-project/" data-dialog-inquire>Start a conversation <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             </div>
         </article>
     `;
 }
 
-function openProject(projectId) {
+// While a project is open, the address shows ?project=<id> so it can be
+// shared or bookmarked, and Back closes it. The project also has its own
+// full page at /projects/<id>/ (built by scripts/pages.mjs); the cards link
+// there so Google finds them and ctrl/cmd-click opens it in a new tab.
+let projectInHistory = false;  // the address currently shows ?project=
+let projectPushed = false;      // ...on an entry we added, so Back undoes it
+
+function projectAddress(projectId) {
+    const url = new URL(window.location.href);
+    if (projectId) url.searchParams.set('project', projectId);
+    else url.searchParams.delete('project');
+    return `${url.pathname}${url.search}${url.hash}`;
+}
+
+function openProject(projectId, { fromHistory = false } = {}) {
     const rawProjects = window.PRIMA_PROJECTS || [];
     const project = rawProjects.find(item => item.id === projectId);
-    if (!project || !projectDialog || !dialogContent) return;
+    if (!project || !projectDialog || !dialogContent) return false;
 
     dialogContent.innerHTML = buildProjectDialog(project);
-    projectDialog.showModal();
+    if (!projectDialog.open) projectDialog.showModal();
     document.body.classList.add('dialog-open');
     requestAnimationFrame(() => projectDialog.scrollTo(0, 0));
 
-    dialogContent.querySelector('[data-dialog-inquire]')?.addEventListener('click', () => {
-        projectDialog.close();
-    });
+    if (!fromHistory) {
+        if (projectInHistory) {
+            history.replaceState({ primaProject: projectId }, '', projectAddress(projectId));
+        } else {
+            history.pushState({ primaProject: projectId }, '', projectAddress(projectId));
+            projectPushed = true;
+        }
+        projectInHistory = true;
+    }
+    return true;
 }
 
 document.addEventListener('click', event => {
-    const projectButton = event.target.closest('.project-open');
-    if (projectButton) openProject(projectButton.dataset.projectId);
+    const projectLink = event.target.closest('.project-open');
+    if (!projectLink) return;
+    // let ctrl/cmd/shift/middle clicks open the full page as a normal link
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (openProject(projectLink.dataset.projectId)) event.preventDefault();
 });
 
 dialogClose?.addEventListener('click', () => projectDialog?.close());
@@ -826,7 +851,39 @@ projectDialog?.addEventListener('click', event => {
 
 projectDialog?.addEventListener('close', () => {
     document.body.classList.remove('dialog-open');
+    if (projectInHistory) {
+        projectInHistory = false;
+        if (projectPushed && history.state?.primaProject) {
+            projectPushed = false;
+            history.back();
+        } else {
+            projectPushed = false;
+            history.replaceState(null, '', projectAddress(null));
+        }
+    }
 });
+
+window.addEventListener('popstate', event => {
+    const projectId = event.state?.primaProject;
+    if (projectId) {
+        projectInHistory = true;
+        projectPushed = true;
+        openProject(projectId, { fromHistory: true });
+    } else if (projectDialog?.open) {
+        projectInHistory = false;
+        projectPushed = false;
+        projectDialog.close();
+    }
+});
+
+// Arriving with ?project=<id> opens that project straight away
+{
+    const linked = new URLSearchParams(window.location.search).get('project');
+    if (linked && openProject(linked, { fromHistory: true })) {
+        history.replaceState({ primaProject: linked }, '', projectAddress(linked));
+        projectInHistory = true;
+    }
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();
 

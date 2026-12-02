@@ -118,6 +118,28 @@ for relative in RETIRE:
     if source.exists():
         archive(source)
 
+# Link-preview image for each project page: 1200x630 crop of the cover photo
+for folder in sorted(p for p in ASSETS.iterdir() if (p / 'project.json').exists()):
+    manifest = json.loads((folder / 'project.json').read_text(encoding='utf-8'))
+    cover = folder / (manifest.get('coverImage') or 'cover.webp')
+    share = folder / 'share.jpg'
+    if not cover.exists() or cover.suffix.lower() not in RASTER:
+        continue
+    if share.exists() and share.stat().st_mtime >= cover.stat().st_mtime:
+        continue
+    image = read(cover)
+    height, width = image.shape[:2]
+    crop_height = round(width * 630 / 1200)
+    if crop_height > height:
+        crop_width = round(height * 1200 / 630)
+        left = (width - crop_width) // 2
+        image = image[:, left:left + crop_width]
+    else:
+        top = max(0, min(height - crop_height, round(height * .5 - crop_height / 2)))
+        image = image[top:top + crop_height]
+    cv2.imwrite(str(share), cv2.resize(image, (1200, 630), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 84])
+    written.append(f'{share.relative_to(ROOT)}  (link preview)')
+
 print('\n'.join(written))
 print(f'Saved about {saved / 1048576:.1f} MB across {len(written)} images.')
 sys.exit(0)

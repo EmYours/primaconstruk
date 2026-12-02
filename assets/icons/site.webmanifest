@@ -1,0 +1,14 @@
+{
+    "name": "Prima Construk",
+    "short_name": "Prima",
+    "description": "Design and build studio in Las Piñas, Metro Manila.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#181914",
+    "theme_color": "#f0ede5",
+    "icons": [
+        { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

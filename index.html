@@ -27,7 +27,10 @@
     <title>Prima Construk | Design &amp; Build Interiors and Renovations in Las Piñas</title>
     <meta name="description" content="Prima Construk is a Las Piñas design-and-build studio led by architects. We design, build, and style condo interiors, house renovations, kitchens, and sunroom extensions across Metro Manila.">
     <meta name="theme-color" content="#f0ede5">
-    <link rel="icon" href="assets/prima-mark.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/icons/site.webmanifest">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_PH">
     <meta property="og:site_name" content="Prima Construk">
@@ -120,9 +123,14 @@
       "logo": "https://www.primaconstruk.com/assets/reusable-logos/prima-construk-logo-gold.png",
       "image": "https://www.primaconstruk.com/assets/og-image.jpg",
       "areaServed": ["Las Piñas", "Metro Manila", "Rizal", "Cavite"],
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Royal Estates",
         "addressLocality": "Las Piñas",
         "addressRegion": "Metro Manila",
         "addressCountry": "PH"
@@ -227,17 +235,17 @@
             </header>
 
             <article class="project-story project-story-featured reveal">
-                <button class="project-image project-open" type="button" data-project-id="bgc-tower" aria-label="View BGC Residence case study">
+                <a class="project-image project-open" href="/projects/bgc-tower/" data-project-id="bgc-tower" aria-label="View BGC Residence case study">
                     <img src="assets/bgc-tower/detail5.webp" srcset="assets/bgc-tower/small/detail5.webp 600w, assets/bgc-tower/detail5.webp 1200w" sizes="(max-width: 820px) 100vw, 62vw" alt="Warm living room with orange sofa and sculptural furniture" loading="lazy">
                     <span class="image-action">View story <b><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b></span>
-                </button>
+                </a>
                 <div class="project-caption">
                     <div>
                         <h3>Where personality<br>found its place.</h3>
                     </div>
                     <div class="project-summary">
                         <p>Warm colour, expressive objects, and sculptural lines turn a compact city home into a deeply personal retreat.</p>
-                        <button class="arrow-link project-open" type="button" data-project-id="bgc-tower">Explore the project <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+                        <a class="arrow-link project-open" href="/projects/bgc-tower/" data-project-id="bgc-tower">Explore the project <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                     </div>
                 </div>
             </article>
@@ -249,13 +257,13 @@
                     </div>
                     <div class="project-summary">
                         <p>Layered light, olive upholstery, and custom details create a calm place for everyday rituals.</p>
-                        <button class="arrow-link project-open" type="button" data-project-id="l-residence">See the transformation <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+                        <a class="arrow-link project-open" href="/projects/l-residence/" data-project-id="l-residence">See the transformation <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                     </div>
                 </div>
-                <button class="project-image project-open" type="button" data-project-id="l-residence" aria-label="View L Residence case study">
+                <a class="project-image project-open" href="/projects/l-residence/" data-project-id="l-residence" aria-label="View L Residence case study">
                     <img src="assets/l-residence/after.webp" srcset="assets/l-residence/small/after.webp 600w, assets/l-residence/after.webp 1200w" sizes="(max-width: 820px) 100vw, 62vw" alt="L Residence living room after transformation" loading="lazy">
                     <span class="image-action">Before / after <b><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></b></span>
-                </button>
+                </a>
             </article>
 
             <div class="project-archive" id="projectArchive" aria-labelledby="projectArchiveTitle">
@@ -628,6 +636,7 @@
                     <a href="tel:+639162125661">(+63) 916 212 5661</a>
                     <a href="tel:+639177112190">(+63) 917 711 2190</a>
                 </div>
+                <p class="contact-hours">Monday to Friday, 9 AM to 6 PM. We meet online, or face to face by appointment.</p>
             </div>
 
             <div class="inquiry-start reveal">
@@ -656,6 +665,8 @@
         </div>
         <div class="footer-bottom">
             <span>Las Piñas · Metro Manila</span>
+            <span>Monday to Friday, 9 AM to 6 PM</span>
+            <a href="/privacy/">Privacy</a>
             <span>© <span id="year"></span> Prima Construk</span>
         </div>
     </footer>

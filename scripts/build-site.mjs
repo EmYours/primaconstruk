@@ -4,6 +4,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@sanity/client';
+import { writePages } from './pages.mjs';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, '..');
@@ -96,7 +97,9 @@ async function readLocalProjects() {
             beforeImage,
             afterImage,
             gallery,
-            smallImages: imageFiles.filter(fileName => smallFiles.includes(fileName))
+            smallImages: imageFiles.filter(fileName => smallFiles.includes(fileName)),
+            // 1200x630 link-preview image made by scripts/optimize-images.py
+            shareImage: imageFiles.includes('share.jpg') ? 'share.jpg' : ''
         });
     }
 
@@ -227,8 +230,19 @@ async function buildStaticSite() {
         // Present only while the site is in maintenance mode.
         existsSync(path.join(projectRoot, 'maintenance.html'))
             ? cp(path.join(projectRoot, 'maintenance.html'), path.join(outputDirectory, 'maintenance.html'))
-            : null
+            : null,
+        // Browsers ask for /favicon.ico on their own
+        cp(path.join(assetsDirectory, 'icons', 'favicon.ico'), path.join(outputDirectory, 'favicon.ico'))
     ]);
+
+    // Without maintenance.html the site is live: drop the gate blocks from the copied pages.
+    if (!existsSync(path.join(projectRoot, 'maintenance.html'))) {
+        for (const page of ['index.html', path.join('start-a-project', 'index.html')]) {
+            const file = path.join(outputDirectory, page);
+            const html = await readFile(file, 'utf8');
+            await writeFile(file, html.replace(/[ \t]*<!-- maintenance-gate:start[\s\S]*?<!-- maintenance-gate:end -->\n?/, ''), 'utf8');
+        }
+    }
 }
 
 const { projects, source } = await readProjects();
@@ -236,6 +250,8 @@ await writeRegistry(projects);
 
 if (!process.argv.includes('--sync-only')) {
     await buildStaticSite();
+    const { pages, maintenance } = await writePages({ projects, projectRoot, outputDirectory });
+    console.log(`${pages} extra pages written (project pages, privacy, 404, sitemap)${maintenance ? ', with the maintenance gate' : ''}.`);
 }
 
 console.log(`${projects.length} projects registered from ${source}${process.argv.includes('--sync-only') ? '.' : ' and copied to dist/.'}`);

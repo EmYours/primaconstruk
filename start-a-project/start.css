@@ -326,3 +326,20 @@
         font-size: .6875rem;
     }
 }
+
+/* Privacy consent on the review step (required before sending) */
+.start-consent {
+    align-items: flex-start;
+    margin: 1.75rem 0 .5rem;
+    max-width: 40rem;
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+.start-consent input {
+    margin-top: .2rem;
+}
+
+.start-consent a {
+    border-bottom: 1px solid currentColor;
+}

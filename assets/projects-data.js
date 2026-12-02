@@ -51,7 +51,8 @@ window.PRIMA_PROJECTS = [
             "detail4.webp",
             "detail5.webp",
             "detail6.webp"
-        ]
+        ],
+        "shareImage": "share.jpg"
     },
     {
         "id": "l-residence",
@@ -108,7 +109,8 @@ window.PRIMA_PROJECTS = [
             "detail6.webp",
             "detail7.webp",
             "detail8.webp"
-        ]
+        ],
+        "shareImage": "share.jpg"
     },
     {
         "title": "Ash Condo",
@@ -140,7 +142,8 @@ window.PRIMA_PROJECTS = [
         "gallery": [
             "cover.svg"
         ],
-        "smallImages": []
+        "smallImages": [],
+        "shareImage": ""
     },
     {
         "title": "Wong Condo",
@@ -172,7 +175,8 @@ window.PRIMA_PROJECTS = [
         "gallery": [
             "cover.svg"
         ],
-        "smallImages": []
+        "smallImages": [],
+        "shareImage": ""
     },
     {
         "title": "Sotto Condo",
@@ -217,7 +221,8 @@ window.PRIMA_PROJECTS = [
             "detail2.webp",
             "detail3.webp",
             "detail4.webp"
-        ]
+        ],
+        "shareImage": "share.jpg"
     },
     {
         "title": "Vilan Kitchen",
@@ -249,7 +254,8 @@ window.PRIMA_PROJECTS = [
         "gallery": [
             "cover.svg"
         ],
-        "smallImages": []
+        "smallImages": [],
+        "shareImage": ""
     },
     {
         "title": "Gala Residence",
@@ -281,7 +287,8 @@ window.PRIMA_PROJECTS = [
         "gallery": [
             "cover.svg"
         ],
-        "smallImages": []
+        "smallImages": [],
+        "shareImage": ""
     },
     {
         "title": "Acosta Sunroom",
@@ -329,6 +336,7 @@ window.PRIMA_PROJECTS = [
             "detail5.webp",
             "detail6.webp",
             "detail7.webp"
-        ]
+        ],
+        "shareImage": "share.jpg"
     }
 ];
