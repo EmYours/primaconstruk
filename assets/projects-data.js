@@ -4,30 +4,17 @@
  */
 window.PRIMA_PROJECTS = [
     {
-        "id": "bgc-tower",
-        "title": "BGC Residence",
-        "location": "Bonifacio Global City, Taguig",
+        "title": "Ash Condo",
+        "location": "Twin Oak Condominium, Mandaluyong",
         "year": "2026",
-        "category": "Homes",
+        "category": "Condos",
         "order": 1,
-        "summary": "A character-led city residence shaped by warm colour, expressive objects, and sculptural lines.",
-        "description": "A compact BGC residence transformed into a vivid, deeply personal home. Rust-toned seating and cocoa drapery bring warmth to the open living area, while playful art, sculptural dining chairs, layered lighting, and an illuminated arched bedroom feature create a distinct point of view from room to room.",
-        "coverImage": "detail4.webp",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.webp",
-            "detail1.webp",
-            "detail2.webp",
-            "detail3.webp",
-            "detail4.webp",
-            "detail5.webp",
-            "detail6.webp"
-        ],
+        "summary": "A character-led condominium shaped by warm colour, expressive objects, and sculptural lines.",
+        "description": "A compact condominium at Twin Oak, Mandaluyong, transformed into a vivid, deeply personal home. Rust-toned seating and cocoa drapery bring warmth to the open living area, while playful art, sculptural dining chairs, layered lighting, and an illuminated arched bedroom feature create a distinct point of view from room to room.",
         "highlights": [
             {
                 "label": "Project Type",
-                "value": "City Residence"
+                "value": "Condo Interior"
             },
             {
                 "label": "Palette",
@@ -39,9 +26,27 @@ window.PRIMA_PROJECTS = [
             },
             {
                 "label": "Scope",
-                "value": "Interior Transformation"
+                "value": "Design & Fit-out"
             }
         ],
+        "coverImage": "cover.webp",
+        "beforeImage": "",
+        "afterImage": "",
+        "gallery": [
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp"
+        ],
+        "id": "ash-condo",
         "placeholder": false,
         "smallImages": [
             "cover.webp",
@@ -50,7 +55,12 @@ window.PRIMA_PROJECTS = [
             "detail3.webp",
             "detail4.webp",
             "detail5.webp",
-            "detail6.webp"
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp"
         ],
         "shareImage": "share.jpg"
     },
@@ -68,7 +78,6 @@ window.PRIMA_PROJECTS = [
         "afterImage": "after.webp",
         "gallery": [
             "cover.webp",
-            "before.webp",
             "detail1.webp",
             "detail2.webp",
             "detail3.webp",
@@ -76,7 +85,11 @@ window.PRIMA_PROJECTS = [
             "detail5.webp",
             "detail6.webp",
             "detail7.webp",
-            "detail8.webp"
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp",
+            "detail12.webp"
         ],
         "highlights": [
             {
@@ -108,42 +121,13 @@ window.PRIMA_PROJECTS = [
             "detail5.webp",
             "detail6.webp",
             "detail7.webp",
-            "detail8.webp"
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp",
+            "detail12.webp"
         ],
         "shareImage": "share.jpg"
-    },
-    {
-        "title": "Ash Condo",
-        "location": "Twin Oak Condominium, Mandaluyong",
-        "year": "",
-        "category": "Condos",
-        "order": 4,
-        "summary": "A condominium interior designed and fitted out by one team.",
-        "description": "A condominium interior at Twin Oak Condominium, Mandaluyong. Prima Construk delivered both the interior design and the full fit-out.",
-        "highlights": [
-            {
-                "label": "Project Type",
-                "value": "Condo Interior"
-            },
-            {
-                "label": "Scope",
-                "value": "Design & Fit-out"
-            },
-            {
-                "label": "Status",
-                "value": "Completed"
-            }
-        ],
-        "id": "ash-condo",
-        "placeholder": false,
-        "coverImage": "cover.svg",
-        "beforeImage": "",
-        "afterImage": "",
-        "gallery": [
-            "cover.svg"
-        ],
-        "smallImages": [],
-        "shareImage": ""
     },
     {
         "title": "Wong Condo",
@@ -167,16 +151,46 @@ window.PRIMA_PROJECTS = [
                 "value": "Completed"
             }
         ],
-        "id": "wong-condo",
-        "placeholder": false,
-        "coverImage": "cover.svg",
+        "coverImage": "cover.webp",
         "beforeImage": "",
         "afterImage": "",
         "gallery": [
-            "cover.svg"
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp",
+            "detail12.webp",
+            "detail13.webp",
+            "detail14.webp"
         ],
-        "smallImages": [],
-        "shareImage": ""
+        "id": "wong-condo",
+        "placeholder": false,
+        "smallImages": [
+            "cover.webp",
+            "detail1.webp",
+            "detail2.webp",
+            "detail3.webp",
+            "detail4.webp",
+            "detail5.webp",
+            "detail6.webp",
+            "detail7.webp",
+            "detail8.webp",
+            "detail9.webp",
+            "detail10.webp",
+            "detail11.webp",
+            "detail12.webp",
+            "detail13.webp",
+            "detail14.webp"
+        ],
+        "shareImage": "share.jpg"
     },
     {
         "title": "Sotto Condo",
@@ -187,8 +201,7 @@ window.PRIMA_PROJECTS = [
         "summary": "A condominium interior designed and fitted out by one team.",
         "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
         "gallery": [
-            "before.webp",
-            "after.webp",
+            "cover.webp",
             "detail1.webp",
             "detail2.webp",
             "detail3.webp",
@@ -208,11 +221,11 @@ window.PRIMA_PROJECTS = [
                 "value": "Completed"
             }
         ],
-        "id": "sotto-condo",
-        "placeholder": false,
         "coverImage": "cover.webp",
         "beforeImage": "before.webp",
         "afterImage": "after.webp",
+        "id": "sotto-condo",
+        "placeholder": false,
         "smallImages": [
             "after.webp",
             "before.webp",
@@ -335,7 +348,8 @@ window.PRIMA_PROJECTS = [
             "detail4.webp",
             "detail5.webp",
             "detail6.webp",
-            "detail7.webp"
+            "detail7.webp",
+            "share.webp"
         ],
         "shareImage": "share.jpg"
     }

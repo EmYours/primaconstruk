@@ -19,5 +19,25 @@
             "label": "Status",
             "value": "Completed"
         }
+    ],
+    "coverImage": "cover.webp",
+    "beforeImage": "",
+    "afterImage": "",
+    "gallery": [
+        "cover.webp",
+        "detail1.webp",
+        "detail2.webp",
+        "detail3.webp",
+        "detail4.webp",
+        "detail5.webp",
+        "detail6.webp",
+        "detail7.webp",
+        "detail8.webp",
+        "detail9.webp",
+        "detail10.webp",
+        "detail11.webp",
+        "detail12.webp",
+        "detail13.webp",
+        "detail14.webp"
     ]
 }

@@ -12,7 +12,6 @@
     "afterImage": "after.webp",
     "gallery": [
         "cover.webp",
-        "before.webp",
         "detail1.webp",
         "detail2.webp",
         "detail3.webp",
@@ -20,7 +19,11 @@
         "detail5.webp",
         "detail6.webp",
         "detail7.webp",
-        "detail8.webp"
+        "detail8.webp",
+        "detail9.webp",
+        "detail10.webp",
+        "detail11.webp",
+        "detail12.webp"
     ],
     "highlights": [
         {

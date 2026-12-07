@@ -51,8 +51,7 @@ function header() {
     return `
     <header class="site-header" id="siteHeader">
         <a class="brand" href="/" aria-label="Prima Construk home">
-            <img class="brand-mark" src="/assets/prima-mark.svg" alt="" aria-hidden="true">
-            <span class="brand-wordmark"><strong>PRIMA</strong><small>CONSTRUK</small></span>
+            <img class="brand-logo" src="/assets/brand/prima-logo-pine.webp" alt="" width="745" height="240">
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">
             <a href="/#projects">Portfolio</a>
@@ -77,8 +76,7 @@ function footer() {
     <footer class="site-footer">
         <div class="footer-brand">
             <a class="brand brand-light" href="/" aria-label="Prima Construk home">
-                <img class="brand-mark" src="/assets/prima-mark.svg" alt="" aria-hidden="true">
-                <span class="brand-wordmark"><strong>PRIMA</strong><small>CONSTRUK</small></span>
+                <img class="brand-logo" src="/assets/brand/prima-logo-gold-white.webp" alt="" width="745" height="240">
             </a>
         </div>
         <div class="footer-brandline">Design. Build.<br><em>Transform.</em></div>

@@ -29,6 +29,8 @@ SMALL_WIDTH = 600
 PAGE_IMAGES = [
     ('comparison/l-residence-before.jpg', None, False),
     ('comparison/l-residence-after.jpg', None, False),
+    ('comparison/sotto-condo-before.jpg', None, False),
+    ('comparison/sotto-condo-after.jpg', None, False),
     ('room-assembly/empty-room.jpg', None, False),
     ('room-assembly/furnished-room.jpg', None, False),
     ('room-assembly/furniture-layer.png', None, True),

@@ -7,8 +7,7 @@
     "summary": "A condominium interior designed and fitted out by one team.",
     "description": "A condominium interior in Eastwood, Quezon City. Prima Construk delivered both the interior design and the full fit-out.",
     "gallery": [
-        "before.webp",
-        "after.webp",
+        "cover.webp",
         "detail1.webp",
         "detail2.webp",
         "detail3.webp",
@@ -27,5 +26,8 @@
             "label": "Status",
             "value": "Completed"
         }
-    ]
+    ],
+    "coverImage": "cover.webp",
+    "beforeImage": "before.webp",
+    "afterImage": "after.webp"
 }

@@ -343,3 +343,184 @@
 .start-consent a {
     border-bottom: 1px solid currentColor;
 }
+
+/* ==========================================================================
+   Readable form (owner request 2026-12-08)
+   The shared brief styles were made for a dark rust panel with faded cream
+   text. On this page the form sits on a light panel with full-strength text,
+   boxed fields, sentence-case labels and bigger choices. Brand colours:
+   Obsidian Pine #152419 for selections, BTC Gold #d3ad52 for focus.
+   ========================================================================== */
+.start-form,
+.start-form .brief {
+    --pine: #152419;
+    --field-line: rgba(24, 25, 20, .32);
+    --brief-line: rgba(24, 25, 20, .22);
+    --brief-muted: #4d4e46;
+}
+
+.start-form {
+    background: var(--paper-light);
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+
+.start-form .inquiry-intro h2,
+.start-form .inquiry-intro h2 em { color: var(--ink); }
+.start-form .inquiry-intro h2 em { color: var(--rust); }
+.start-form .inquiry-intro > p,
+.start-form .contact-hours { color: var(--ink-soft); }
+.start-form .inquiry-chat { letter-spacing: .02em; text-transform: none; font-size: .95rem; }
+.start-form .inquiry-chat span { color: var(--ink-soft); }
+.start-form .inquiry-chat a:hover,
+.start-form .contact-links a:hover { color: var(--rust); }
+.start-form .contact-links a { color: var(--ink); }
+
+/* Steps */
+.start-form .brief-progress button {
+    color: #66675f;
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.start-form .brief-progress button span { font-size: 1.15rem; }
+.start-form .brief-progress button:not(:disabled):hover,
+.start-form .brief-progress .is-current button,
+.start-form .brief-progress .is-done button { color: var(--ink); }
+.start-form .brief-progress .is-done button span::after { color: #8a6a1f; }
+.start-form .brief-bar { height: 3px; border-radius: 3px; }
+.start-form .brief-bar span { background: var(--pine); }
+
+/* Questions and help */
+.start-form .brief-q { color: var(--ink); }
+.start-form .brief-sub,
+.start-form .start-help,
+.start-form .start-note { color: var(--brief-muted); font-size: 1rem; line-height: 1.5; }
+
+/* Labels */
+.start-form .brief-field { gap: .5rem; margin-bottom: 1.6rem; }
+.start-form .brief-field > span {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.start-form .brief-field > span small { color: var(--brief-muted); font-weight: 500; letter-spacing: 0; font-size: .9rem; }
+.start-form .brief-field small { color: var(--brief-muted); }
+
+/* Boxed fields */
+.start-form .brief-field :is(input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="time"], input[type="number"], textarea) {
+    min-height: 3.25rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--field-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    color-scheme: light;
+    font-family: var(--sans);
+    font-size: 1.06rem;
+    line-height: 1.4;
+}
+.start-form .brief-field textarea { min-height: 7rem; }
+.start-form .brief-field :is(input, textarea)::placeholder { color: #75766e; opacity: 1; }
+.start-form .brief-field :is(input, textarea):hover { border-color: rgba(24, 25, 20, .55); }
+.start-form .brief-field :is(input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="time"], input[type="number"], textarea):focus-visible {
+    border-color: var(--pine);
+    box-shadow: 0 0 0 3px rgba(211, 173, 82, .55);
+    outline: none;
+}
+.start-form .start-area-input em { color: var(--brief-muted); }
+
+/* Chips */
+.start-form .brief-chips { gap: .6rem; }
+.start-form .brief-chips span {
+    padding: .7rem 1.15rem;
+    border: 1px solid var(--field-line);
+    background: #fff;
+    color: var(--ink);
+    font-size: .98rem;
+}
+.start-form .brief-chips label:hover span { border-color: var(--ink); }
+.start-form .brief-chips input:checked + span {
+    border-color: var(--pine);
+    background: var(--pine);
+    color: #fff;
+}
+
+/* Tiles and list choices */
+.start-form .brief-tile { border-color: var(--field-line); border-radius: 10px; background: #fff; }
+.start-form .brief-tile:hover { border-color: var(--ink); }
+.start-form .brief-tile small { color: var(--brief-muted); font-size: .92rem; }
+.start-form .brief-tile:has(input:checked) { border-color: var(--pine); background: var(--pine); color: #fff; }
+.start-form .brief-tile:has(input:checked) svg { stroke: #d3ad52; }
+.start-form .brief-tile:has(input:checked) small { color: rgba(255, 255, 255, .86); }
+.start-form .brief-scope-item b { color: #66675f; }
+.start-form .brief-scope-item small { color: var(--brief-muted); font-size: .95rem; }
+.start-form .brief-scope-item > span::after { border-color: var(--field-line); background: #fff; }
+.start-form .brief-scope-item:has(input:checked) b { color: #8a6a1f; }
+.start-form .brief-scope-item:has(input:checked) > span::after {
+    border-color: var(--pine);
+    background: var(--pine);
+    box-shadow: inset 0 0 0 5px #fff;
+}
+.start-form .start-cards .brief-scope-item b { font-size: .95rem; }
+
+/* Size slider */
+.start-form .brief-size-readout small { color: var(--brief-muted); font-size: .95rem; }
+.start-form .brief-size input[type="range"]::-webkit-slider-runnable-track {
+    height: 3px;
+    background: linear-gradient(to right, var(--pine) var(--fill), var(--brief-line) var(--fill));
+}
+.start-form .brief-size input[type="range"]::-webkit-slider-thumb { background: var(--pine); box-shadow: 0 0 0 6px rgba(21, 36, 25, .14); }
+.start-form .brief-size input[type="range"]:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px rgba(21, 36, 25, .18); }
+.start-form .brief-size input[type="range"]::-moz-range-progress { background: var(--pine); }
+.start-form .brief-size input[type="range"]::-moz-range-thumb { background: var(--pine); box-shadow: 0 0 0 6px rgba(21, 36, 25, .14); }
+
+/* Checks, errors, review */
+.start-form .brief-check { color: var(--ink); font-size: 1rem; }
+.start-form .brief-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--pine); }
+.start-form .brief-error { background: #8f2f17; color: #fff; font-size: .95rem; border-radius: 6px; }
+.start-form .brief-summary dt { color: var(--brief-muted); font-size: .92rem; letter-spacing: 0; text-transform: none; }
+.start-form .brief-summary dd { color: var(--ink); }
+.start-form .brief-summary button,
+.start-form .start-review-head button,
+.start-form .start-link,
+.start-form .start-reset { color: var(--ink-soft); font-size: .92rem; letter-spacing: 0; text-transform: none; }
+.start-form .brief-summary button:hover,
+.start-form .start-review-head button:hover,
+.start-form .start-link:hover,
+.start-form .start-reset:hover { color: var(--ink); }
+.start-form .start-done-files,
+.start-form .brief-send p { color: var(--ink-soft); font-size: .95rem; }
+.start-form .start-consent { color: var(--ink); font-size: 1rem; }
+
+/* Buttons */
+.start-form .brief-back { color: var(--ink-soft); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+.start-form .brief-back:hover { color: var(--ink); }
+.start-form .brief-hint { color: #66675f; font-size: .9rem; letter-spacing: 0; }
+.start-form .brief-next,
+.start-form .brief-submit {
+    min-height: 3.25rem;
+    padding: .9rem 1.5rem;
+    border-radius: 8px;
+    background: var(--pine);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.start-form .brief-next:hover,
+.start-form .brief-submit:hover:not(:disabled) { background: #24402d; color: #fff; }
+.start-form .brief-submit.is-secondary { background: transparent; box-shadow: inset 0 0 0 1px var(--pine); color: var(--pine); }
+.start-form .brief-nav { border-top-color: var(--brief-line); }
+.start-form .start-noscript { color: var(--ink); }
+
+/* Phones: steps show numbers only; keep them large enough to tap and read */
+@media (max-width: 820px) {
+    .start-form .brief-progress button { font-size: 0; }
+    .start-form .brief-progress button span { font-size: 1.2rem; }
+    .start-form .brief-field :is(input[type="text"], input[type="tel"], input[type="email"], textarea) { font-size: 1.06rem; }
+    .start-form .brief-nav { flex-wrap: wrap; }
+}
