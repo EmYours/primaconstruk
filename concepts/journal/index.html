@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Design 3 · Journal | Prima Construk concept</title>
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../shared/fonts/gilda-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../shared/concept.css">
+    <link rel="stylesheet" href="journal.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="mark" viewBox="0 0 826 789"><path d="M0 189 343 0l175 109-329 191v489L0 679Z"/><path d="M248 394 526 241l197 124-277 154v270L248 679Z"/><path d="M585 635l124-72 117 72-117 73Z"/></symbol>
+        <symbol id="arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+        <symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top" data-wf-section="Header">
+        <a class="brand" href="#main" aria-label="Prima Construk home">
+            <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="brand-word">Prima Construk</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#studio">Studio</a>
+            <a class="nav-cta" href="../../start-a-project/">Start your project</a>
+        </nav>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav class="menu" id="menu" aria-label="Mobile">
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#studio">Studio</a>
+            <a href="../../start-a-project/">Start your project</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="tour" aria-labelledby="heroTitle" data-wf-section="Hero · room index swaps the photo">
+            <div class="tour-text">
+                <h1 id="heroTitle">Design. Build. Transform.</h1>
+                <p class="tour-intro">Thoughtful spaces, shaped around the way you live, work, and gather.</p>
+                <ol class="rooms" id="rooms" data-interactive>
+                    <li><button type="button" aria-pressed="true" data-img="../../assets/comparison/l-residence-after.webp" data-alt="L Residence living room with olive sofas" data-project="L Residence" data-place="McKinley Hill, Taguig" data-href="project.html?id=l-residence"><span class="room-name">Living room</span><span class="room-proj">L Residence</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-img="../../assets/sotto-condo/cover.webp" data-alt="Sotto Condo kitchen with charcoal cabinets and a curved counter" data-project="Sotto Condo" data-place="Eastwood, Quezon City" data-href="project.html?id=sotto-condo"><span class="room-name">Kitchen</span><span class="room-proj">Sotto Condo</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-img="../../assets/bgc-tower/detail4.webp" data-alt="BGC Residence living and dining with a rust sofa" data-project="BGC Residence" data-place="Bonifacio Global City, Taguig" data-href="project.html?id=bgc-tower"><span class="room-name">Living &amp; dining</span><span class="room-proj">BGC Residence</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-img="../../assets/bgc-tower/cover.webp" data-alt="Bedroom with a lit marble arch behind the bed" data-project="BGC Residence" data-place="Bonifacio Global City, Taguig" data-href="project.html?id=bgc-tower"><span class="room-name">Bedroom</span><span class="room-proj">BGC Residence</span></button></li>
+                    <li><button type="button" aria-pressed="false" data-img="../../assets/acosta-sunroom/cover.webp" data-alt="Design visual of a glass sunroom extension" data-project="Acosta Sunroom" data-place="Cainta, Rizal · 3D design" data-href="project.html?id=acosta-sunroom"><span class="room-name">Sunroom</span><span class="room-proj">Acosta Sunroom</span></button></li>
+                </ol>
+                <div class="tour-actions">
+                    <a class="btn" href="../../start-a-project/">Start your project</a>
+                    <p class="note">Now booking select 2027 projects</p>
+                </div>
+            </div>
+            <figure class="tour-photo">
+                <div class="tour-frame ph" id="tourFrame" data-wf="Large photo of the chosen room">
+                    <img id="tourImg" src="../../assets/comparison/l-residence-after.webp" alt="L Residence living room with olive sofas" fetchpriority="high">
+                </div>
+                <figcaption><span id="tourCap"><strong>L Residence</strong> · McKinley Hill, Taguig</span><a id="tourLink" class="arrow" href="project.html?id=l-residence" data-concept-link>View project <svg class="icon" aria-hidden="true"><use href="#arrow-r"/></svg></a></figcaption>
+            </figure>
+        </section>
+
+        <section class="statement" aria-labelledby="manifestoTitle" data-wf-section="Statement">
+            <h2 id="manifestoTitle" class="js-reveal">A beautiful space should make everyday life feel better.</h2>
+            <p class="js-reveal">Prima brings design thinking, technical discipline, and human care into one considered process, from the first conversation to the final detail.</p>
+            <a class="arrow js-reveal" href="#process">See how we work <svg class="icon" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+        </section>
+
+        <section class="spreads" id="projects" aria-labelledby="projectsTitle" data-wf-section="Featured projects">
+            <h2 id="projectsTitle" class="wrap section-title js-reveal">Rooms with a reason to stay longer.</h2>
+            <div id="spreads"></div>
+        </section>
+
+        <section class="contents wrap" aria-labelledby="archiveTitle" data-wf-section="Portfolio by kind of space">
+            <div class="contents-head js-reveal">
+                <h2 id="archiveTitle">The growing Prima portfolio.</h2>
+                <p>Homes, condos, kitchens, and extensions. Browse the work by the kind of space.</p>
+            </div>
+            <div class="contents-cols" id="contents"></div>
+        </section>
+
+        <section class="reimagined wrap" aria-labelledby="transformTitle" data-wf-section="Before / after">
+            <div class="re-head js-reveal">
+                <h2 id="transformTitle">Not just renovated. Reimagined.</h2>
+                <p>Move the divider to compare the room during construction with the finished residence.</p>
+            </div>
+            <div class="compare ph js-reveal" id="compare" data-wf="Before / after slider">
+                <img class="compare-before" src="../../assets/comparison/l-residence-before.webp" alt="L Residence living room during construction" loading="lazy" draggable="false">
+                <div class="compare-after"><img src="../../assets/comparison/l-residence-after.webp" alt="The finished L Residence living room" loading="lazy" draggable="false"></div>
+                <span class="compare-line" aria-hidden="true"><b></b></span>
+                <input type="range" min="0" max="100" value="50" aria-label="Compare the room during construction and after completion">
+            </div>
+            <p class="compare-cap" aria-hidden="true"><span>Finished</span><span>L Residence, McKinley Hill</span><span>Construction</span></p>
+        </section>
+
+        <section class="composed" aria-labelledby="composedTitle" data-wf-section="A room, composed · wipes as you scroll">
+            <div class="composed-sticky">
+                <div class="composed-stage ph" id="composedStage" data-wf="Empty room → composed room">
+                    <img src="../../assets/room-assembly/empty-room.webp" alt="The empty room before design" loading="lazy">
+                    <img class="composed-final" src="../../assets/room-assembly/furnished-room.webp" alt="The same room, furnished and styled" loading="lazy">
+                </div>
+                <div class="composed-text">
+                    <h2 id="composedTitle">A room is not filled. It is composed.</h2>
+                    <p id="composedState">Composed</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services wrap" id="services" aria-labelledby="servicesTitle" data-wf-section="Services">
+            <div class="services-head js-reveal">
+                <h2 id="servicesTitle">One studio. The whole journey.</h2>
+                <p>Creative and technical decisions stay connected from concept through construction and styling.</p>
+            </div>
+            <div class="service-cols">
+                <div class="service js-reveal">
+                    <h3>Design</h3>
+                    <p>Space planning, architectural concepts, technical drawings, engineering, and material direction.</p>
+                    <ul><li>Architectural design</li><li>Interior design</li><li>Engineering<small>Structural, mechanical, electrical, plumbing, fire protection</small></li><li>Consultation</li></ul>
+                </div>
+                <div class="service js-reveal">
+                    <h3>Build</h3>
+                    <p>Construction, site coordination, project management, and quality control through handover.</p>
+                    <ul><li>Construction</li><li>Design &amp; build</li><li>Land development</li><li>Project management</li></ul>
+                </div>
+                <div class="service js-reveal">
+                    <h3>Transform</h3>
+                    <p>Renovations, interior fit-outs, and final styling that make an existing space feel new.</p>
+                    <ul><li>Renovation</li><li>Fit-out</li><li>Interior styling</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="process" id="process" aria-labelledby="processTitle" data-surface data-wf-section="Process">
+            <div class="wrap process-in">
+                <div class="process-head js-reveal">
+                    <h2 id="processTitle">Clear at every step.</h2>
+                    <p>A considered process keeps expectations, decisions, and construction moving together.</p>
+                    <a class="arrow" href="../../start-a-project/">Talk through your project <svg class="icon" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+                </div>
+                <ol class="steps">
+                    <li class="js-reveal"><span>1</span><h3>Discover</h3><p>We listen, visit the space, and define what success should feel like.</p></li>
+                    <li class="js-reveal"><span>2</span><h3>Design</h3><p>Ideas become layouts, visuals, specifications, and an aligned project direction.</p></li>
+                    <li class="js-reveal"><span>3</span><h3>Build</h3><p>Our team coordinates trades, quality, timing, and communication on site.</p></li>
+                    <li class="js-reveal"><span>4</span><h3>Transform</h3><p>Final layers, styling, and careful turnover bring the whole story together.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="studio wrap" id="studio" aria-labelledby="studioTitle" data-wf-section="Studio · team">
+            <div class="studio-head js-reveal">
+                <h2 id="studioTitle">People behind every detail.</h2>
+                <p>Prima Construk is shaped by hands-on leadership, close collaboration, and a skilled team that carries each idea from the first drawing through the final finish.</p>
+            </div>
+            <div class="studio-grid" id="people"></div>
+            <ul class="values js-reveal">
+                <li><strong>Purpose</strong>Design spaces that inspire, uplift, and sustain.</li>
+                <li><strong>People</strong>Shape experiences around those who will live in them.</li>
+                <li><strong>Craft</strong>One team behind every plan, build, and finish.</li>
+            </ul>
+        </section>
+
+        <section class="quotes wrap" id="testimonials" aria-labelledby="quotesTitle" data-wf-section="Testimonials">
+            <h2 id="quotesTitle" class="js-reveal">In our clients' own words.</h2>
+            <div class="quote-grid" id="quotes"></div>
+        </section>
+
+        <section class="begin" id="inquire" aria-labelledby="inquireTitle" data-surface data-wf-section="Start a project">
+            <div class="wrap">
+                <div class="begin-head js-reveal">
+                    <h2 id="inquireTitle">What do you want to transform?</h2>
+                    <p>Tell us about your space and book your first consultation. It takes a few minutes, and it helps us come to the first conversation prepared.</p>
+                </div>
+                <ol class="begin-steps js-reveal">
+                    <li><span>1</span><strong>Tell us about your project</strong><p>Your space, budget, timing and who decides, on one page</p></li>
+                    <li><span>2</span><strong>Initial consultation</strong><p>Online for free, or face to face for ₱2,500 within Metro Manila</p></li>
+                    <li><span>3</span><strong>Initial site assessment</strong><p>₱3,500 within Metro Manila, so your proposal fits the site</p></li>
+                </ol>
+                <p class="begin-credit js-reveal">Consultation and site assessment fees are waived or credited once you award the project to Prima.</p>
+                <div class="begin-actions js-reveal">
+                    <a class="btn btn-big" href="../../start-a-project/">Start your project <svg class="icon" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+                    <p>Prefer to chat? <a href="https://m.me/Primaconstruk" target="_blank" rel="noopener">Messenger</a> or <a href="https://ig.me/m/primaconstruk" target="_blank" rel="noopener">Instagram</a></p>
+                </div>
+                <p class="begin-contacts"><a href="mailto:primaconstruk@gmail.com">primaconstruk@gmail.com</a><a href="tel:+639162125661">(+63) 916 212 5661</a><a href="tel:+639177112190">(+63) 917 711 2190</a><span>Monday to Friday, 9 AM to 6 PM. We meet online, or face to face by appointment.</span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot" data-wf-section="Footer">
+        <div class="wrap">
+            <div class="foot-row">
+                <p class="foot-line">Building Structures. Shaping Experiences.</p>
+                <p class="foot-links"><a href="https://www.instagram.com/primaconstruk/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/Primaconstruk/" target="_blank" rel="noreferrer">Facebook</a><a href="../../privacy/">Privacy</a></p>
+            </div>
+            <p class="foot-word" aria-hidden="true"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Prima Construk</p>
+            <p class="foot-bottom"><span>Las Piñas · Metro Manila</span><span>Monday to Friday, 9 AM to 6 PM</span><span>© <span data-year></span> Prima Construk</span></p>
+        </div>
+    </footer>
+
+    <a class="float" href="https://m.me/Primaconstruk" target="_blank" rel="noopener" aria-label="Message Prima Construk on Messenger"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>Message us</span></a>
+
+    <dialog class="proof" id="proof" aria-label="Original client message">
+        <button type="button" class="proof-close" data-close aria-label="Close">Close</button>
+        
+    </dialog>
+
+    <script src="../../assets/projects-data.js"></script>
+    <script src="../../assets/studio-stories.js"></script>
+    <script src="../../assets/testimonials.js"></script>
+    <script src="../shared/concept.js"></script>
+    <script src="journal.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ Open items for the Prima Construk site. Claude reads this file at the start of e
 
 ## Ask the owner
 
+- [ ] **Face-to-face design meeting.** Show the three designs in `concepts/` (double-click `concepts/open-designs.bat`). Note which design, and which parts of the others, the owner likes; also ask whether the studio is in Las Piñas or Quezon City (Facebook says Quezon City) and whether the four extra client messages from the Instagram Testimonials highlight can go on the site.
 - [ ] **Licences and credentials** to show on the site: PRC licence numbers of the architects, PCAB contractor licence (if any), DTI or SEC registration, BIR. Also ask whether they want the numbers shown in full.
 - [ ] **Business hours.** The site currently says Monday to Friday, 9 AM to 6 PM ("usual business hours"). Confirm, or give the real hours (and whether Saturday counts).
 - [ ] **Data privacy contact.** The privacy notice names Prima Construk and primaconstruk@gmail.com as the contact for personal data. Confirm who handles it (a named Data Protection Officer is best practice under RA 10173), and have the owner read the notice at `/privacy/`.

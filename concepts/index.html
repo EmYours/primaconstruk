@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Prima Construk · Website designs</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="shared/concept.css">
+    <link rel="stylesheet" href="shared/viewer.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="mark" viewBox="0 0 826 789"><path d="M0 189 343 0l175 109-329 191v489L0 679Z"/><path d="M248 394 526 241l197 124-277 154v270L248 679Z"/><path d="M585 635l124-72 117 72-117 73Z"/></symbol>
+        <symbol id="ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    </svg>
+
+    <!-- Overview: the three designs side by side -->
+    <div class="overview" id="overview">
+        <header class="ov-head">
+            <p class="ov-brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Prima Construk</p>
+            <h1>Three designs for the new website</h1>
+            <p class="ov-lede">Each one uses the same content as today's site: the projects, services, fees, team and your clients' words. What changes is the look, and each look comes from a different side of your Instagram and Facebook posts.</p>
+            <ul class="ov-modes">
+                <li><strong>Wireframe</strong>Only the layout: where things sit, no photos or colours.</li>
+                <li><strong>Mockup</strong>The finished look, held still, like a picture of the page.</li>
+                <li><strong>Prototype</strong>Click, scroll and swipe it like the real website.</li>
+            </ul>
+        </header>
+        <ol class="ov-cards" id="cards"></ol>
+        <p class="ov-foot">Designs for discussion. Nothing here is live on primaconstruk.com. Team bios are sample text.</p>
+    </div>
+
+    <!-- Viewer: one design at a time with the view and size switches -->
+    <div class="viewer" id="viewer" hidden>
+        <header class="bar">
+            <button type="button" class="bar-back" id="back"><svg class="icon" aria-hidden="true"><use href="#back"/></svg><span>All designs</span></button>
+            <div class="seg" role="group" aria-label="Design" id="segDesign"></div>
+            <div class="seg" role="group" aria-label="View" id="segView"></div>
+            <div class="seg" role="group" aria-label="Screen size" id="segSize"></div>
+            <div class="seg" role="group" aria-label="Page" id="segPage"></div>
+            <a class="bar-open" id="openTab" href="#" target="_blank" rel="noopener">Open in new tab <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
+        </header>
+        <p class="caption" id="caption" aria-live="polite"></p>
+        <div class="stage" id="stage">
+            <div class="device" id="device"><iframe id="frame" title="Design preview"></iframe></div>
+        </div>
+    </div>
+
+    <script src="shared/viewer.js"></script>
+</body>
+</html>

@@ -10,3 +10,7 @@ studio/.sanity/
 studio/.env
 studio/.env.local
 .playwright-mcp/
+
+# impeccable working files (screenshots, mocks)
+.impeccable/review/
+.impeccable/mocks/
