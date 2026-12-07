@@ -19,8 +19,8 @@ window.PRIMA_SECTIONS = {
     transformation: true,
     services: true,
     roomAssembly: true,
-    process: true,
-    studio: true,
+    process: false,  // hidden 2026-12-08 (owner)
+    studio: false,   // hidden 2026-12-08 (owner)
     testimonials: true,
     inquire: true,
 

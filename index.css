@@ -31,8 +31,8 @@ body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.65;
     overflow-x: hidden;
 }
 
@@ -203,7 +203,7 @@ ol {
 .desktop-nav a,
 .header-cta {
     position: relative;
-    font-size: .72rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -387,7 +387,7 @@ ol {
     border: 0;
     border-bottom: 1px solid currentColor;
     background: none;
-    font-size: .72rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -413,7 +413,7 @@ ol {
     gap: .6rem;
     margin: 0;
     padding: 0;
-    font-size: .68rem;
+    font-size: .8rem;
     letter-spacing: .08em;
     text-transform: uppercase;
     opacity: 0;
@@ -467,7 +467,7 @@ ol {
 
 .hero-media figcaption span {
     font-family: var(--sans);
-    font-size: .65rem;
+    font-size: .8rem;
     font-style: normal;
     letter-spacing: .15em;
 }
@@ -641,7 +641,7 @@ ol {
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-size: .68rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -654,7 +654,7 @@ ol {
     height: 2.6rem;
     border: 1px solid rgba(255, 255, 255, .8);
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 1.06rem;
     transition: background .3s, color .3s, transform .3s;
 }
 
@@ -762,7 +762,7 @@ ol {
     border: 0;
     background: transparent;
     color: rgba(248, 246, 240, .48);
-    font-size: .65rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -793,7 +793,7 @@ ol {
 #projectArchiveCount {
     flex: 0 0 auto;
     color: rgba(248, 246, 240, .48);
-    font-size: .65rem;
+    font-size: .8rem;
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -867,7 +867,7 @@ ol {
 
 .project-index-image > span {
     left: 1rem;
-    font-size: .58rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -881,7 +881,7 @@ ol {
     height: 2.5rem;
     border: 1px solid rgba(255, 255, 255, .72);
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 1.06rem;
     font-weight: 400;
     transition: background .3s, color .3s, transform .35s var(--ease);
 }
@@ -910,7 +910,7 @@ ol {
 .project-index-caption small,
 .project-index-caption p {
     color: rgba(248, 246, 240, .5);
-    font-size: .58rem;
+    font-size: .75rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -942,14 +942,14 @@ ol {
     border-bottom: 1px solid rgba(255, 255, 255, .38);
     background: transparent;
     color: var(--paper-light);
-    font-size: .66rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .13em;
     text-transform: uppercase;
 }
 
 .archive-more-button b {
-    font-size: 1rem;
+    font-size: 1.06rem;
     font-weight: 400;
     transition: transform .3s var(--ease);
 }
@@ -1185,7 +1185,7 @@ ol {
     padding: .55rem .7rem;
     background: rgba(24, 25, 20, .72);
     color: white;
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -1245,7 +1245,7 @@ ol {
 }
 
 .service-list li > span {
-    font-size: .65rem;
+    font-size: .8rem;
     letter-spacing: .14em;
 }
 
@@ -1299,7 +1299,7 @@ ol {
     gap: .1rem;
     padding-left: 1.4rem;
     color: var(--ink);
-    font-size: .95rem;
+    font-size: 1.02rem;
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.35;
@@ -1319,7 +1319,7 @@ ol {
     grid-column: auto;
     color: var(--ink-soft);
     font-family: var(--sans);
-    font-size: .8125rem;
+    font-size: .9rem;
     font-style: normal;
     font-weight: 400;
 }
@@ -1435,7 +1435,7 @@ ol {
 .room-assembly-copy > p:last-child {
     margin-top: 1.6rem;
     color: rgba(255, 255, 255, .72);
-    font-size: .88rem;
+    font-size: .96rem;
 }
 
 .room-assembly-status {
@@ -1447,7 +1447,7 @@ ol {
     display: flex;
     justify-content: space-between;
     color: rgba(255, 255, 255, .78);
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -1508,7 +1508,7 @@ ol {
 }
 
 .process-list li > span {
-    font-size: .65rem;
+    font-size: .8rem;
     letter-spacing: .14em;
 }
 
@@ -1630,14 +1630,14 @@ ol {
     z-index: 2;
     top: 1.25rem;
     left: 1.25rem;
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
 }
 
 .studio-story-instruction {
-    font-size: .58rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -1680,7 +1680,7 @@ ol {
     gap: 1rem;
     margin: 0 0 1rem;
     color: var(--ink-soft);
-    font-size: .68rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -1701,7 +1701,7 @@ ol {
 .studio-person-role {
     margin: .7rem 0 0;
     color: var(--rust);
-    font-size: .74rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1715,7 +1715,7 @@ ol {
     border: 1px dashed currentColor;
     border-radius: 4px;
     color: var(--rust);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1752,7 +1752,7 @@ ol {
     padding: 0;
     border: 0;
     color: var(--ink-soft);
-    font-size: .78rem;
+    font-size: .875rem;
     line-height: 1.5;
     opacity: 1;
 }
@@ -1850,13 +1850,13 @@ ol {
 
 .inquiry-steps small {
     color: rgba(248, 246, 240, .72);
-    font-size: .85rem;
+    font-size: .94rem;
 }
 
 .inquiry-credit {
     max-width: 30rem;
     color: rgba(248, 246, 240, .72);
-    font-size: .85rem;
+    font-size: .94rem;
 }
 
 .site-footer {
@@ -1886,7 +1886,7 @@ ol {
 }
 
 .footer-brand .brand-wordmark small {
-    font-size: .56rem;
+    font-size: .75rem;
 }
 
 .footer-brandline {
@@ -1900,7 +1900,7 @@ ol {
     display: grid;
     gap: .75rem;
     align-content: start;
-    font-size: .72rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1920,7 +1920,7 @@ ol {
     padding-top: 1.1rem;
     border-top: 1px solid rgba(255, 255, 255, .18);
     color: rgba(248, 246, 240, .55);
-    font-size: .64rem;
+    font-size: .8rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -1939,7 +1939,7 @@ ol {
     background: var(--olive);
     color: white;
     box-shadow: 0 .7rem 2rem rgba(0, 0, 0, .18);
-    font-size: .67rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -2124,7 +2124,7 @@ ol {
 }
 
 .dialog-fact span:first-child {
-    font-size: .64rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .13em;
     text-transform: uppercase;
@@ -2387,7 +2387,7 @@ ol {
     }
 
     .brand-wordmark strong {
-        font-size: .95rem;
+        font-size: 1.02rem;
     }
 
     .brand-wordmark small {
@@ -2712,12 +2712,12 @@ ol {
     .text-link,
     .arrow-link {
         padding: .48rem 0;
-        font-size: .67rem;
+        font-size: .8rem;
     }
 
     .booking-note {
         padding-top: 1.25rem;
-        font-size: .6rem;
+        font-size: .75rem;
     }
 
     .hero-media {
@@ -2741,7 +2741,7 @@ ol {
     }
 
     body {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .site-header {
@@ -2763,7 +2763,7 @@ ol {
     }
 
     .brand-wordmark strong {
-        font-size: .88rem;
+        font-size: .96rem;
         letter-spacing: .23em;
     }
 
@@ -2852,7 +2852,7 @@ ol {
     .booking-note {
         margin-top: 1.2rem;
         padding: 0;
-        font-size: .56rem;
+        font-size: .75rem;
     }
 
     .hero-media {
@@ -2868,7 +2868,7 @@ ol {
         right: 1rem;
         bottom: .9rem;
         left: 1rem;
-        font-size: .85rem;
+        font-size: .94rem;
     }
 
     .manifesto {
@@ -2935,7 +2935,7 @@ ol {
         right: 1rem;
         bottom: 1rem;
         gap: .7rem;
-        font-size: .6rem;
+        font-size: .75rem;
     }
 
     .image-action b {
@@ -3013,7 +3013,7 @@ ol {
     }
 
     .service-list small {
-        font-size: 1rem;
+        font-size: 1.06rem;
     }
 
     .service-items {
@@ -3027,7 +3027,7 @@ ol {
     }
 
     #services .service-items .service-name {
-        font-size: .9rem;
+        font-size: .98rem;
     }
 
     .material-copy {
@@ -3093,7 +3093,7 @@ ol {
 
     .room-assembly-copy > p:last-child {
         margin-top: 1.1rem;
-        font-size: .78rem;
+        font-size: .875rem;
     }
 
     .room-assembly-status {
@@ -3192,12 +3192,12 @@ ol {
         grid-template-columns: 4.5rem 1fr;
         gap: .75rem;
         padding: .65rem 0;
-        font-size: .68rem;
+        font-size: .8rem;
         line-height: 1.35;
     }
 
     .studio-copy li span {
-        font-size: 1rem;
+        font-size: 1.06rem;
     }
 
     .inquiry {
@@ -3241,7 +3241,7 @@ ol {
         bottom: max(.85rem, env(safe-area-inset-bottom));
         gap: .55rem;
         padding: .42rem .42rem .42rem .72rem;
-        font-size: .58rem;
+        font-size: .75rem;
     }
 
     .social-float span {
@@ -3466,7 +3466,7 @@ ol {
     }
 
     .studio-copy > p {
-        font-size: .68rem;
+        font-size: .8rem;
         line-height: 1.35;
     }
 
@@ -3500,7 +3500,7 @@ ol {
 
     .project-archive-heading > p {
         max-width: 25rem;
-        font-size: .82rem;
+        font-size: .94rem;
     }
 
     .project-archive-tools {
@@ -3609,7 +3609,7 @@ ol {
     .brief-summary button,
     .brief-hint,
     .dialog-fact span:first-child {
-        font-size: .6875rem;
+        font-size: .82rem;
     }
 
     .hero-actions .text-link {
@@ -3617,11 +3617,11 @@ ol {
     }
 
     .studio-copy > p {
-        font-size: .8125rem;
+        font-size: .9rem;
     }
 
     .studio-copy li {
-        font-size: .75rem;
+        font-size: .875rem;
     }
 
     /* Hero caption sits left so the chat button never covers it */
@@ -3690,7 +3690,7 @@ ol {
 
     .studio-person-head {
         margin-bottom: .55rem;
-        font-size: .6875rem;
+        font-size: .82rem;
     }
 
     .studio-person h3 {
@@ -3699,7 +3699,7 @@ ol {
 
     .studio-person-role {
         margin-top: .4rem;
-        font-size: .6875rem;
+        font-size: .82rem;
     }
 
     .studio-person-note {
@@ -3709,7 +3709,7 @@ ol {
 
     .studio-person-bio {
         margin-top: .6rem;
-        font-size: .8125rem;
+        font-size: .9rem;
         line-height: 1.45;
     }
 
@@ -3982,7 +3982,7 @@ ol {
 .testimonials-nav span {
     margin-right: 1rem;
     color: var(--ink-soft);
-    font-size: .7rem;
+    font-size: .82rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     letter-spacing: .12em;
@@ -3996,7 +3996,7 @@ ol {
     border: 1px solid var(--line);
     border-radius: 50%;
     background: transparent;
-    font-size: 1rem;
+    font-size: 1.06rem;
     transition: background .3s, color .3s, border-color .3s, opacity .3s;
 }
 
@@ -4110,13 +4110,13 @@ ol {
 }
 
 .testimonial-card figcaption strong {
-    font-size: .95rem;
+    font-size: 1.02rem;
     font-weight: 600;
 }
 
 .testimonial-card figcaption span {
     color: var(--ink-soft);
-    font-size: .78rem;
+    font-size: .875rem;
 }
 
 .testimonial-card.is-active:not(.is-pending) figcaption span {
@@ -4126,7 +4126,7 @@ ol {
 .testimonial-translation {
     margin-top: 1rem;
     color: var(--ink-soft);
-    font-size: .85rem;
+    font-size: .94rem;
     line-height: 1.55;
 }
 
@@ -4142,7 +4142,7 @@ ol {
     border-bottom: 1px solid currentColor;
     background: none;
     color: inherit;
-    font-size: .66rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -4182,7 +4182,7 @@ ol {
 
 .proof-dialog figcaption {
     color: rgba(248, 246, 240, .8);
-    font-size: .78rem;
+    font-size: .875rem;
     text-align: center;
 }
 
@@ -4208,7 +4208,7 @@ ol {
     padding: .3rem .6rem;
     border: 1px dashed var(--olive);
     color: var(--olive);
-    font-size: .6rem;
+    font-size: .75rem;
     font-style: normal;
     font-weight: 600;
     letter-spacing: .14em;
@@ -4225,7 +4225,7 @@ ol {
     align-items: center;
     gap: .5rem 1.5rem;
     margin-top: 2.5rem;
-    font-size: .72rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -4273,7 +4273,7 @@ ol {
     border: 0;
     background: none;
     color: rgba(248, 246, 240, .42);
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-align: left;
@@ -4388,7 +4388,7 @@ ol {
 .brief-sub {
     margin: -1rem 0 1.5rem;
     color: var(--brief-muted);
-    font-size: .85rem;
+    font-size: .94rem;
 }
 
 /* Native inputs stay in the page (and focusable) but out of sight */
@@ -4454,7 +4454,7 @@ ol {
 
 .brief-tile small {
     color: var(--brief-muted);
-    font-size: .72rem;
+    font-size: .82rem;
     line-height: 1.35;
     transition: color .35s;
 }
@@ -4514,7 +4514,7 @@ ol {
 .brief-scope-item small {
     grid-column: 2;
     color: var(--brief-muted);
-    font-size: .78rem;
+    font-size: .875rem;
 }
 
 .brief-scope-item > span::after {
@@ -4553,7 +4553,7 @@ ol {
     justify-content: space-between;
     gap: 1rem;
     color: rgba(248, 246, 240, .72);
-    font-size: .65rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -4615,7 +4615,7 @@ ol {
     padding: .6rem 1rem;
     border: 1px solid var(--brief-line);
     border-radius: 999px;
-    font-size: .8rem;
+    font-size: .875rem;
     transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease);
 }
 
@@ -4646,7 +4646,7 @@ ol {
 
 .brief-size-readout small {
     color: var(--brief-muted);
-    font-size: .8rem;
+    font-size: .875rem;
 }
 
 .brief-size input[type="range"] {
@@ -4711,7 +4711,7 @@ ol {
     gap: .5rem;
     justify-self: start;
     color: rgba(248, 246, 240, .76);
-    font-size: .8rem;
+    font-size: .875rem;
     cursor: pointer;
 }
 
@@ -4740,7 +4740,7 @@ ol {
     padding: .5rem .85rem;
     background: var(--ink);
     color: var(--paper-light);
-    font-size: .8rem;
+    font-size: .875rem;
     font-weight: 600;
 }
 
@@ -4759,7 +4759,7 @@ ol {
 
 .brief-summary dt {
     color: rgba(248, 246, 240, .6);
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -4767,7 +4767,7 @@ ol {
 
 .brief-summary dd {
     margin: 0;
-    font-size: .95rem;
+    font-size: 1.02rem;
     overflow-wrap: anywhere;
     white-space: pre-line;
 }
@@ -4778,7 +4778,7 @@ ol {
     border-bottom: 1px solid transparent;
     background: none;
     color: rgba(248, 246, 240, .6);
-    font-size: .62rem;
+    font-size: .8rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -4801,7 +4801,7 @@ ol {
 .brief-send p {
     flex-basis: 100%;
     color: rgba(248, 246, 240, .6);
-    font-size: .75rem;
+    font-size: .875rem;
 }
 
 .brief-nav {
@@ -4825,7 +4825,7 @@ ol {
     border: 0;
     background: none;
     color: rgba(248, 246, 240, .72);
-    font-size: .7rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -4839,7 +4839,7 @@ ol {
 .brief-hint {
     margin-left: auto;
     color: rgba(248, 246, 240, .5);
-    font-size: .65rem;
+    font-size: .8rem;
     letter-spacing: .08em;
 }
 
@@ -4852,7 +4852,7 @@ ol {
     border: 0;
     background: var(--paper-light);
     color: var(--ink);
-    font-size: .7rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -4868,7 +4868,7 @@ ol {
 
 .brief-next b,
 .brief-submit b {
-    font-size: .95rem;
+    font-size: 1.02rem;
     font-weight: 400;
 }
 
@@ -5066,7 +5066,7 @@ html.css-ready .page-skeleton {
 .contact-hours {
     margin-top: 1.1rem;
     color: inherit;
-    font-size: .82rem;
+    font-size: .94rem;
     opacity: .78;
 }
 
@@ -5077,4 +5077,124 @@ html.css-ready .page-skeleton {
 
 .footer-bottom a:hover {
     color: var(--paper-light);
+}
+
+/* ==========================================================================
+   Portfolio grid: equal squares in even rows (owner request 2026-12-08).
+   Replaces the staggered 5/7 layout above; selectors repeat the nth-child
+   ones so they win over the older rules at every width.
+   ========================================================================== */
+.project-index {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2rem, 3.5vw, 3rem) clamp(.9rem, 1.6vw, 1.5rem);
+}
+
+.project-index-item,
+.project-index-item:nth-child(4n + 2),
+.project-index-item:nth-child(4n + 3) {
+    grid-column: auto;
+}
+
+.project-index-item:nth-child(even) {
+    margin-top: 0;
+}
+
+.project-index-image,
+.project-index-item:nth-child(4n + 2) .project-index-image,
+.project-index-item:nth-child(4n + 3) .project-index-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.project-index-caption {
+    grid-template-columns: 1.8rem 1fr auto;
+    gap: .6rem;
+    padding-top: .9rem;
+}
+
+.project-index-caption h4 {
+    margin-top: .3rem;
+    font-size: clamp(1.45rem, 1.9vw, 2rem);
+    line-height: 1.02;
+    letter-spacing: -.02em;
+}
+
+.project-index-caption > span,
+.project-index-caption small,
+.project-index-caption p {
+    font-size: .8rem;
+    letter-spacing: .06em;
+}
+
+@media (max-width: 1100px) {
+    .project-index {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .project-index {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem .75rem;
+    }
+
+    .project-index-item,
+    .project-index-item:nth-child(4n + 2),
+    .project-index-item:nth-child(4n + 3) {
+        grid-column: auto;
+    }
+
+    .project-index-image,
+    .project-index-item:nth-child(4n + 2) .project-index-image,
+    .project-index-item:nth-child(4n + 3) .project-index-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    .project-index-image > b {
+        width: 2.1rem;
+        height: 2.1rem;
+        right: .6rem;
+        bottom: .6rem;
+    }
+
+    .project-index-image > span {
+        left: .6rem;
+        bottom: .75rem;
+        font-size: .75rem;
+    }
+
+    .project-index-caption {
+        grid-template-columns: 1fr auto;
+        gap: .4rem;
+        padding-top: .7rem;
+    }
+
+    .project-index-caption > span {
+        display: none;
+    }
+
+    .project-index-caption h4 {
+        font-size: 1.3rem;
+    }
+
+    .project-index-caption p {
+        font-size: .75rem;
+        letter-spacing: .04em;
+    }
+}
+
+/* Caption: name first, area on one line, so names align across a row. */
+.project-index-caption > div {
+    min-width: 0;
+}
+
+.project-index-caption h4 {
+    margin: 0;
+}
+
+.project-index-caption p {
+    margin-top: .35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

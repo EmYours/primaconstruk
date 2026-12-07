@@ -645,7 +645,7 @@ const srcsetAttributes = (srcset, sizes) => (srcset
     ? ` srcset="${escapeHTML(srcset)}" sizes="${escapeHTML(sizes)}"`
     : '');
 
-const archivePageSize = 6;
+const archivePageSize = 8; // two full rows of four square tiles
 let archiveFilter = 'All';
 let archiveVisibleCount = archivePageSize;
 
@@ -654,6 +654,11 @@ function archiveProjects() {
     return archiveFilter === 'All'
         ? projects
         : projects.filter(project => project.category === archiveFilter);
+}
+
+// "Villa Nova, Novaliches, Quezon City" -> "Novaliches, Quezon City": the area, not the address.
+function shortPlace(location) {
+    return String(location || '').split(',').map(part => part.trim()).filter(Boolean).slice(-2).join(', ');
 }
 
 function archiveProjectMarkup(project, index) {
@@ -671,8 +676,8 @@ function archiveProjectMarkup(project, index) {
             <div class="project-index-caption">
                 <span>${itemNumber}</span>
                 <div>
-                    <p>${escapeHTML(project.category || 'Project')} · ${escapeHTML(project.location)}</p>
                     <h4>${escapeHTML(project.title)}</h4>
+                    <p title="${escapeHTML(project.location)}">${escapeHTML(shortPlace(project.location))}</p>
                 </div>
                 <small>${escapeHTML(project.year)}</small>
             </div>

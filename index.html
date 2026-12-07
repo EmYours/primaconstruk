@@ -174,10 +174,9 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-            <a href="#projects">Projects</a>
+            <a href="#projects">Portfolio</a>
             <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#studio">Studio</a>
+            <a href="#inquire">Contact</a>
         </nav>
 
         <a class="header-cta" href="/start-a-project/">Start a project <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
@@ -186,10 +185,9 @@
         </button>
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-            <a href="#projects">Projects</a>
+            <a href="#projects">Portfolio</a>
             <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#studio">Studio</a>
+            <a href="#inquire">Contact</a>
             <a href="/start-a-project/">Start a project</a>
         </nav>
     </header>
@@ -203,7 +201,7 @@
                     <h1 id="heroTitle"><span>Design.</span> <span>Build.</span> <em>Transform.</em></h1>
                     <p class="hero-intro">Thoughtful spaces, shaped around the way you live, work, and gather.</p>
                     <div class="hero-actions">
-                        <a class="text-link" href="#projects">Explore transformations <span aria-hidden="true"><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+                        <a class="text-link" href="#projects">See portfolio <span aria-hidden="true"><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
                         <a class="text-link muted" href="/start-a-project/">Plan your space <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                     </div>
                     <p class="booking-note">Now booking select 2027 projects</p>
@@ -224,7 +222,7 @@
                 <h2 id="manifestoTitle">A beautiful space should make everyday life feel <em>better.</em></h2>
                 <div class="manifesto-copy">
                     <p>Prima brings design thinking, technical discipline, and human care into one considered process—from the first conversation to the final detail.</p>
-                    <a class="arrow-link" href="#process">See how we work <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+                    <a class="arrow-link" href="#services">See our services <span aria-hidden="true"><svg class="icon icon-ne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
                 </div>
             </div>
         </section>
@@ -314,6 +312,28 @@
             </div>
         </section>
 
+        <section class="room-assembly" id="roomAssembly" data-section="roomAssembly" aria-labelledby="roomAssemblyTitle">
+            <div class="room-assembly-sticky">
+                <div class="room-scene" id="roomScene">
+                    <div class="room-canvas" aria-hidden="true">
+                        <img class="room-base" src="assets/room-assembly/empty-room.webp" alt="" loading="lazy" decoding="async">
+                        <img class="room-layer room-layer-sofa" id="roomSofaLayer" src="assets/room-assembly/furniture-layer.webp" alt="" loading="lazy" decoding="async">
+                        <img class="room-layer room-layer-dining" id="roomDiningLayer" src="assets/room-assembly/furniture-layer.webp" alt="" loading="lazy" decoding="async">
+                        <img class="room-final" id="roomFinalLayer" src="assets/room-assembly/furnished-room.webp" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="room-assembly-copy" id="roomAssemblyCopy">
+                        <h2 id="roomAssemblyTitle">A room is not filled.<br><em>It is composed.</em></h2>
+                        <p>Scroll to see each layer find its place.</p>
+                    </div>
+                    <div class="room-assembly-status" aria-hidden="true">
+                        <span id="roomAssemblyLabel">01 / The shell</span>
+                        <span>Scroll to compose <svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+                    </div>
+                    <div class="room-assembly-progress" aria-hidden="true"><span id="roomAssemblyProgress"></span></div>
+                </div>
+            </div>
+        </section>
+
         <section class="reality section-pad" id="renderReality" data-section="renderReality" aria-labelledby="realityTitle">
             <div class="reality-copy">
                 <h2 id="realityTitle">Designed first. Built exactly.</h2>
@@ -355,8 +375,8 @@
                     <p>Space planning, architectural concepts, technical drawings, engineering, and material direction.</p>
                     <small>Imagine the right space</small>
                     <ul class="service-items" aria-label="Design services">
-                        <li style="--i:0"><span class="service-name">Architectural design</span></li>
-                        <li style="--i:1"><span class="service-name">Interior design</span></li>
+                        <li style="--i:0"><span class="service-name">Interior design</span></li>
+                        <li style="--i:1"><span class="service-name">Architectural design</span></li>
                         <li style="--i:2"><span class="service-name">Engineering<small>Structural, mechanical, electrical, plumbing, fire protection</small></span></li>
                         <li style="--i:3"><span class="service-name">Consultation</span></li>
                     </ul>
@@ -400,27 +420,6 @@
             </div>
         </section>
 
-        <section class="room-assembly" id="roomAssembly" data-section="roomAssembly" aria-labelledby="roomAssemblyTitle">
-            <div class="room-assembly-sticky">
-                <div class="room-scene" id="roomScene">
-                    <div class="room-canvas" aria-hidden="true">
-                        <img class="room-base" src="assets/room-assembly/empty-room.webp" alt="" loading="lazy" decoding="async">
-                        <img class="room-layer room-layer-sofa" id="roomSofaLayer" src="assets/room-assembly/furniture-layer.webp" alt="" loading="lazy" decoding="async">
-                        <img class="room-layer room-layer-dining" id="roomDiningLayer" src="assets/room-assembly/furniture-layer.webp" alt="" loading="lazy" decoding="async">
-                        <img class="room-final" id="roomFinalLayer" src="assets/room-assembly/furnished-room.webp" alt="" loading="lazy" decoding="async">
-                    </div>
-                    <div class="room-assembly-copy" id="roomAssemblyCopy">
-                        <h2 id="roomAssemblyTitle">A room is not filled.<br><em>It is composed.</em></h2>
-                        <p>Scroll to see each layer find its place.</p>
-                    </div>
-                    <div class="room-assembly-status" aria-hidden="true">
-                        <span id="roomAssemblyLabel">01 / The shell</span>
-                        <span>Scroll to compose <svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-                    </div>
-                    <div class="room-assembly-progress" aria-hidden="true"><span id="roomAssemblyProgress"></span></div>
-                </div>
-            </div>
-        </section>
 
         <section class="finishes section-pad" id="finishes" data-section="finishes" aria-labelledby="finishesTitle">
             <div class="finishes-intro">

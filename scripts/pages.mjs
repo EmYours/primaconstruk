@@ -55,20 +55,18 @@ function header() {
             <span class="brand-wordmark"><strong>PRIMA</strong><small>CONSTRUK</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">
-            <a href="/#projects">Projects</a>
+            <a href="/#projects">Portfolio</a>
             <a href="/#services">Services</a>
-            <a href="/#process">Process</a>
-            <a href="/#studio">Studio</a>
+            <a href="/#inquire">Contact</a>
         </nav>
         <a class="header-cta" href="/start-a-project/">Start a project <span aria-hidden="true">${ICON_NE}</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
             <span></span><span></span><span class="sr-only">Open menu</span>
         </button>
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-            <a href="/#projects">Projects</a>
+            <a href="/#projects">Portfolio</a>
             <a href="/#services">Services</a>
-            <a href="/#process">Process</a>
-            <a href="/#studio">Studio</a>
+            <a href="/#inquire">Contact</a>
             <a href="/start-a-project/">Start a project</a>
         </nav>
     </header>`;
@@ -212,7 +210,7 @@ function projectPage(project, index, all, maintenance) {
 
     const main = `
         <article class="project-page">
-            <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(project.title)}</span></nav>
+            <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/#projects">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(project.title)}</span></nav>
             <header class="pp-hero">
                 <div class="pp-hero-copy">
                     <h1>${escapeHTML(project.title)}</h1>
@@ -263,7 +261,7 @@ function projectPage(project, index, all, maintenance) {
                 {
                     '@type': 'BreadcrumbList',
                     itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: 'Projects', item: `${SITE}/#projects` },
+                        { '@type': 'ListItem', position: 1, name: 'Portfolio', item: `${SITE}/#projects` },
                         { '@type': 'ListItem', position: 2, name: project.title, item: `${SITE}/projects/${project.id}/` }
                     ]
                 }
