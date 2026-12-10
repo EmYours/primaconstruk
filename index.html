@@ -23,6 +23,7 @@
     </script>
     <!-- maintenance-gate:end -->
     <script src="assets/site-sections.js"></script>
+    <script src="assets/palette.js"></script>
     <script src="assets/image-skeleton.js"></script>
     <title>Prima Construk | Design &amp; Build Interiors and Renovations in Las Piñas</title>
     <meta name="description" content="Prima Construk is a Las Piñas design-and-build studio led by architects. We design, build, and style condo interiors, house renovations, kitchens, and sunroom extensions across Metro Manila.">
@@ -49,6 +50,10 @@
          the skeleton (see the onload handlers below and .page-skeleton in index.css). -->
     <style>
         html { background: #f0ede5; }
+        html[data-palette="brand"], html[data-palette="brand"] .page-skeleton { background: #ededeb; }
+        html[data-palette="champagne"], html[data-palette="champagne"] .page-skeleton { background: #f3ecdc; }
+        html[data-palette="charcoal"], html[data-palette="charcoal"] .page-skeleton { background: #e6e6e4; }
+        html[data-palette="forest"], html[data-palette="forest"] .page-skeleton { background: #e7ebe4; }
         body { margin: 0; }
         html:not(.css-ready) body > :not(.page-skeleton) { visibility: hidden; }
         html:not(.css-ready), html:not(.css-ready) body { overflow: hidden; }
@@ -170,6 +175,7 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#home">Home</a>
             <a href="#projects">Portfolio</a>
             <a href="#services">Services</a>
             <a href="#inquire">Contact</a>
@@ -181,6 +187,7 @@
         </button>
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+            <a href="#home">Home</a>
             <a href="#projects">Portfolio</a>
             <a href="#services">Services</a>
             <a href="#inquire">Contact</a>
@@ -402,6 +409,44 @@
             </ol>
         </section>
 
+        <section class="planner budget section-pad" id="budget" data-section="budget" aria-labelledby="budgetTitle">
+            <div class="planner-intro">
+                <h2 id="budgetTitle">What can your budget build?</h2>
+                <p>Move the controls to see the scope a budget usually covers. It is a starting point for the conversation, not a quote.</p>
+            </div>
+            <form class="planner-controls" id="budgetForm">
+                <fieldset>
+                    <legend>Project type</legend>
+                    <div class="planner-chips" id="budgetTypes"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Floor area <output id="budgetAreaOut" for="budgetArea">60 sqm</output></legend>
+                    <input class="planner-range" type="range" id="budgetArea" min="20" max="400" step="5" value="60" aria-describedby="budgetAreaOut">
+                    <div class="planner-range-scale" aria-hidden="true"><span>20 sqm</span><span>400 sqm</span></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Level of finish</legend>
+                    <div class="planner-levels" id="budgetLevels"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>When do you plan to start?</legend>
+                    <div class="planner-chips" id="budgetStarts"></div>
+                </fieldset>
+            </form>
+            <div class="budget-result">
+                <svg class="budget-room" id="budgetRoom" viewBox="0 0 640 500" role="img" aria-labelledby="budgetRoomTitle"><title id="budgetRoomTitle">A room drawing that adds built-ins, lighting and furniture as the level of finish rises.</title></svg>
+                <div class="budget-figures" aria-live="polite">
+                    <p class="sample-note">Sample figures, will be replaced</p>
+                    <p class="budget-range"><span id="budgetLow">₱0</span> <em>to</em> <span id="budgetHigh">₱0</span></p>
+                    <p class="budget-inflation" id="budgetInflation"></p>
+                    <p class="budget-band">Closest budget on our form: <strong id="budgetBand">₱1M – 1.5M</strong></p>
+                    <ul class="budget-scope" id="budgetScope"></ul>
+                    <p class="budget-disclaimer">This is an estimate only, not a quote. Material and labour prices change with the market, so your actual cost is confirmed in your proposal after the site assessment.</p>
+                    <a class="section-cta" id="budgetSend" href="/start-a-project/"><span>Use this in my inquiry</span> <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+            </div>
+        </section>
+
         <section class="one-team" id="oneTeam" data-section="oneTeam" aria-labelledby="oneTeamTitle">
             <div class="one-team-sticky">
                 <div class="one-team-copy">
@@ -558,37 +603,6 @@
             <div class="testimonial-track section-pad" id="testimonialTrack" role="region" aria-label="Client testimonials" tabindex="0"></div>
         </section>
 
-        <section class="planner budget section-pad" id="budget" data-section="budget" aria-labelledby="budgetTitle">
-            <div class="planner-intro">
-                <h2 id="budgetTitle">What can your budget build?</h2>
-                <p>Move the controls to see the scope a budget usually covers. It is a starting point for the conversation, not a quote.</p>
-            </div>
-            <form class="planner-controls" id="budgetForm">
-                <fieldset>
-                    <legend>Project type</legend>
-                    <div class="planner-chips" id="budgetTypes"></div>
-                </fieldset>
-                <fieldset>
-                    <legend>Floor area <output id="budgetAreaOut" for="budgetArea">60 sqm</output></legend>
-                    <input class="planner-range" type="range" id="budgetArea" min="20" max="400" step="5" value="60" aria-describedby="budgetAreaOut">
-                    <div class="planner-range-scale" aria-hidden="true"><span>20 sqm</span><span>400 sqm</span></div>
-                </fieldset>
-                <fieldset>
-                    <legend>Level of finish</legend>
-                    <div class="planner-levels" id="budgetLevels"></div>
-                </fieldset>
-            </form>
-            <div class="budget-result">
-                <svg class="budget-room" id="budgetRoom" viewBox="0 0 640 500" role="img" aria-labelledby="budgetRoomTitle"><title id="budgetRoomTitle">A room drawing that adds built-ins, lighting and furniture as the level of finish rises.</title></svg>
-                <div class="budget-figures" aria-live="polite">
-                    <p class="sample-note">Sample figures, will be replaced</p>
-                    <p class="budget-range"><span id="budgetLow">₱0</span> <em>to</em> <span id="budgetHigh">₱0</span></p>
-                    <p class="budget-band">Closest budget on our form: <strong id="budgetBand">₱1M – 1.5M</strong></p>
-                    <ul class="budget-scope" id="budgetScope"></ul>
-                    <a class="section-cta" id="budgetSend" href="/start-a-project/"><span>Use this in my inquiry</span> <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </div>
-            </div>
-        </section>
 
         <section class="planner timeline section-pad" id="timeline" data-section="timeline" aria-labelledby="timelineTitle">
             <div class="planner-intro">
@@ -639,7 +653,7 @@
                     <li><span>02</span><strong>Initial consultation</strong><small>Online for free, or face to face for ₱2,500 within Metro Manila</small></li>
                     <li><span>03</span><strong>Initial site assessment</strong><small>₱3,500 within Metro Manila, so your proposal fits the site</small></li>
                 </ol>
-                <p class="inquiry-credit">Consultation and site assessment fees are waived or credited once you award the project to Prima.</p>
+                <p class="inquiry-credit">Once you sign with Prima, the consultation and site assessment fees you paid are deducted from your project cost.</p>
                 <a class="brief-submit" href="/start-a-project/"><span>Start your project</span> <b aria-hidden="true"><svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
             </div>
         </section>

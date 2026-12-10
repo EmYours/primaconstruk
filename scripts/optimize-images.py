@@ -78,6 +78,8 @@ for folder in sorted(p for p in ASSETS.iterdir() if (p / 'project.json').exists(
     for source in sorted(folder.iterdir()):
         if not source.is_file() or source.suffix.lower() not in RASTER:
             continue
+        if source.stem == 'share':
+            continue  # the link preview this script writes below, not a photo
         small = folder / 'small' / f'{source.stem}.webp'
         full = folder / f'{source.stem}.webp'
         if source.suffix.lower() == '.webp' and small.exists():

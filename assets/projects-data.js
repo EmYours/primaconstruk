@@ -130,6 +130,39 @@ window.PRIMA_PROJECTS = [
         "shareImage": "share.jpg"
     },
     {
+        "title": "P Residence",
+        "location": "Alto at Filinvest East Homes, Cainta, Rizal",
+        "year": "",
+        "category": "In Progress",
+        "order": 3,
+        "summary": "A ground-up residence from design through styling, currently under construction.",
+        "description": "A ground-up home in Alto at Filinvest East Homes, Cainta, Rizal. Prima Construk is handling design, construction, and styling. Construction is on-going.",
+        "highlights": [
+            {
+                "label": "Project Type",
+                "value": "Ground-up"
+            },
+            {
+                "label": "Scope",
+                "value": "Design, Build & Style"
+            },
+            {
+                "label": "Status",
+                "value": "On-going"
+            }
+        ],
+        "coverImage": "cover.svg",
+        "beforeImage": "",
+        "afterImage": "",
+        "gallery": [
+            "cover.svg"
+        ],
+        "id": "p-residence",
+        "placeholder": false,
+        "smallImages": [],
+        "shareImage": ""
+    },
+    {
         "title": "Wong Condo",
         "location": "Goldland Towers, Greenhills, San Juan",
         "year": "",
@@ -348,8 +381,7 @@ window.PRIMA_PROJECTS = [
             "detail4.webp",
             "detail5.webp",
             "detail6.webp",
-            "detail7.webp",
-            "share.webp"
+            "detail7.webp"
         ],
         "shareImage": "share.jpg"
     }

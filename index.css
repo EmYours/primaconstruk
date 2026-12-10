@@ -1010,8 +1010,8 @@ ol {
 
 .comparison {
     position: relative;
-    /* Portrait pair (Sotto Condo, 1200x1545): the frame takes the photo's shape. */
-    width: min(100%, calc(min(80vh, 54rem) * .7767));
+    /* Portrait pair (Sotto Condo, 1200x1679): the frame takes the photo's shape. */
+    width: min(100%, calc(min(80vh, 54rem) * .7147));
     height: min(80vh, 54rem);
     min-height: 0;
     margin-right: auto;
@@ -2182,6 +2182,31 @@ ol {
 
 .dialog-cta a {
     flex: 0 0 auto;
+}
+
+/* Links on the olive panel: white, never the muted/rust colours made for light backgrounds */
+.dialog-cta .text-link,
+.dialog-cta .text-link.muted,
+.dialog-cta .text-link:hover {
+    color: #fff;
+}
+
+.dialog-cta .dialog-full {
+    min-height: 3rem;
+    padding: .85rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, .8);
+    font-size: .9rem;
+    transition: background .25s, color .25s, gap .3s var(--ease);
+}
+
+.dialog-cta .dialog-full:hover {
+    background: #fff;
+    color: var(--olive);
+}
+
+.dialog-cta :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 
 .reveal {
@@ -5222,4 +5247,157 @@ html.css-ready .page-skeleton {
     .footer-brand .brand-logo {
         height: 2.9rem;
     }
+}
+
+/* ==========================================================================
+   Brand palettes (switch in assets/palette.js, owner review 2026-12-08).
+   Brand kit: Obsidian Pine #152419, Forest Facade #1C2F20, Charcoal Black
+   #212121, BTC Gold #D3AD52, Champagne Gold #D9C07B, White Cement #DCDCDC.
+   Each palette sets the site tokens plus a few --pal-* colours used by the
+   shared rules below. Accent text on light pages uses a deep gold (#7d5f1b)
+   because the brand golds are too light for text on light backgrounds.
+   ========================================================================== */
+
+/* Pine: White Cement pages, Obsidian Pine, Forest Facade panels */
+html[data-palette="brand"] {
+    --paper: #ededeb;
+    --paper-light: #f7f7f5;
+    --ink: #152419;
+    --ink-soft: #3e4b41;
+    --olive: #1c2f20;
+    --rust: #7d5f1b;
+    --gold: #d3ad52;
+    --line: rgba(21, 36, 25, .18);
+    --pal-dark: #152419;
+    --pal-panel: #1c2f20;
+    --pal-tile: #1c2f20;
+    --pal-cement: #dcdcdc;
+    --pal-on-dark: #d3ad52;
+}
+
+/* Champagne: warm Champagne Gold cream, Charcoal Black, Obsidian Pine panel */
+html[data-palette="champagne"] {
+    --paper: #f3ecdc;
+    --paper-light: #faf6ec;
+    --ink: #212121;
+    --ink-soft: #55504a;
+    --olive: #152419;
+    --rust: #7a5c16;
+    --gold: #d9c07b;
+    --line: rgba(33, 33, 33, .17);
+    --pal-dark: #212121;
+    --pal-panel: #152419;
+    --pal-tile: #2b2a27;
+    --pal-cement: #e6dcc4;
+    --pal-on-dark: #d9c07b;
+}
+
+/* Charcoal: cool White Cement, Charcoal Black throughout, BTC Gold on dark */
+html[data-palette="charcoal"] {
+    --paper: #e6e6e4;
+    --paper-light: #f2f2f0;
+    --ink: #212121;
+    --ink-soft: #4b4b49;
+    --olive: #212121;
+    --rust: #7d5f1b;
+    --gold: #d3ad52;
+    --line: rgba(33, 33, 33, .18);
+    --pal-dark: #212121;
+    --pal-panel: #212121;
+    --pal-tile: #2c2c2c;
+    --pal-cement: #dcdcdc;
+    --pal-on-dark: #d3ad52;
+}
+
+/* Forest: pale sage pages, Forest Facade sections, Obsidian Pine panel */
+html[data-palette="forest"] {
+    --paper: #e7ebe4;
+    --paper-light: #f3f5f1;
+    --ink: #1c2f20;
+    --ink-soft: #44544a;
+    --olive: #1c2f20;
+    --rust: #7d5f1b;
+    --gold: #d9c07b;
+    --line: rgba(28, 47, 32, .18);
+    --pal-dark: #1c2f20;
+    --pal-panel: #152419;
+    --pal-tile: #24392a;
+    --pal-cement: #d9dfd6;
+    --pal-on-dark: #d9c07b;
+}
+
+/* Shared rules for every brand palette */
+html[data-palette] { background: var(--paper); }
+html[data-palette] .inquiry:not(.start-form) { background: var(--pal-panel); }
+html[data-palette] .inquiry:not(.start-form) .inquiry-intro h2 em { color: var(--pal-on-dark); }
+html[data-palette] .room-assembly,
+html[data-palette] .room-scene,
+html[data-palette] .studio-story-visual { background: var(--pal-dark); }
+html[data-palette] .project-index-image { background: var(--pal-tile); }
+html[data-palette] .room-assembly-copy h2 em { color: var(--pal-on-dark); }
+html[data-palette] .room-assembly-progress span { background: var(--gold); }
+html[data-palette] .comparison,
+html[data-palette] .comparison-after,
+html[data-palette] .comparison-after-wrap { background: var(--pal-cement); }
+html[data-palette] .studio { background: var(--pal-cement); }
+html[data-palette] .studio-story-frame,
+html[data-palette] .studio-story-placeholder { background: var(--pal-panel); }
+html[data-palette] .studio-story-frame[data-tone="olive"] .studio-story-placeholder { background: var(--pal-dark); }
+html[data-palette] .studio-story-frame[data-tone="stone"] .studio-story-placeholder { background: #212121; }
+html[data-palette] .social-float { background: var(--pal-dark); }
+html[data-palette] ::selection { background: var(--gold); color: var(--pal-dark); }
+
+/* The switch itself: a labelled dropdown */
+.palette-toggle {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .35rem .3rem .9rem;
+    border-radius: 999px;
+    background: rgba(24, 25, 20, .9);
+    color: #f8f6f0;
+    font: 600 .8rem/1 var(--sans);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+    backdrop-filter: blur(6px);
+    transform: translateX(-50%);
+}
+
+.palette-toggle label {
+    opacity: .8;
+}
+
+.palette-toggle select {
+    min-height: 2.1rem;
+    padding: 0 2rem 0 .85rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f8f6f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181914' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .6rem center / .9rem;
+    color: #181914;
+    font: 600 .8rem/1 var(--sans);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.palette-toggle select:focus-visible {
+    outline: 2px solid #d3ad52;
+    outline-offset: 2px;
+}
+
+html[data-palette] .palette-toggle { background: color-mix(in srgb, var(--pal-dark) 92%, transparent); }
+
+@media (max-width: 820px) {
+    .palette-toggle {
+        left: .75rem;
+        bottom: .75rem;
+        transform: none;
+    }
+}
+
+@media print {
+    .palette-toggle { display: none; }
 }

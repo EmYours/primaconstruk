@@ -54,6 +54,7 @@ function header() {
             <img class="brand-logo" src="/assets/brand/prima-logo-pine.webp" alt="" width="745" height="240">
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="/">Home</a>
             <a href="/#projects">Portfolio</a>
             <a href="/#services">Services</a>
             <a href="/#inquire">Contact</a>
@@ -63,6 +64,7 @@ function header() {
             <span></span><span></span><span class="sr-only">Open menu</span>
         </button>
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+            <a href="/">Home</a>
             <a href="/#projects">Portfolio</a>
             <a href="/#services">Services</a>
             <a href="/#inquire">Contact</a>
@@ -103,7 +105,8 @@ export function pageShell({ title, description, canonicalPath, image, imageAlt, 
     <meta name="viewport" content="width=device-width, initial-scale=1">${maintenance ? GATE : ''}${!maintenance && noindex ? '\n    <meta name="robots" content="noindex">' : ''}
     <title>${escapeHTML(title)}</title>
     <meta name="description" content="${escapeHTML(description)}">
-    <meta name="theme-color" content="#f0ede5">${ICON_LINKS}
+    <meta name="theme-color" content="#f0ede5">
+    <script src="/assets/palette.js"></script>${ICON_LINKS}
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_PH">
     <meta property="og:site_name" content="Prima Construk">

@@ -8,7 +8,7 @@
     border: 1px dashed currentColor;
     border-radius: 4px;
     color: var(--rust);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -24,7 +24,7 @@
     border-radius: 2px;
     background: var(--ink);
     color: var(--paper-light);
-    font-size: .7rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -96,7 +96,7 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
-    font-size: .78rem;
+    font-size: .875rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -239,7 +239,7 @@
     border-radius: 999px;
     background: transparent;
     color: var(--ink);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -280,7 +280,7 @@
 
 .finishes-board-head span {
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     letter-spacing: .1em;
@@ -312,7 +312,7 @@
 
 .finish-slot-empty {
     color: rgba(24, 25, 20, .45);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -334,7 +334,7 @@
     padding: 1.4rem .5rem .45rem;
     background: linear-gradient(transparent, rgba(14, 15, 11, .78));
     color: var(--paper-light);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     line-height: 1.25;
 }
@@ -368,7 +368,7 @@
 .finishes-hint {
     min-height: 1.6em;
     color: var(--ink-soft);
-    font-size: .85rem;
+    font-size: .94rem;
 }
 
 .finishes-wall {
@@ -452,7 +452,7 @@
 
 .finish-label small {
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -469,7 +469,7 @@
     border-radius: 999px;
     background: var(--rust);
     color: var(--paper-light);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -532,7 +532,7 @@
     align-items: start;
     max-width: 30rem;
     color: rgba(248, 246, 240, .82);
-    font-size: .88rem;
+    font-size: .96rem;
 }
 
 .coverage-zone i {
@@ -572,7 +572,7 @@
 .coverage-list span {
     grid-column: 1;
     color: rgba(248, 246, 240, .6);
-    font-size: .78rem;
+    font-size: .875rem;
 }
 
 .coverage-list button.is-active {
@@ -596,7 +596,7 @@
 .coverage-map figcaption {
     margin-top: .8rem;
     color: rgba(248, 246, 240, .5);
-    font-size: .6875rem;
+    font-size: .82rem;
 }
 
 .map-land path {
@@ -755,7 +755,7 @@
     margin-bottom: .85rem;
     padding: 0;
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -818,7 +818,7 @@
 
 .planner-level small {
     color: var(--ink-soft);
-    font-size: .82rem;
+    font-size: .94rem;
 }
 
 .planner-level:hover span {
@@ -888,7 +888,7 @@
     justify-content: space-between;
     margin-top: .3rem;
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
 }
 
 /* Budget */
@@ -993,11 +993,23 @@
 
 .budget-band {
     color: var(--ink-soft);
-    font-size: .9rem;
+    font-size: .98rem;
 }
 
 .budget-band strong {
     color: var(--ink);
+}
+
+/* Market-price disclaimer (owner, 2026-12-08) */
+.budget-disclaimer {
+    max-width: 26rem;
+    margin: 0 0 1.1rem;
+    padding: .75rem .9rem;
+    border-radius: 8px;
+    background: rgba(24, 25, 20, .05);
+    color: var(--ink-soft);
+    font-size: .9rem;
+    line-height: 1.5;
 }
 
 .budget-scope {
@@ -1012,7 +1024,7 @@
 .budget-scope li {
     position: relative;
     padding-left: 1.4rem;
-    font-size: .9rem;
+    font-size: .98rem;
 }
 
 .budget-scope li::before {
@@ -1073,7 +1085,7 @@
     position: absolute;
     top: 0;
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1103,7 +1115,7 @@
 
 .timeline-phase small {
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     letter-spacing: .08em;
@@ -1156,7 +1168,7 @@
     position: absolute;
     bottom: 0;
     color: var(--ink-soft);
-    font-size: .6875rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1213,14 +1225,14 @@
     }
 
     .one-team-copy > p:not([class]) {
-        font-size: .8125rem;
+        font-size: .9rem;
         line-height: 1.45;
     }
 
     .one-team-count {
         margin-top: 0;
         padding-top: .6rem;
-        font-size: .6875rem;
+        font-size: .82rem;
     }
 
     .one-team-count strong {
@@ -1286,7 +1298,7 @@
     }
 
     .finish-slot-empty::after {
-        font-size: .6875rem;
+        font-size: .82rem;
         content: "+";
     }
 
@@ -1335,7 +1347,7 @@
     }
 
     .finish-label strong {
-        font-size: 1rem;
+        font-size: 1.06rem;
     }
 
     .finish-pinned {

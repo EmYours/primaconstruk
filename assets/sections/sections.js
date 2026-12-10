@@ -635,7 +635,7 @@
        ===================================================================== */
     // SAMPLE pesos per square metre for design + build. Replace with the
     // studio's own ranges before this section is switched on.
-    const BUDGET_RATES = { essential: 15000, considered: 25000, signature: 40000 };
+    const BUDGET_RATES = { bare: 8000, standard: 15000, mid: 25000, luxury: 40000 };
     const BUDGET_TYPES = [
         { value: 'CONDOMINIUM', label: 'Condominium', factor: 1 },
         { value: 'PRIVATE RESIDENCE', label: 'House', factor: 1.15 },
@@ -644,11 +644,31 @@
         { value: 'CLINIC', label: 'Clinic', factor: 1.2 },
         { value: 'RESTAURANT/ F&B', label: 'Restaurant / café', factor: 1.3 }
     ];
+    // Finish levels named by the owner (2026-12-08). The notes and scope lines
+    // are SAMPLE wording, like the rates: replace with the studio's own.
     const BUDGET_LEVELS = [
-        { key: 'essential', name: 'Essential', note: 'Durable basics, done properly', scope: ['Space planning and design', 'Flooring, walls and ceiling', 'Lighting and electrical points'] },
-        { key: 'considered', name: 'Considered', note: 'Built-ins, lighting and detail', scope: ['Everything in Essential', 'Custom cabinetry and built-ins', 'Cove and accent lighting'] },
-        { key: 'signature', name: 'Signature', note: 'Feature walls, custom pieces, styling', scope: ['Everything in Considered', 'Feature walls and custom pieces', 'Furniture and full styling'] }
+        { key: 'bare', name: 'Bare Finish', note: 'Walls, ceiling and basic points, ready to finish', scope: ['Space planning and design', 'Walls and ceiling, primed', 'Basic electrical and plumbing points'] },
+        { key: 'standard', name: 'Standard Finish', note: 'Clean, durable everyday finishes', scope: ['Everything in Bare Finish', 'Tiles, paint and standard fixtures', 'Lighting, doors and hardware'] },
+        { key: 'mid', name: 'Semi to Mid', note: 'Built-ins, better materials and lighting', scope: ['Everything in Standard Finish', 'Custom cabinetry and built-ins', 'Cove and accent lighting'] },
+        { key: 'luxury', name: 'Elegant / Luxury Finish', note: 'Premium materials, feature walls and styling', scope: ['Everything in Semi to Mid', 'Premium stone, feature walls and custom pieces', 'Furniture and full styling'] }
     ];
+    // When the work starts. `years` drives the inflation guide (the middle of each
+    // window, or the exact year); `form` is the
+    // matching answer on the studio's inquiry form (exact Google option text).
+    const BUDGET_STARTS = [
+        { value: 'now', label: 'Within 1 month', years: 0, form: 'WITHIN 1 MONTH' },
+        { value: '1-3m', label: '1–3 months', years: 2 / 12, form: '1-3 MONTHS' },
+        { value: '3-6m', label: '3–6 months', years: 4.5 / 12, form: '3-6 MONTHS' },
+        { value: '6-12m', label: '6–12 months', years: 9 / 12, form: '6-12 MONTHS' },
+        { value: '1y', label: 'In 1 year', years: 1, form: '6-12 MONTHS' },
+        { value: '2y', label: 'In 2 years', years: 2, form: 'MORE THAN 1 YEAER' },
+        { value: '3y', label: 'In 3 years', years: 3, form: 'MORE THAN 1 YEAER' },
+        { value: '4y', label: 'In 4 years', years: 4, form: 'MORE THAN 1 YEAER' },
+        { value: '5y', label: 'In 5 years', years: 5, form: 'MORE THAN 1 YEAER' }
+    ];
+    // Construction cost inflation guide: the low end of the range grows 3% a
+    // year and the high end 8% a year (owner, 2026-12-08).
+    const INFLATION = { low: .03, high: .08 };
     // The budget bands on the studio's form, as millions of pesos
     const FORM_BANDS = [
         { value: 'Below 1M', label: 'Below ₱1M', min: 0, max: 1 }, { value: '1M-1.5M', label: '₱1M – 1.5M', min: 1, max: 1.5 },
@@ -761,6 +781,8 @@
         const send = document.getElementById('budgetSend');
 
         chipGroup(document.getElementById('budgetTypes'), 'budgetType', BUDGET_TYPES, 'CONDOMINIUM');
+        chipGroup(document.getElementById('budgetStarts'), 'budgetStart', BUDGET_STARTS, '3-6m');
+        const inflationNote = document.getElementById('budgetInflation');
         document.getElementById('budgetLevels').innerHTML = BUDGET_LEVELS.map((level, index) => `
             <label class="planner-level">
                 <input type="radio" name="budgetLevel" value="${level.key}"${index === 1 ? ' checked' : ''}>
@@ -799,14 +821,22 @@
             const sqm = Number(area.value);
             areaOut.textContent = `${sqm} sqm`;
             area.style.setProperty('--fill', `${((sqm - Number(area.min)) / (Number(area.max) - Number(area.min))) * 100}%`);
+            const start = BUDGET_STARTS.find(item => item.value === form.elements.budgetStart.value) || BUDGET_STARTS[0];
             const mid = BUDGET_RATES[level.key] * sqm * type.factor;
-            const range = { low: Math.round(mid * .85 / 1e4) * 1e4, high: Math.round(mid * 1.15 / 1e4) * 1e4 };
+            const today = { low: mid * .85, high: mid * 1.15 };
+            const range = {
+                low: Math.round(today.low * Math.pow(1 + INFLATION.low, start.years) / 1e4) * 1e4,
+                high: Math.round(today.high * Math.pow(1 + INFLATION.high, start.years) / 1e4) * 1e4
+            };
             animateNumbers(range.low, range.high);
-            const band = closestBand(mid / 1e6);
+            inflationNote.innerHTML = start.years
+                ? `Includes a price-increase guide of 3% to 8% a year for a start ${/^In /.test(start.label) ? start.label.toLowerCase() : 'in ' + start.label.toLowerCase()}. Starting now, the same work is about <strong>${peso(Math.round(today.low / 1e4) * 1e4)} to ${peso(Math.round(today.high / 1e4) * 1e4)}</strong>.`
+                : 'Starting within a month: today’s prices, no increase added.';
+            const band = closestBand((range.low + range.high) / 2 / 1e6);
             bandOut.textContent = band.label;
             scope.innerHTML = level.scope.map(item => `<li>${item}</li>`).join('');
-            room.set(sqm, levelIndex);
-            current = { type, sqm, band };
+            room.set(sqm, levelIndex - 1); // Bare Finish draws the empty shell, each level after adds a layer
+            current = { type, sqm, band, start };
         }
 
         form.addEventListener('input', update);
@@ -814,7 +844,7 @@
         form.addEventListener('submit', event => event.preventDefault());
         send.addEventListener('click', () => {
             if (!current) return;
-            mergeIntoDraft({ projectType: current.type.value, floorArea: current.sqm, budget: current.band.value });
+            mergeIntoDraft({ projectType: current.type.value, floorArea: current.sqm, budget: current.band.value, start: current.start.form });
         });
         onceVisible(section, () => section.classList.add('is-drawn'), .2);
         update();

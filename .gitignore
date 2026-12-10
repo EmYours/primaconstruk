@@ -14,3 +14,20 @@ studio/.env.local
 # impeccable working files (screenshots, mocks)
 .impeccable/review/
 .impeccable/mocks/
+
+# Private or unreleased material: never committed (the GitHub repo is public)
+photo-originals/p-residence/renders/
+
+# Secrets and local settings
+.env.*
+!.env.example
+.vercel/
+.claude/settings.local.json
+*.pem
+*.key
+
+# Operating system and editor clutter
+desktop.ini
+Thumbs.db
+.DS_Store
+*.log

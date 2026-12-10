@@ -20,18 +20,10 @@
             "value": "On-going"
         }
     ],
-    "hidden": true,
-    "coverImage": "cover.webp",
+    "coverImage": "cover.svg",
     "beforeImage": "",
     "afterImage": "",
     "gallery": [
-        "cover.webp",
-        "detail1.webp",
-        "detail2.webp",
-        "detail3.webp",
-        "detail4.webp",
-        "detail5.webp",
-        "detail6.webp",
-        "detail7.webp"
+        "cover.svg"
     ]
 }

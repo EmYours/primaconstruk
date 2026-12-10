@@ -28,7 +28,7 @@ window.PRIMA_SECTIONS = {
     oneTeam: false,
     finishes: false,
     coverage: false,
-    budget: false,
+    budget: true,    // price estimator, shown after Services (owner, 2026-12-08)
     timeline: false,
 
     // Second batch, built for review. Sample content is labelled on the page.
